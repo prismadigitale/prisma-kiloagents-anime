@@ -91,7 +91,7 @@
   const IDLE_SOFA_ANCHOR = { x: 798, y: 272 }
   const MAIN_ANCHORS = {
     idle: { x: IDLE_SOFA_ANCHOR.x, y: IDLE_SOFA_ANCHOR.y - 118 },
-    work: { x: 217, y: 210 },
+    work: { x: 217, y: 160 },
     error: { x: 1007, y: 118 },
     syncing: { x: 1157, y: 480 },
   }
@@ -145,7 +145,7 @@
     this.load.image("desk_v2", asset("desk-v3.webp"))
     this.load.spritesheet("flowers", asset("flowers-bloom-v2.webp"), { frameWidth: 128, frameHeight: 128 })
     for (let i = 1; i <= 6; i++) {
-      this.load.spritesheet(`guest_anim_${i}`, asset(`guest_anim_${i}.webp`), { frameWidth: 32, frameHeight: 32 })
+      this.load.spritesheet(`guest_anim_${i}`, asset(`guest_anim_${i}.webp`), { frameWidth: 96, frameHeight: 128 })
     }
   }
 
@@ -169,7 +169,7 @@
     sofa = this.add.sprite(IDLE_SOFA_ANCHOR.x, IDLE_SOFA_ANCHOR.y, "sofa_idle").setOrigin(0.5).setDepth(375)
 
     const starIdleMax = Math.max(0, (this.textures.get("star_idle")?.frameTotal || 1) - 2)
-    this.anims.create({ key: "star_idle", frames: this.anims.generateFrameNumbers("star_idle", { start: 0, end: starIdleMax }), frameRate: 12, repeat: -1 })
+    this.anims.create({ key: "star_idle", frames: this.anims.generateFrameNumbers("star_idle", { start: 0, end: starIdleMax }), frameRate: 8, repeat: -1 })
 
     star = this.add.sprite(IDLE_SOFA_ANCHOR.x, IDLE_SOFA_ANCHOR.y, "star_idle").setOrigin(0.5).setAlpha(0.95).setDepth(376)
     star.anims.play("star_idle", true)
@@ -212,16 +212,16 @@
     const flower = randomFrameSprite(this, 310, 390, "flowers", 522)
     flower.setScale(0.8)
 
-    this.anims.create({ key: "star_working", frames: this.anims.generateFrameNumbers("star_working", { start: 0, end: 37 }), frameRate: 12, repeat: -1 })
-    this.anims.create({ key: "error_bug", frames: this.anims.generateFrameNumbers("error_bug", { start: 0, end: 71 }), frameRate: 12, repeat: -1 })
+    this.anims.create({ key: "star_working", frames: this.anims.generateFrameNumbers("star_working", { start: 0, end: 37 }), frameRate: 10, repeat: -1 })
+    this.anims.create({ key: "error_bug", frames: this.anims.generateFrameNumbers("error_bug", { start: 0, end: 71 }), frameRate: 8, repeat: -1 })
 
     errorBug = this.add.sprite(1007, 221, "error_bug", 0).setOrigin(0.5).setDepth(304).setScale(0.9).setVisible(false)
-    starWorking = this.add.sprite(217, 343, "star_working", 0).setOrigin(0.5).setScale(0.9).setDepth(520).setVisible(false)
+    starWorking = this.add.sprite(217, 285, "star_working", 0).setOrigin(0.5).setScale(0.9).setDepth(520).setVisible(false)
 
     const syncTotal = Number(this.textures.get("sync_anim")?.frameTotal || 0)
     syncAnimPlayable = syncTotal >= 3
     if (syncAnimPlayable) {
-      this.anims.create({ key: "sync_anim", frames: this.anims.generateFrameNumbers("sync_anim", { start: 1, end: Math.max(1, syncTotal - 2) }), frameRate: 12, repeat: -1 })
+      this.anims.create({ key: "sync_anim", frames: this.anims.generateFrameNumbers("sync_anim", { start: 1, end: Math.max(1, syncTotal - 2) }), frameRate: 4, repeat: -1 })
     }
     syncAnimSprite = this.add.sprite(1157, 592, "sync_anim", 0).setOrigin(0.5).setDepth(665)
 

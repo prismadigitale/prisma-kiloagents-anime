@@ -283,18 +283,21 @@
     }
   }
 
-  // ---------- guest sprites: 32x32 frames, 0-3 face right, 4-7 face left ----------
+  // ---------- guest sprites: 96x128 frames, 0-3 face right, 4-7 face left ----------
   // Where the feet, the top of the head, the body's centre and the hands are, in frame pixels.
+  const FRAME_W = 96
+  const FRAME_H = 128
   const META = {
     // lie: how far below the feet line the body's middle ends up when the guest lies down
-    1: { foot: 32, top: 4, cx: 16, belly: 25, lie: 6 },
-    2: { foot: 32, top: 13, cx: 16, belly: 27, lie: 4 },
-    3: { foot: 32, top: 6, cx: 15, belly: 25, lie: 6 },
-    4: { foot: 27, top: 7, cx: 14, belly: 21, lie: 20 },
-    5: { foot: 27, top: 6, cx: 16, belly: 21, lie: 0 },
-    6: { foot: 27, top: 6, cx: 16, belly: 21, lie: 0 },
+    1: { foot: 128, top: 31, cx: 48, belly: 103, lie: 10 },
+    2: { foot: 128, top: 31, cx: 48, belly: 103, lie: 10 },
+    3: { foot: 128, top: 20, cx: 48, belly: 103, lie: 10 },
+    4: { foot: 128, top: 33, cx: 48, belly: 103, lie: 10 },
+    5: { foot: 128, top: 36, cx: 48, belly: 103, lie: 10 },
+    6: { foot: 128, top: 25, cx: 48, belly: 103, lie: 10 },
   }
-  const SCALE = 4
+  const SCALE = 4 // scala degli oggetti disegnati (prop)
+  const SPRITE_SCALE = 1.1 // scala dei personaggi (frame 96x128)
   const SPEED = { idle: 42, busy: 100 } // pixels per second: calm, never hurried
 
   function makeAnims(scene) {
@@ -369,7 +372,7 @@
     function setFacing(g, face) {
       g.face = face
       const m = g.meta
-      g.sprite.setOrigin((face > 0 ? m.cx : 32 - m.cx) / 32, m.foot / 32)
+      g.sprite.setOrigin((face > 0 ? m.cx : FRAME_W - m.cx) / FRAME_W, m.foot / FRAME_H)
     }
 
     function play(g, kind) {
@@ -403,7 +406,7 @@
       g.ox = 0
       g.oy = 0
       g.sprite.setAngle(0)
-      g.sprite.setScale(SCALE)
+      g.sprite.setScale(SPRITE_SCALE)
       g.sprite.clearTint()
     }
 
@@ -411,7 +414,7 @@
       clearPose(g)
       g.pose = pose
       g.poseAt = scene.time.now
-      const hand = (g.meta.foot - g.meta.belly) * SCALE
+      const hand = (g.meta.foot - g.meta.belly) * SPRITE_SCALE
       const hands = () => ({ x: g.x + g.face * 24, y: g.y + g.oy - hand })
       switch (pose) {
         case "laptop":
@@ -496,7 +499,7 @@
           g.tick = (t) => {
             const phase = (t + g.seed) % 7000
             const s = phase < 800 ? Math.sin((phase / 800) * Math.PI) : 0
-            g.sprite.setScale(SCALE - s * 0.25, SCALE + s * 0.45)
+            g.sprite.setScale(SPRITE_SCALE * (1 - s * 0.0625), SPRITE_SCALE * (1 + s * 0.1125))
           }
           break
         }
@@ -593,7 +596,7 @@
       const choice = pickSpot(zone, char.inMeeting, taken)
       taken.set(spotKey(zone, choice.spot), (taken.get(spotKey(zone, choice.spot)) || 0) + 1)
       const at = spotPoint(zone, choice.spot, choice.extra)
-      const sprite = scene.add.sprite(at.x, at.y, `guest_anim_${n}`, 0).setScale(SCALE)
+      const sprite = scene.add.sprite(at.x, at.y, `guest_anim_${n}`, 0).setScale(SPRITE_SCALE)
       sprite.setInteractive({ useHandCursor: true })
       sprite.on("pointerdown", () => onClick(char.name))
       const nameText = scene.add
@@ -612,7 +615,7 @@
         name: char.name,
         n,
         meta,
-        h: (meta.foot - meta.top) * SCALE,
+        h: (meta.foot - meta.top) * SPRITE_SCALE,
         sprite,
         nameText,
         alert,
