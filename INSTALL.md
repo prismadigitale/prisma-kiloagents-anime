@@ -1,4 +1,4 @@
-# Star UI for Kilo Code — fork cartoon/anime (v0.1.6)
+# Star UI for Kilo Code — fork cartoon/anime (v0.1.7)
 
 Estensione VS Code con personaggio principale maschile **Chibi Swordman** (CC0, sonild) e 6
 guest **Kenney Toon Characters** (CC0). Il resto della stanza e degli arredi è l'arte originale
@@ -6,7 +6,7 @@ di Star UI for Kilo Code (licenza solo non commerciale).
 
 ## Contenuto
 
-- `star-ui-kilo-0.1.6.vsix` — estensione pronta da installare (non serve Node.js)
+- `star-ui-kilo-0.1.7.vsix` — estensione pronta da installare (non serve Node.js)
 - `source/` — sorgenti modificati del fork (senza `node_modules`/`.git`)
 - `tools/` — script per rigenerare gli asset e riapplicare le modifiche a un clone upstream
 - `art-sources/` — pacchetti artistici CC0 di partenza
@@ -17,7 +17,7 @@ Prerequisiti: VS Code >= 1.90, estensione **Kilo Code** installata e funzionante
 
 1. Copia la cartella sul computer e installa il VSIX da terminale:
 
-       code --install-extension star-ui-kilo-0.1.6.vsix --force
+       code --install-extension star-ui-kilo-0.1.7.vsix --force
 
    In alternativa: VS Code → Estensioni → `...` → *Installa da VSIX...* → seleziona il file.
 

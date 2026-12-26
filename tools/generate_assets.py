@@ -16,7 +16,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "art-sources"
-DST = ROOT / "source" / "media" / "assets"
+DST = (ROOT / "source" / "media" / "assets") if (ROOT / "source").exists() else (ROOT / "media" / "assets")
 DST.mkdir(parents=True, exist_ok=True)
 
 TRANSPARENT = (0, 0, 0, 0)
@@ -39,7 +39,7 @@ for n, (folder, camel) in enumerate(GUESTS, start=1):
         pose = Image.open(SRC / "kenney" / folder / "PNG" / "Poses" / f"character_{camel}_walk{w}.png").convert("RGBA")
         assert pose.size == (FRAME_W, FRAME_H), pose.size
         sheet.alpha_composite(pose, (k * FRAME_W, 0))
-        sheet.alpha_composite(pose.transpose(Image.Transpose.FLIP_LEFT_RIGHT), ((k + 4) * FRAME_W, 0))
+        sheet.alpha_composite(pose.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (k * FRAME_W, FRAME_H))
     sheet.save(DST / f"guest_anim_{n}.webp", lossless=True, quality=100)
 
 # ---------- personaggio principale maschile: Chibi Swordman (sonild, CC0) ----------

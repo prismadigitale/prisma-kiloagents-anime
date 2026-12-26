@@ -1,6 +1,6 @@
 # Star UI for Kilo Code
 
-> **Fork cartoon/anime (v0.1.6)** — personaggio principale maschile *Chibi Swordman* (CC0, sonild) e guest *Kenney Toon Characters* (CC0). Istruzioni e pacchetto portabile in [INSTALL.md](INSTALL.md); sorgenti artistici in `art-sources/`.
+> **Fork cartoon/anime (v0.1.7)** — personaggio principale maschile *Chibi Swordman* (CC0, sonild) e guest *Kenney Toon Characters* (CC0). Istruzioni e pacchetto portabile in [INSTALL.md](INSTALL.md); sorgenti artistici in `art-sources/`.
 
 **A pixel-art office for your [Kilo Code](https://kilo.ai) agents.** Watch your multi-agent team work in real time inside VS Code, follow their meetings, and talk to any of them.
 
