@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/prismadigitale/prisma-kiloagents-anime/schemas/scene.schema.json",
+  "title": "Scene manifest (v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "version", "title", "size", "background", "textures", "animations", "decor", "map"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "version": { "const": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "size": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "integer", "minimum": 1 }
+    },
+    "background": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "files", "x", "y", "depth"],
+      "properties": {
+        "key": { "type": "string", "minLength": 1 },
+        "files": {
+          "type": "object",
+          "minProperties": 1,
+          "required": ["office"],
+          "additionalProperties": { "type": "string", "minLength": 1 },
+          "properties": { "office": { "type": "string", "minLength": 1 } }
+        },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "depth": { "type": "integer" }
+      }
+    },
+    "textures": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/definitions/texture" }
+    },
+    "animations": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/definitions/animation" }
+    },
+    "decor": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/decor" }
+    },
+    "map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["floor", "obstacles", "grid", "spots", "speeds", "propScale"],
+      "properties": {
+        "floor": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/rect" } },
+        "obstacles": { "type": "array", "items": { "$ref": "#/definitions/rect" } },
+        "grid": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cell", "cols", "rows"],
+          "properties": {
+            "cell": { "type": "integer", "minimum": 1 },
+            "cols": { "type": "integer", "minimum": 1 },
+            "rows": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "spots": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["work", "idle", "error", "sync"],
+          "properties": {
+            "work": { "$ref": "#/definitions/spots" },
+            "idle": { "$ref": "#/definitions/spots" },
+            "error": { "$ref": "#/definitions/spots" },
+            "sync": { "$ref": "#/definitions/spots" }
+          }
+        },
+        "speeds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["idle", "busy"],
+          "properties": {
+            "idle": { "type": "number", "exclusiveMinimum": 0 },
+            "busy": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "propScale": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    }
+  },
+  "definitions": {
+    "texture": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "file"],
+          "properties": {
+            "type": { "const": "image" },
+            "file": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "file", "frameWidth", "frameHeight"],
+          "properties": {
+            "type": { "const": "spritesheet" },
+            "file": { "type": "string", "minLength": 1 },
+            "frameWidth": { "type": "integer", "minimum": 1 },
+            "frameHeight": { "type": "integer", "minimum": 1 }
+          }
+        }
+      ]
+    },
+    "animation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["texture", "start", "end", "frameRate", "repeat"],
+      "properties": {
+        "texture": { "type": "string", "minLength": 1 },
+        "start": { "type": "integer", "minimum": 0 },
+        "end": { "type": "integer", "minimum": 0 },
+        "frameRate": { "type": "number", "exclusiveMinimum": 0 },
+        "repeat": { "type": "integer", "minimum": -1 }
+      }
+    },
+    "decor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "texture", "x", "y", "depth"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+        "texture": { "type": "string", "minLength": 1 },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "depth": { "type": "integer" },
+        "scale": { "type": "number", "exclusiveMinimum": 0 },
+        "alpha": { "type": "number", "minimum": 0, "maximum": 1 },
+        "randomFrame": { "type": "boolean" },
+        "frame": { "type": "integer", "minimum": 0 },
+        "animation": { "type": "string", "minLength": 1 },
+        "autoplay": { "type": "boolean" },
+        "idleFrame": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "rect": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "type": "integer" }
+    },
+    "spot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "face": { "enum": [-1, 1] },
+        "shelf": { "type": "boolean" },
+        "pose": { "enum": ["coffee", "read", "sit", "stretch", "stand"] }
+      }
+    },
+    "spots": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/spot" }
+    }
+  }
+}

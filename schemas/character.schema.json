@@ -1,0 +1,185 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/prismadigitale/prisma-kiloagents-anime/schemas/character.schema.json",
+  "title": "Character manifest (v1)",
+  "oneOf": [
+    { "$ref": "#/definitions/hero" },
+    { "$ref": "#/definitions/guest" }
+  ],
+  "definitions": {
+    "texture": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "file"],
+          "properties": {
+            "type": { "const": "image" },
+            "file": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "file", "frameWidth", "frameHeight"],
+          "properties": {
+            "type": { "const": "spritesheet" },
+            "file": { "type": "string", "minLength": 1 },
+            "frameWidth": { "type": "integer", "minimum": 1 },
+            "frameHeight": { "type": "integer", "minimum": 1 }
+          }
+        }
+      ]
+    },
+    "hero": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "role", "textures", "clips", "states", "stateMap", "label"],
+      "properties": {
+        "id": { "const": "hero" },
+        "version": { "const": 1 },
+        "role": { "const": "hero" },
+        "name": { "type": "string", "minLength": 1 },
+        "textures": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "$ref": "#/definitions/texture" }
+        },
+        "clips": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "$ref": "#/definitions/heroClip" }
+        },
+        "states": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["idle", "work", "error", "syncing"],
+          "properties": {
+            "idle": { "$ref": "#/definitions/heroState" },
+            "work": { "$ref": "#/definitions/heroState" },
+            "error": { "$ref": "#/definitions/heroState" },
+            "syncing": { "$ref": "#/definitions/heroState" }
+          }
+        },
+        "stateMap": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["idle", "writing", "researching", "executing", "syncing", "error"],
+          "properties": {
+            "idle": { "enum": ["idle", "work", "error", "syncing"] },
+            "writing": { "enum": ["idle", "work", "error", "syncing"] },
+            "researching": { "enum": ["idle", "work", "error", "syncing"] },
+            "executing": { "enum": ["idle", "work", "error", "syncing"] },
+            "syncing": { "enum": ["idle", "work", "error", "syncing"] },
+            "error": { "enum": ["idle", "work", "error", "syncing"] }
+          }
+        },
+        "label": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["depth", "alertDepth", "fontSize", "alertFontSize"],
+          "properties": {
+            "depth": { "type": "integer" },
+            "alertDepth": { "type": "integer" },
+            "fontSize": { "type": "string", "pattern": "^[0-9]+px$" },
+            "alertFontSize": { "type": "string", "pattern": "^[0-9]+px$" }
+          }
+        }
+      }
+    },
+    "heroClip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["texture", "start", "end", "frameRate", "repeat"],
+      "properties": {
+        "texture": { "type": "string", "minLength": 1 },
+        "start": { "type": "integer", "minimum": 0 },
+        "end": { "type": "integer", "minimum": 0 },
+        "frameRate": { "type": "number", "exclusiveMinimum": 0 },
+        "repeat": { "type": "integer", "minimum": -1 },
+        "minTextureFrames": { "type": "integer", "minimum": 1 },
+        "hiddenFrame": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "heroState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clip", "x", "y", "depth", "scale", "label"],
+      "properties": {
+        "clip": { "type": "string", "minLength": 1 },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "depth": { "type": "integer" },
+        "scale": { "type": "number", "exclusiveMinimum": 0 },
+        "alpha": { "type": "number", "minimum": 0, "maximum": 1 },
+        "label": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y"],
+          "properties": {
+            "x": { "type": "number" },
+            "y": { "type": "number" }
+          }
+        }
+      }
+    },
+    "guest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "role", "slot", "textures", "sheet", "scale", "meta", "animation"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^guest-[1-6]$" },
+        "version": { "const": 1 },
+        "role": { "const": "guest" },
+        "slot": { "type": "integer", "minimum": 1, "maximum": 6 },
+        "name": { "type": "string", "minLength": 1 },
+        "textures": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "$ref": "#/definitions/texture" }
+        },
+        "sheet": { "type": "string", "minLength": 1 },
+        "scale": { "type": "number", "exclusiveMinimum": 0 },
+        "meta": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["foot", "top", "cx", "belly", "lie"],
+          "properties": {
+            "foot": { "type": "number", "minimum": 1 },
+            "top": { "type": "number", "minimum": 0 },
+            "cx": { "type": "number", "minimum": 0 },
+            "belly": { "type": "number", "minimum": 0 },
+            "lie": { "type": "number", "minimum": 0 }
+          }
+        },
+        "animation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["framesPerDirection", "directions", "frameRate"],
+          "properties": {
+            "framesPerDirection": { "type": "integer", "minimum": 1 },
+            "directions": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["right", "left"],
+              "properties": {
+                "right": { "type": "integer", "minimum": 0 },
+                "left": { "type": "integer", "minimum": 0 }
+              }
+            },
+            "frameRate": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["walk", "idle", "busy"],
+              "properties": {
+                "walk": { "type": "number", "exclusiveMinimum": 0 },
+                "idle": { "type": "number", "exclusiveMinimum": 0 },
+                "busy": { "type": "number", "exclusiveMinimum": 0 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

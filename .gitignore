@@ -1,1 +1,6 @@
-docs/PIANO_DI_SVILUPPO.md
+node_modules/
+dist/
+out/
+dev/out/
+*.vsix
+.DS_Store

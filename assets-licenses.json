@@ -1,0 +1,489 @@
+{
+  "version": 1,
+  "updated": "2026-12-29",
+  "licenses": {
+    "MIT": "https://opensource.org/license/mit",
+    "CC0-1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "OFL-1.1": "https://openfontlicense.org",
+    "LicenseRef-StarOfficeUI-NC": "Star-Office-UI art assets: non-commercial use only; must be replaced before public release"
+  },
+  "files": [
+    {
+      "path": "media/assets/cats-spritesheet.webp",
+      "kind": "art",
+      "license": "LicenseRef-StarOfficeUI-NC",
+      "author": "Ring Hyacinth & Simon Lee (Star-Office-UI)",
+      "source": "https://github.com/ringhyacinth/Star-Office-UI",
+      "redistributable": false,
+      "replace": true,
+      "notes": "cat spritesheet; Star-Office-UI non-commercial art, replace in Phase 1"
+    },
+    {
+      "path": "media/assets/coffee-machine-shadow-v1.png",
+      "kind": "art",
+      "license": "LicenseRef-StarOfficeUI-NC",
+      "author": "Ring Hyacinth & Simon Lee (Star-Office-UI)",
+      "source": "https://github.com/ringhyacinth/Star-Office-UI",
+      "redistributable": false,
+      "replace": true,
+      "notes": "coffee machine shadow; Star-Office-UI non-commercial art, replace in Phase 1"
+    },
+    {
+      "path": "media/assets/coffee-machine-v3-grid.webp",
+      "kind": "art",
+      "license": "LicenseRef-StarOfficeUI-NC",
+      "author": "Ring Hyacinth & Simon Lee (Star-Office-UI)",
+      "source": "https://github.com/ringhyacinth/Star-Office-UI",
+      "redistributable": false,
+      "replace": true,
+      "notes": "coffee machine animation; Star-Office-UI non-commercial art, replace in Phase 1"
+    },
+    {
+      "path": "media/assets/desk-v3.webp",
+      "kind": "art",
+      "license": "LicenseRef-StarOfficeUI-NC",
+      "author": "Ring Hyacinth & Simon Lee (Star-Office-UI)",
+      "source": "https://github.com/ringhyacinth/Star-Office-UI",
+      "redistributable": false,
+      "replace": true,
+      "notes": "lead desk; Star-Office-UI non-commercial art, replace in Phase 1"
+    },
+    {
+      "path": "media/assets/flowers-bloom-v2.webp",
+      "kind": "art",
+      "license": "LicenseRef-StarOfficeUI-NC",
+      "author": "Ring Hyacinth & Simon Lee (Star-Office-UI)",
+      "source": "https://github.com/ringhyacinth/Star-Office-UI",
+      "redistributable": false,
+      "replace": true,
+      "notes": "flowers animation; Star-Office-UI non-commercial art, replace in Phase 1"
+    },
+    {
+      "path": "media/assets/lodge_bg.webp",
+      "kind": "art",
+      "license": "LicenseRef-StarOfficeUI-NC",
+      "author": "Ring Hyacinth & Simon Lee (Star-Office-UI)",
+      "source": "https://github.com/ringhyacinth/Star-Office-UI",
+      "redistributable": false,
+      "replace": true,
+      "notes": "snowy lodge background; Star-Office-UI non-commercial art, replace in Phase 1"
+    },
+    {
+      "path": "media/assets/memo-bg.webp",
+      "kind": "art",
+      "license": "LicenseRef-StarOfficeUI-NC",
+      "author": "Ring Hyacinth & Simon Lee (Star-Office-UI)",
+      "source": "https://github.com/ringhyacinth/Star-Office-UI",
+      "redistributable": false,
+      "replace": true,
+      "notes": "memo panel background; Star-Office-UI non-commercial art, replace in Phase 1"
+    },
+    {
+      "path": "media/assets/office_bg.webp",
+      "kind": "art",
+      "license": "LicenseRef-StarOfficeUI-NC",
+      "author": "Ring Hyacinth & Simon Lee (Star-Office-UI)",
+      "source": "https://github.com/ringhyacinth/Star-Office-UI",
+      "redistributable": false,
+      "replace": true,
+      "notes": "office background; Star-Office-UI non-commercial art, replace in Phase 1"
+    },
+    {
+      "path": "media/assets/plants-spritesheet.webp",
+      "kind": "art",
+      "license": "LicenseRef-StarOfficeUI-NC",
+      "author": "Ring Hyacinth & Simon Lee (Star-Office-UI)",
+      "source": "https://github.com/ringhyacinth/Star-Office-UI",
+      "redistributable": false,
+      "replace": true,
+      "notes": "plants spritesheet; Star-Office-UI non-commercial art, replace in Phase 1"
+    },
+    {
+      "path": "media/assets/posters-spritesheet.webp",
+      "kind": "art",
+      "license": "LicenseRef-StarOfficeUI-NC",
+      "author": "Ring Hyacinth & Simon Lee (Star-Office-UI)",
+      "source": "https://github.com/ringhyacinth/Star-Office-UI",
+      "redistributable": false,
+      "replace": true,
+      "notes": "posters spritesheet; Star-Office-UI non-commercial art, replace in Phase 1"
+    },
+    {
+      "path": "media/assets/serverroom-spritesheet.webp",
+      "kind": "art",
+      "license": "LicenseRef-StarOfficeUI-NC",
+      "author": "Ring Hyacinth & Simon Lee (Star-Office-UI)",
+      "source": "https://github.com/ringhyacinth/Star-Office-UI",
+      "redistributable": false,
+      "replace": true,
+      "notes": "server room animation; Star-Office-UI non-commercial art, replace in Phase 1"
+    },
+    {
+      "path": "media/assets/sofa-idle-v3.png",
+      "kind": "art",
+      "license": "LicenseRef-StarOfficeUI-NC",
+      "author": "Ring Hyacinth & Simon Lee (Star-Office-UI)",
+      "source": "https://github.com/ringhyacinth/Star-Office-UI",
+      "redistributable": false,
+      "replace": true,
+      "notes": "lounge sofa; Star-Office-UI non-commercial art, replace in Phase 1"
+    },
+    {
+      "path": "media/assets/sofa-shadow-v1.png",
+      "kind": "art",
+      "license": "LicenseRef-StarOfficeUI-NC",
+      "author": "Ring Hyacinth & Simon Lee (Star-Office-UI)",
+      "source": "https://github.com/ringhyacinth/Star-Office-UI",
+      "redistributable": false,
+      "replace": true,
+      "notes": "lounge sofa shadow; Star-Office-UI non-commercial art, replace in Phase 1"
+    },
+    {
+      "path": "media/assets/star-idle-v5.png",
+      "kind": "art",
+      "license": "CC0-1.0",
+      "author": "sonild (Chibi Swordman, OpenGameArt)",
+      "source": "art-sources/chibi_swordman",
+      "redistributable": true,
+      "replace": true,
+      "notes": "main character idle animation; generated by tools/generate_assets.py from the CC0 source, replace with anime art in Phase 1"
+    },
+    {
+      "path": "media/assets/star-working-spritesheet-grid.webp",
+      "kind": "art",
+      "license": "CC0-1.0",
+      "author": "sonild (Chibi Swordman, OpenGameArt)",
+      "source": "art-sources/chibi_swordman",
+      "redistributable": true,
+      "replace": true,
+      "notes": "main character working animation; generated by tools/generate_assets.py from the CC0 source, replace with anime art in Phase 1"
+    },
+    {
+      "path": "media/assets/error-bug-spritesheet-grid.webp",
+      "kind": "art",
+      "license": "CC0-1.0",
+      "author": "sonild (Chibi Swordman, OpenGameArt)",
+      "source": "art-sources/chibi_swordman",
+      "redistributable": true,
+      "replace": true,
+      "notes": "main character error animation; generated by tools/generate_assets.py from the CC0 source, replace with anime art in Phase 1"
+    },
+    {
+      "path": "media/assets/sync-animation-v3-grid.webp",
+      "kind": "art",
+      "license": "CC0-1.0",
+      "author": "sonild (Chibi Swordman, OpenGameArt)",
+      "source": "art-sources/chibi_swordman",
+      "redistributable": true,
+      "replace": true,
+      "notes": "main character syncing animation; generated by tools/generate_assets.py from the CC0 source, replace with anime art in Phase 1"
+    },
+    {
+      "path": "media/assets/guest_anim_1.webp",
+      "kind": "art",
+      "license": "CC0-1.0",
+      "author": "Kenney (Toon Characters 1)",
+      "source": "art-sources/kenney (kenney.nl)",
+      "redistributable": true,
+      "replace": true,
+      "notes": "guest 1 walk/idle/busy spritesheet; generated by tools/generate_assets.py from Kenney Toon Characters 1 (CC0), replace with anime art in Phase 1"
+    },
+    {
+      "path": "media/assets/guest_anim_2.webp",
+      "kind": "art",
+      "license": "CC0-1.0",
+      "author": "Kenney (Toon Characters 1)",
+      "source": "art-sources/kenney (kenney.nl)",
+      "redistributable": true,
+      "replace": true,
+      "notes": "guest 2 walk/idle/busy spritesheet; generated by tools/generate_assets.py from Kenney Toon Characters 1 (CC0), replace with anime art in Phase 1"
+    },
+    {
+      "path": "media/assets/guest_anim_3.webp",
+      "kind": "art",
+      "license": "CC0-1.0",
+      "author": "Kenney (Toon Characters 1)",
+      "source": "art-sources/kenney (kenney.nl)",
+      "redistributable": true,
+      "replace": true,
+      "notes": "guest 3 walk/idle/busy spritesheet; generated by tools/generate_assets.py from Kenney Toon Characters 1 (CC0), replace with anime art in Phase 1"
+    },
+    {
+      "path": "media/assets/guest_anim_4.webp",
+      "kind": "art",
+      "license": "CC0-1.0",
+      "author": "Kenney (Toon Characters 1)",
+      "source": "art-sources/kenney (kenney.nl)",
+      "redistributable": true,
+      "replace": true,
+      "notes": "guest 4 walk/idle/busy spritesheet; generated by tools/generate_assets.py from Kenney Toon Characters 1 (CC0), replace with anime art in Phase 1"
+    },
+    {
+      "path": "media/assets/guest_anim_5.webp",
+      "kind": "art",
+      "license": "CC0-1.0",
+      "author": "Kenney (Toon Characters 1)",
+      "source": "art-sources/kenney (kenney.nl)",
+      "redistributable": true,
+      "replace": true,
+      "notes": "guest 5 walk/idle/busy spritesheet; generated by tools/generate_assets.py from Kenney Toon Characters 1 (CC0), replace with anime art in Phase 1"
+    },
+    {
+      "path": "media/assets/guest_anim_6.webp",
+      "kind": "art",
+      "license": "CC0-1.0",
+      "author": "Kenney (Toon Characters 1)",
+      "source": "art-sources/kenney (kenney.nl)",
+      "redistributable": true,
+      "replace": true,
+      "notes": "guest 6 walk/idle/busy spritesheet; generated by tools/generate_assets.py from Kenney Toon Characters 1 (CC0), replace with anime art in Phase 1"
+    },
+    {
+      "path": "media/fonts/ark-pixel-12px-proportional-latin.ttf.woff2",
+      "kind": "font",
+      "license": "OFL-1.1",
+      "author": "TakWolf (Ark Pixel Font)",
+      "source": "https://github.com/TakWolf/ark-pixel-font",
+      "redistributable": true,
+      "replace": false,
+      "notes": "pixel font; OFL 1.1, see media/fonts/OFL.txt"
+    },
+    {
+      "path": "media/fonts/OFL.txt",
+      "kind": "license",
+      "license": "OFL-1.1",
+      "author": "TakWolf (Ark Pixel Font)",
+      "source": "https://openfontlicense.org",
+      "redistributable": true,
+      "replace": false,
+      "notes": "SIL Open Font License 1.1 text for Ark Pixel Font"
+    },
+    {
+      "path": "media/vendor/phaser-3.80.1.min.js",
+      "kind": "vendor",
+      "license": "MIT",
+      "author": "Photon Storm Ltd. (Phaser)",
+      "source": "https://phaser.io",
+      "redistributable": true,
+      "replace": false,
+      "notes": "Phaser 3.80.1 runtime"
+    },
+    {
+      "path": "images/icon.png",
+      "kind": "icon",
+      "license": "MIT",
+      "author": "desanterre (Star UI for Kilo)",
+      "source": "https://github.com/desanterre/star-ui-kilo",
+      "redistributable": true,
+      "replace": true,
+      "notes": "extension icon; branding refresh planned for Phase 5 (P7)"
+    },
+    {
+      "path": "images/panel-icon.svg",
+      "kind": "icon",
+      "license": "MIT",
+      "author": "desanterre (Star UI for Kilo)",
+      "source": "https://github.com/desanterre/star-ui-kilo",
+      "redistributable": true,
+      "replace": true,
+      "notes": "panel and activity bar icon; branding refresh planned for Phase 5 (P7)"
+    },
+    {
+      "path": "images/screenshot-meeting.png",
+      "kind": "screenshot",
+      "license": "LicenseRef-StarOfficeUI-NC",
+      "author": "Ring Hyacinth & Simon Lee (Star-Office-UI)",
+      "source": "https://github.com/ringhyacinth/Star-Office-UI",
+      "redistributable": false,
+      "replace": true,
+      "notes": "screenshot of a meeting; shows Star-Office-UI non-commercial art, replace after Phase 1 art"
+    },
+    {
+      "path": "images/screenshot-office.png",
+      "kind": "screenshot",
+      "license": "LicenseRef-StarOfficeUI-NC",
+      "author": "Ring Hyacinth & Simon Lee (Star-Office-UI)",
+      "source": "https://github.com/ringhyacinth/Star-Office-UI",
+      "redistributable": false,
+      "replace": true,
+      "notes": "screenshot of the office; shows Star-Office-UI non-commercial art, replace after Phase 1 art"
+    },
+    {
+      "path": "images/screenshot-profile.png",
+      "kind": "screenshot",
+      "license": "LicenseRef-StarOfficeUI-NC",
+      "author": "Ring Hyacinth & Simon Lee (Star-Office-UI)",
+      "source": "https://github.com/ringhyacinth/Star-Office-UI",
+      "redistributable": false,
+      "replace": true,
+      "notes": "screenshot of the profile panel; shows Star-Office-UI non-commercial art, replace after Phase 1 art"
+    }
+  ],
+  "inlineArt": [
+    {
+      "name": "PALETTE",
+      "file": "media/guests.js",
+      "symbol": "PALETTE",
+      "license": "MIT",
+      "author": "desanterre (Star UI for Kilo)",
+      "source": "media/guests.js",
+      "redistributable": true,
+      "replace": true,
+      "notes": "inline pixel prop palette; replace with anime art palette in Phase 1"
+    },
+    {
+      "name": "laptop",
+      "file": "media/guests.js",
+      "symbol": "ART",
+      "license": "MIT",
+      "author": "desanterre (Star UI for Kilo)",
+      "source": "media/guests.js",
+      "redistributable": true,
+      "replace": true,
+      "notes": "inline pixel prop drawn in code; replace with anime art in Phase 1"
+    },
+    {
+      "name": "terminal",
+      "file": "media/guests.js",
+      "symbol": "ART",
+      "license": "MIT",
+      "author": "desanterre (Star UI for Kilo)",
+      "source": "media/guests.js",
+      "redistributable": true,
+      "replace": true,
+      "notes": "inline pixel prop drawn in code; replace with anime art in Phase 1"
+    },
+    {
+      "name": "mug",
+      "file": "media/guests.js",
+      "symbol": "ART",
+      "license": "MIT",
+      "author": "desanterre (Star UI for Kilo)",
+      "source": "media/guests.js",
+      "redistributable": true,
+      "replace": true,
+      "notes": "inline pixel prop drawn in code; replace with anime art in Phase 1"
+    },
+    {
+      "name": "book",
+      "file": "media/guests.js",
+      "symbol": "ART",
+      "license": "MIT",
+      "author": "desanterre (Star UI for Kilo)",
+      "source": "media/guests.js",
+      "redistributable": true,
+      "replace": true,
+      "notes": "inline pixel prop drawn in code; replace with anime art in Phase 1"
+    },
+    {
+      "name": "magnifier",
+      "file": "media/guests.js",
+      "symbol": "ART",
+      "license": "MIT",
+      "author": "desanterre (Star UI for Kilo)",
+      "source": "media/guests.js",
+      "redistributable": true,
+      "replace": true,
+      "notes": "inline pixel prop drawn in code; replace with anime art in Phase 1"
+    },
+    {
+      "name": "gear",
+      "file": "media/guests.js",
+      "symbol": "ART",
+      "license": "MIT",
+      "author": "desanterre (Star UI for Kilo)",
+      "source": "media/guests.js",
+      "redistributable": true,
+      "replace": true,
+      "notes": "inline pixel prop drawn in code; replace with anime art in Phase 1"
+    },
+    {
+      "name": "thought",
+      "file": "media/guests.js",
+      "symbol": "ART",
+      "license": "MIT",
+      "author": "desanterre (Star UI for Kilo)",
+      "source": "media/guests.js",
+      "redistributable": true,
+      "replace": true,
+      "notes": "inline pixel prop drawn in code; replace with anime art in Phase 1"
+    },
+    {
+      "name": "beanbag",
+      "file": "media/guests.js",
+      "symbol": "ART",
+      "license": "MIT",
+      "author": "desanterre (Star UI for Kilo)",
+      "source": "media/guests.js",
+      "redistributable": true,
+      "replace": true,
+      "notes": "inline pixel prop drawn in code; replace with anime art in Phase 1"
+    },
+    {
+      "name": "mat",
+      "file": "media/guests.js",
+      "symbol": "ART",
+      "license": "MIT",
+      "author": "desanterre (Star UI for Kilo)",
+      "source": "media/guests.js",
+      "redistributable": true,
+      "replace": true,
+      "notes": "inline pixel prop drawn in code; replace with anime art in Phase 1"
+    },
+    {
+      "name": "pillow",
+      "file": "media/guests.js",
+      "symbol": "ART",
+      "license": "MIT",
+      "author": "desanterre (Star UI for Kilo)",
+      "source": "media/guests.js",
+      "redistributable": true,
+      "replace": true,
+      "notes": "inline pixel prop drawn in code; replace with anime art in Phase 1"
+    },
+    {
+      "name": "blanket",
+      "file": "media/guests.js",
+      "symbol": "ART",
+      "license": "MIT",
+      "author": "desanterre (Star UI for Kilo)",
+      "source": "media/guests.js",
+      "redistributable": true,
+      "replace": true,
+      "notes": "inline pixel prop drawn in code; replace with anime art in Phase 1"
+    },
+    {
+      "name": "sync",
+      "file": "media/guests.js",
+      "symbol": "ART",
+      "license": "MIT",
+      "author": "desanterre (Star UI for Kilo)",
+      "source": "media/guests.js",
+      "redistributable": true,
+      "replace": true,
+      "notes": "inline pixel prop drawn in code; replace with anime art in Phase 1"
+    },
+    {
+      "name": "spark",
+      "file": "media/guests.js",
+      "symbol": "ART",
+      "license": "MIT",
+      "author": "desanterre (Star UI for Kilo)",
+      "source": "media/guests.js",
+      "redistributable": true,
+      "replace": true,
+      "notes": "inline pixel prop drawn in code; replace with anime art in Phase 1"
+    },
+    {
+      "name": "drop",
+      "file": "media/guests.js",
+      "symbol": "ART",
+      "license": "MIT",
+      "author": "desanterre (Star UI for Kilo)",
+      "source": "media/guests.js",
+      "redistributable": true,
+      "replace": true,
+      "notes": "inline pixel prop drawn in code; replace with anime art in Phase 1"
+    }
+  ]
+}

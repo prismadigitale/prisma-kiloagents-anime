@@ -1,0 +1,36 @@
+{
+  "id": "guest-2",
+  "version": 1,
+  "role": "guest",
+  "slot": 2,
+  "name": "Guest 2",
+  "textures": {
+    "guest_anim_2": {
+      "type": "spritesheet",
+      "file": "guest_anim_2.webp",
+      "frameWidth": 96,
+      "frameHeight": 128
+    }
+  },
+  "sheet": "guest_anim_2",
+  "scale": 1.1,
+  "meta": {
+    "foot": 128,
+    "top": 31,
+    "cx": 48,
+    "belly": 103,
+    "lie": 10
+  },
+  "animation": {
+    "framesPerDirection": 4,
+    "directions": {
+      "right": 0,
+      "left": 4
+    },
+    "frameRate": {
+      "walk": 8,
+      "idle": 2.5,
+      "busy": 5
+    }
+  }
+}

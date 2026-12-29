@@ -1,0 +1,12 @@
+**
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!CREDITS.md
+!assets-licenses.json
+!dist/extension.js
+!plugin/star-ui-kilo.js
+!media/**
+!images/icon.png
+!images/panel-icon.svg

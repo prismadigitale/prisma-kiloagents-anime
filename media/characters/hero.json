@@ -1,0 +1,38 @@
+{
+  "id": "hero",
+  "version": 1,
+  "role": "hero",
+  "name": "Main character",
+  "textures": {
+    "star_idle": { "type": "spritesheet", "file": "star-idle-v5.png", "frameWidth": 256, "frameHeight": 256 },
+    "star_working": { "type": "spritesheet", "file": "star-working-spritesheet-grid.webp", "frameWidth": 300, "frameHeight": 300 },
+    "error_bug": { "type": "spritesheet", "file": "error-bug-spritesheet-grid.webp", "frameWidth": 220, "frameHeight": 220 },
+    "sync_anim": { "type": "spritesheet", "file": "sync-animation-v3-grid.webp", "frameWidth": 256, "frameHeight": 256 }
+  },
+  "clips": {
+    "star_idle": { "texture": "star_idle", "start": 0, "end": 46, "frameRate": 8, "repeat": -1 },
+    "star_working": { "texture": "star_working", "start": 0, "end": 37, "frameRate": 10, "repeat": -1 },
+    "error_bug": { "texture": "error_bug", "start": 0, "end": 71, "frameRate": 8, "repeat": -1 },
+    "sync_anim": { "texture": "sync_anim", "start": 1, "end": 47, "frameRate": 4, "repeat": -1, "minTextureFrames": 3, "hiddenFrame": 0 }
+  },
+  "states": {
+    "idle": { "clip": "star_idle", "x": 798, "y": 272, "depth": 376, "alpha": 0.95, "scale": 1, "label": { "x": 798, "y": 154 } },
+    "work": { "clip": "star_working", "x": 217, "y": 285, "depth": 520, "scale": 0.9, "label": { "x": 217, "y": 160 } },
+    "error": { "clip": "error_bug", "x": 1007, "y": 221, "depth": 304, "scale": 0.9, "label": { "x": 1007, "y": 118 } },
+    "syncing": { "clip": "sync_anim", "x": 1157, "y": 592, "depth": 665, "scale": 1, "label": { "x": 1157, "y": 480 } }
+  },
+  "stateMap": {
+    "idle": "idle",
+    "writing": "work",
+    "researching": "work",
+    "executing": "work",
+    "error": "error",
+    "syncing": "syncing"
+  },
+  "label": {
+    "depth": 2601,
+    "alertDepth": 2602,
+    "fontSize": "16px",
+    "alertFontSize": "22px"
+  }
+}

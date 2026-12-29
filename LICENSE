@@ -1,0 +1,63 @@
+# Prisma Kilo Agents Anime — License & Usage Notice
+
+Prisma Kilo Agents Anime is an independent project based on **Star UI for Kilo** v0.1.7
+(<https://github.com/desanterre/star-ui-kilo>) and its fork
+`prismadigitale/star-ui-kilo-cartoon`. Star UI for Kilo is in turn a fork of
+[Star-Office-UI](https://github.com/ringhyacinth/Star-Office-UI) by Ring Hyacinth & Simon Lee,
+adapted into a VS Code extension for Kilo Code.
+
+The source code is MIT licensed. Third-party art, fonts, runtime and pending assets are covered by
+their own terms, listed in `assets-licenses.json` and `CREDITS.md`.
+
+## 1. Code (MIT)
+
+This covers the source code of this repository (`src/`, `plugin/`, `media/*.js`, `media/*.css`,
+`scripts/`, `dev/`, `test/`, `schemas/`, manifests) including the parts adapted from
+Star-Office-UI and Star UI for Kilo.
+
+MIT License
+
+Copyright (c) 2026 Prisma Digitale contributors
+Copyright (c) 2026 desanterre (Star UI for Kilo)
+Copyright (c) 2026 Ring Hyacinth & Simon Lee (Star-Office-UI, original scene layout and game logic)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## 2. Art and third-party assets
+
+See `CREDITS.md` for provenance and `assets-licenses.json` for the per-file registry.
+
+- **CC0 1.0**: main character sprites derived from Chibi Swordman by sonild; guest sprites from
+  Kenney Toon Characters 1.
+- **SIL Open Font License 1.1**: Ark Pixel Font (`media/fonts/`, see `media/fonts/OFL.txt`).
+- **MIT**: Phaser 3.80.1 (`media/vendor/phaser-3.80.1.min.js`), Photon Storm Ltd.
+- **Pending replacement — non-commercial only**: the Star-Office-UI room art still present in
+  `media/assets/` (backgrounds, furniture, decorations, animations) and the screenshots in
+  `images/` come from Star-Office-UI and are licensed for non-commercial learning, demonstration
+  and idea sharing only. They are kept temporarily while the anime art is being produced and
+  **must be replaced before any public package or release**. `npm run validate:release` fails
+  while any non-redistributable asset remains in `assets-licenses.json`.
+- The inline pixel props in `media/guests.js` were authored in Star UI for Kilo (MIT) and are
+  marked for replacement as part of the anime art refresh.
+
+## 3. Trademarks
+
+"Kilo" and "Kilo Code" are trademarks of their respective owners. This project is an independent
+community extension and is not affiliated with or endorsed by Kilo Code or by the authors of
+Star-Office-UI.
