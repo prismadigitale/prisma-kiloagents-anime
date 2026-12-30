@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.3.0-dev
+
+- Phase 1 — anime character engine and original MVP art:
+  - original anime chibi cast (hero Hikari + 6 developer guests, male/female) with 7 expressions,
+    automatic blink, developer outfits/accessories; part-based rig (SVG sources, 2x atlases);
+  - `CharacterFactory` / `RigCharacter` / `AnimationController` (rig timeline clips + cut-in
+    sprite sheets, debounce/priority, one-shot, locomotion, prop sockets, expression fallback);
+  - 22 Activities mapped to clips/expressions/props, shared clip library (locomotion, base,
+    work, social, negative, cut-in) and hero cut-in sheet `cutin_task_complete`;
+  - original vector prop set (laptop, terminal, tablet, phone, book, magnifier, mug, gear,
+    thought, spark, drop, question, zzz, clipboard) replacing the inline pixel ART/PALETTE;
+  - character manifest v2 + updated JSON Schema/validators (empty atlas frames, parts/groups,
+    sockets, clips, activity coverage, sheet frames);
+  - deterministic rig gallery + Playwright golden screenshots (`npm run golden`) in CI;
+  - removed Phase 0 CC0/pixel placeholder sprites, sources and inline pixel props;
+  - `docs/CHARACTERS.md` rig/cast documentation.
+
 ## 0.2.0-dev
 
 - Phase 0 bootstrap of **Prisma Kilo Agents Anime**, based on Star UI for Kilo 0.1.7:

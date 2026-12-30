@@ -149,6 +149,7 @@ export function renderOfficeHtml(opts: HtmlOptions): string {
 <script id="boot" type="application/json">${boot}</script>
 <script nonce="${nonce}" src="${media}/vendor/phaser-3.80.1.min.js"></script>
 <script nonce="${nonce}" src="${media}/i18n.js"></script>
+<script nonce="${nonce}" src="${media}/engine/character/index.js"></script>
 <script nonce="${nonce}" src="${media}/guests.js"></script>
 <script nonce="${nonce}" src="${media}/office.js"></script>
 </body>

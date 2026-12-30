@@ -60,15 +60,17 @@ describe("manifest validators", () => {
   it("fails on a fixture with an empty sprite frame", async () => {
     const dir = fixture(false)
     try {
-      await sharp({ create: { width: 384, height: 256, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
-        .webp({ lossless: true })
-        .toFile(path.join(dir, "media", "assets", "blank-guest.webp"))
-      editJson(path.join(dir, "media", "characters", "guest-1.json"), (guest) => {
-        guest.textures.guest_anim_1.file = "blank-guest.webp"
+      const atlasImage = path.join(dir, "media", "assets", "characters", "guest-1", "atlas.png")
+      const meta = await sharp(atlasImage).metadata()
+      await sharp({
+        create: { width: meta.width!, height: meta.height!, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
       })
+        .png()
+        .toFile(atlasImage + ".blank")
+      fs.renameSync(atlasImage + ".blank", atlasImage)
       const res = runValidator("validate-scenes.mjs", dir)
       assert.notEqual(res.status, 0, res.output)
-      assert.match(res.output, /frame 0 is empty/)
+      assert.match(res.output, /is empty in media\/assets\/characters\/guest-1\/atlas\.png/)
     } finally {
       fs.rmSync(dir, { recursive: true, force: true })
     }

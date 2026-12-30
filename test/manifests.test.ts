@@ -14,6 +14,13 @@ describe("manifest bundle", () => {
     assert.equal(Object.keys(manifests.characters).length, 7)
     assert.ok(manifests.characters.hero)
     for (let n = 1; n <= 6; n++) assert.ok(manifests.characters[`guest-${n}`])
+    for (const doc of Object.values(manifests.characters) as any[]) {
+      assert.equal(doc.version, 2)
+      assert.equal(doc.expressions.length, 7)
+      assert.equal(Object.keys(doc.activities).length, 22)
+      assert.ok(doc.parts.face.frames.neutral)
+      assert.ok(doc.clips[doc.activities.coding.clip])
+    }
   })
 
   it("embeds the manifests in the webview boot data", () => {

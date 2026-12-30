@@ -1,15 +1,11 @@
-// Star Office for Kilo — guests: every agent other than the main character.
-// Each guest is a small pixel character that walks around walls and furniture, goes to the room that
-// matches what it does, and acts it out, like Star does:
-//   working -> the office (left room), around the lead's desk: laptop, terminal, book, magnifier
-//   idle    -> the lounge (middle room): coffee, reading, beanbag, stretching
-//   error   -> the server room (top right): confused, question marks
-//   syncing -> the bedroom (bottom right): asleep on a futon, like Star in her bed
-// Plain script: the webview loads it before office.js, and the unit tests require it.
+// Prisma Kilo Agents Anime — guests: every agent other than the main character.
+// Each guest is an anime chibi rig (media/engine/character + manifest v2) that walks on the scene
+// grid, goes to the room matching its activity and acts it out with clips/expressions/props.
+// Plain script: the webview loads it after the character engine; the unit tests require it.
 ;(function (root) {
   "use strict"
 
-  // ---------- office map: comes from the scene manifest (floor rectangles are [x0, y0, x1, y1]) ----------
+  // ---------- map helpers (grid and rectangles come from the scene manifest) ----------
   const inRect = (r, x, y) => x >= r[0] && x < r[2] && y >= r[1] && y < r[3]
   function walkable(map, x, y) {
     return map.floor.some((r) => inRect(r, x, y)) && !map.obstacles.some((r) => inRect(r, x, y))
@@ -27,7 +23,6 @@
     return [Math.max(0, Math.min(cols - 1, Math.floor(x / cell))), Math.max(0, Math.min(rows - 1, Math.floor(y / cell)))]
   }
 
-  // Nearest walkable cell, searching in growing squares.
   function nearestCell(grid, x, y, map) {
     const { cell, cols, rows } = map.grid
     const [c0, r0] = cellOf(map, x, y)
@@ -56,7 +51,6 @@
     const steps = Math.ceil(dist / 4)
     for (let i = 1; i < steps; i++) {
       const t = i / steps
-      // The first and last few pixels may sit on the edge of a spot.
       if (t * dist < 6 || (1 - t) * dist < 6) continue
       const x = a.x + (b.x - a.x) * t
       const y = a.y + (b.y - a.y) * t
@@ -66,7 +60,7 @@
     return true
   }
 
-  // A* over the grid (8 directions, no corner cutting), then straightened: the waypoints to walk to.
+  // A* over the grid (8 directions, no corner cutting), then straightened.
   function findPath(grid, from, to, map) {
     const { cell, cols, rows } = map.grid
     const start = nearestCell(grid, from.x, from.y, map)
@@ -157,107 +151,12 @@
     return out
   }
 
-  // ---------- pixel props, drawn at the guests' scale (1 pixel = 4 screen pixels) ----------
-  const PALETTE = {
-    k: "#1a1b2f", d: "#1b2a3a", b: "#5ec8ff", c: "#d7f3ff", G: "#39ff88", g: "#1f7a45",
-    L: "#c9ced9", M: "#7d8597", w: "#ffffff", r: "#e4572e", n: "#6f4518", p: "#fff4d6",
-    P: "#d9c7a0", s: "#e8e8f0", o: "#ff9f43", O: "#c9712b", y: "#ffd166", Y: "#c99a2e",
-    B: "#5b7fc7", C: "#3d5a99", m: "#b08968", q: "#8a6a4d",
-  }
-  const row = (edge, fill, width) => edge + fill.repeat(width - 2) + edge
-  const laptopFrame = (lines) => [".kkkkkkkkk.", ".kdddddddk.", ...lines, ".kdddddddk.", ".kkkkkkkkk.", "kMLLLLLLLMk", ".kkkkkkkkk."]
-  const ART = {
-    laptop: [
-      laptopFrame([".kdbbcddck.", ".kddcbbbdk.", ".kdbcddddk."]),
-      laptopFrame([".kddcbbbdk.", ".kdbcddddk.", ".kdbbbcddk."]),
-      laptopFrame([".kdbcddddk.", ".kdbbbcddk.", ".kdcbddbdk."]),
-    ],
-    terminal: [
-      laptopFrame([".kdGGgdddk.", ".kdgGGGddk.", ".kdGdddddk."]),
-      laptopFrame([".kdgGGGddk.", ".kdGdddddk.", ".kdGGgGGdk."]),
-      laptopFrame([".kdGdddddk.", ".kdGGgGGdk.", ".kdGwddddk."]),
-    ],
-    mug: [
-      ["..s....", ".s.....", "..s....", "...s...", "kkkkk..", "knnnkkk", "krrrk.k", "krrrkkk", "kkkkk.."],
-      ["...s...", "..s....", ".s.....", "..s....", "kkkkk..", "knnnkkk", "krrrk.k", "krrrkkk", "kkkkk.."],
-    ],
-    book: [
-      ["kkkkk.kkkkk", "kppppkppppk", "kpPPpkpPPpk", "kppppkppppk", "kpPPpkpPPpk", "knnnnknnnnk"],
-      ["kkkkk..kk..", "kppppkkppk.", "kpPPpkpPpk.", "kppppkppppk", "kpPPpkpPPpk", "knnnnknnnnk"],
-    ],
-    magnifier: [[".kkk...", "kwcck..", "kccck..", "kccck..", ".kkkq..", "....qq.", ".....qq"]],
-    gear: [
-      ["...k...", ".kyyyk.", ".yYkYy.", "kyk.kyk", ".yYkYy.", ".kyyyk.", "...k..."],
-      [".k...k.", "..yyy..", ".yYkYy.", ".yk.ky.", ".yYkYy.", "..yyy..", ".k...k."],
-    ],
-    thought: [1, 2, 3].map((dots) => [
-      "..kkkkkkk..",
-      ".kwwwwwwwk.",
-      "kwwwwwwwwwk",
-      "kw" + "kw".repeat(dots) + "ww".repeat(4 - dots) + "k",
-      "kwwwwwwwwwk",
-      ".kwwwwwwwk.",
-      "..kkkkkkk..",
-    ]),
-    beanbag: [["....kkkkkkkk....", "..kkookoooookk..", ".kooooyoooooooOk", "koooooooooooooOk", "kOoooooooooooOOk", ".kOOOOOOOOOOOOk.", "..kkkkkkkkkkkk.."]],
-    // futon, pillow and blanket for a guest lying on its side (seen from above)
-    mat: [[row(".", "k", 38), ...Array.from({ length: 26 }, (_, i) => row("k", i % 6 === 5 ? "P" : "p", 38)), row(".", "k", 38)]],
-    pillow: [[row(".", "k", 8), ...Array.from({ length: 12 }, () => row("k", "w", 8)), row(".", "k", 8)]],
-    blanket: [[row(".", "k", 16), ...Array.from({ length: 20 }, (_, i) => "kc" + (i % 4 === 1 ? "BBwBBBwBBBwB" : "BBBBBBBBBBBB") + "Ck"), row(".", "k", 16)]],
-    sync: [["..kkkkk..", ".kbbbbbk.", "kbk...kbk", "kbk....k.", ".........", ".k....kbk", "kbk...kbk", ".kbbbbbk.", "..kkkkk.."]],
-    spark: [[".w.", "wyw", ".w."]],
-    drop: [[".b.", "bcb", "bbb", ".b."]],
-  }
-
-  function makeTextures(scene) {
-    for (const [name, frames] of Object.entries(ART)) {
-      const key = `prop_${name}`
-      if (scene.textures.exists(key)) continue
-      const w = frames[0][0].length
-      const h = frames[0].length
-      const tex = scene.textures.createCanvas(key, w * frames.length, h)
-      const ctx = tex.getContext()
-      frames.forEach((rows, f) =>
-        rows.forEach((line, y) =>
-          [...line].forEach((ch, x) => {
-            if (ch === "." || !PALETTE[ch]) return
-            ctx.fillStyle = PALETTE[ch]
-            ctx.fillRect(f * w + x, y, 1, 1)
-          }),
-        ),
-      )
-      tex.refresh()
-      frames.forEach((_, f) => tex.add(f, 0, f * w, 0, w, h))
-    }
-  }
-
-  // ---------- guest sprites: frame sizes, anchors and clip rates come from characters/guest-*.json ----------
   function guestDefs(characters) {
     const bySlot = new Map()
     for (const def of Object.values(characters || {})) {
       if (def && def.role === "guest") bySlot.set(def.slot, def)
     }
     return bySlot
-  }
-
-  function makeAnims(scene, defs) {
-    for (const def of defs.values()) {
-      const n = def.slot
-      const sheet = def.sheet
-      const dirs = def.animation.directions
-      const count = def.animation.framesPerDirection
-      const rate = def.animation.frameRate
-      const add = (key, start, fps) => {
-        if (scene.anims.exists(key)) return
-        scene.anims.create({ key, frames: scene.anims.generateFrameNumbers(sheet, { start, end: start + count - 1 }), frameRate: fps, repeat: -1 })
-      }
-      add(`g${n}_walk_r`, dirs.right, rate.walk)
-      add(`g${n}_walk_l`, dirs.left, rate.walk)
-      add(`g${n}_idle_r`, dirs.right, rate.idle)
-      add(`g${n}_idle_l`, dirs.left, rate.idle)
-      add(`g${n}_busy_r`, dirs.right, rate.busy)
-      add(`g${n}_busy_l`, dirs.left, rate.busy)
-    }
   }
 
   function hashIndex(name, mod) {
@@ -272,20 +171,47 @@
     return char.busy || char.waiting || char.state !== "idle" ? "work" : "idle"
   }
 
+  function fallbackActivity(state) {
+    if (state === "error") return "error"
+    if (state === "syncing") return "syncing"
+    if (state === "researching") return "searching"
+    if (state === "executing") return "terminal"
+    if (state === "writing") return "coding"
+    return "idle"
+  }
+
+  // Which rig activity/expression a guest shows in its zone/spot.
+  function desiredActivity(zone, spot, char) {
+    if (zone === "error") return { activity: char.activity || "error" }
+    if (zone === "sync") {
+      const a = char.activity
+      return { activity: a === "retrying" || a === "syncing" ? a : "sleeping" }
+    }
+    if (zone === "idle") {
+      const pose = (spot && spot.pose) || "stand"
+      if (pose === "coffee") return { activity: "coffee" }
+      if (pose === "read") return { activity: "reading" }
+      if (pose === "sit") return { activity: "idle", clip: "sit" }
+      if (pose === "stretch") return { activity: "idle", clip: "stretch" }
+      return { activity: "idle" }
+    }
+    if (char.waiting) return { activity: char.waiting.kind === "question" ? "asking" : "waiting" }
+    return { activity: char.activity || fallbackActivity(char.state) }
+  }
+
   function createGuests(scene, opts) {
     const font = (opts && opts.font) || "monospace"
     const onClick = (opts && opts.onClick) || (() => {})
     const sceneManifest = opts && opts.scene
     if (!sceneManifest || !sceneManifest.map) throw new Error("createGuests requires opts.scene (scene manifest)")
+    const factory = root.StarCharacter && root.StarCharacter.CharacterFactory
+    if (!factory) throw new Error("character engine (StarCharacter) is not loaded")
     const map = sceneManifest.map
     const SPOTS = map.spots
     const SPEED = map.speeds
-    const PROP_SCALE = map.propScale
     const defs = guestDefs(opts && opts.characters)
     const grid = buildGrid(map)
     const guests = new Map()
-    makeTextures(scene)
-    makeAnims(scene, defs)
 
     const spotKey = (zone, spot) => `${zone}:${spot}`
     function occupancy() {
@@ -294,7 +220,6 @@
       return taken
     }
 
-    // Meeting members get the spots nearest to the lead's desk, other workers the farthest ones.
     function pickSpot(zone, near, taken, exclude) {
       const spots = SPOTS[zone]
       const order = spots.map((_, i) => i)
@@ -302,7 +227,6 @@
       if (zone === "idle") order.sort(() => Math.random() - 0.5)
       const free = order.filter((i) => i !== exclude && !taken.get(spotKey(zone, i)))
       if (free.length) return { spot: free[0], extra: 0 }
-      // Crowded: share the least busy spot, a step aside.
       const spot = order.reduce((a, b) => ((taken.get(spotKey(zone, b)) || 0) < (taken.get(spotKey(zone, a)) || 0) ? b : a))
       return { spot, extra: taken.get(spotKey(zone, spot)) || 1 }
     }
@@ -315,244 +239,45 @@
       return { x: s.x, y: s.y }
     }
 
-    function head(g) {
-      if (g.pose === "sleep") return { x: g.x - g.h + 16, y: g.y + g.meta.lie - 30 }
-      return { x: g.x, y: g.y + g.oy - g.h }
-    }
-
-    function setFacing(g, face) {
-      g.face = face
-      const m = g.meta
-      g.sprite.setOrigin((face > 0 ? m.cx : g.frameW - m.cx) / g.frameW, m.foot / g.frameH)
-    }
-
-    function play(g, kind) {
-      const key = `g${g.n}_${kind}_${g.face > 0 ? "r" : "l"}`
-      if (g.sprite.anims.currentAnim?.key !== key || !g.sprite.anims.isPlaying) g.sprite.anims.play(key, true)
-    }
-
-    // ---------- poses ----------
-    function prop(g, name, frame, depthOffset) {
-      const img = scene.add.image(g.x, g.y, `prop_${name}`, frame || 0).setScale(PROP_SCALE).setOrigin(0.5)
-      img.depthOffset = depthOffset || 0.2
-      img.setInteractive({ useHandCursor: true })
-      img.on("pointerdown", () => onClick(g.name))
-      g.props.push(img)
-      return img
-    }
-    function mark(g, text, color, size) {
-      const t = scene.add
-        .text(g.x, g.y, text, { fontFamily: font, fontSize: `${size || 16}px`, fill: color, stroke: "#1a1b2f", strokeThickness: 3 })
-        .setOrigin(0.5)
-      t.depthOffset = 0.4
-      g.props.push(t)
-      return t
-    }
-
-    function clearPose(g) {
-      for (const p of g.props) p.destroy()
-      g.props = []
-      g.pose = null
-      g.tick = null
-      g.ox = 0
-      g.oy = 0
-      g.sprite.setAngle(0)
-      g.sprite.setScale(g.scale)
-      g.sprite.clearTint()
-    }
-
-    function setPose(g, pose) {
-      clearPose(g)
-      g.pose = pose
-      g.poseAt = scene.time.now
-      const hand = (g.meta.foot - g.meta.belly) * g.scale
-      const hands = () => ({ x: g.x + g.face * 24, y: g.y + g.oy - hand })
-      switch (pose) {
-        case "laptop":
-        case "terminal": {
-          const screen = prop(g, pose === "laptop" ? "laptop" : "terminal")
-          const spark = prop(g, "spark")
-          const gear = pose === "terminal" ? prop(g, "gear") : null
-          play(g, "busy")
-          g.tick = (t) => {
-            g.oy = Math.floor(t / 130) % 2 ? -2 : 0 // typing
-            const p = hands()
-            screen.setFrame(Math.floor(t / 260) % 3).setPosition(p.x, p.y + 4)
-            const phase = t % 700
-            spark.setVisible(phase < 140).setPosition(p.x + ((Math.floor(t / 700) * 7) % 17) - 8, p.y - 14 - phase / 20)
-            if (gear) {
-              const hd = head(g)
-              gear.setFrame(Math.floor(t / 180) % 2).setPosition(hd.x - g.face * 30, hd.y + 10)
-            }
-          }
-          break
-        }
-        case "think": {
-          const cloud = prop(g, "thought")
-          play(g, "idle")
-          g.tick = (t) => {
-            const hd = head(g)
-            cloud.setFrame(Math.floor(t / 450) % 3).setPosition(hd.x + g.face * 34, hd.y - 44 + Math.sin(t / 500) * 2)
-          }
-          break
-        }
-        case "search": {
-          const glass = prop(g, "magnifier")
-          const q = mark(g, "?", "#ffd166", 18)
-          play(g, "busy")
-          g.tick = (t) => {
-            const p = hands()
-            glass.setPosition(p.x + Math.sin(t / 350) * 12, p.y - 4 + Math.cos(t / 280) * 3)
-            const phase = t % 3500
-            const hd = head(g)
-            q.setVisible(phase < 1200).setPosition(hd.x + g.face * 30, hd.y + 4 - phase / 60).setAlpha(1 - phase / 1400)
-          }
-          break
-        }
-        case "read": {
-          const book = prop(g, "book")
-          play(g, "idle")
-          g.tick = (t) => {
-            const p = hands()
-            book.setFrame(t % 3200 < 260 ? 1 : 0).setPosition(p.x - g.face * 4, p.y + 2)
-          }
-          break
-        }
-        case "wave": {
-          play(g, "idle")
-          g.tick = (t) => {
-            const phase = t % 1400
-            g.oy = phase < 400 ? -Math.sin((phase / 400) * Math.PI) * 10 : 0
-          }
-          break
-        }
-        case "coffee": {
-          const mug = prop(g, "mug")
-          play(g, "idle")
-          g.tick = (t) => {
-            const p = hands()
-            const phase = (t + g.seed) % 6500
-            const sip = phase < 900 ? Math.sin((phase / 900) * Math.PI) : 0
-            const hd = head(g)
-            mug.setFrame(Math.floor(t / 350) % 2).setPosition(p.x - g.face * 8 * sip, p.y - 8 - sip * (p.y - hd.y - 40))
-          }
-          break
-        }
-        case "sit": {
-          const bag = prop(g, "beanbag", 0, 0.5)
-          play(g, "idle")
-          g.oy = 10
-          g.tick = () => bag.setPosition(g.x, g.y + 2)
-          break
-        }
-        case "stretch": {
-          play(g, "idle")
-          g.tick = (t) => {
-            const phase = (t + g.seed) % 7000
-            const s = phase < 800 ? Math.sin((phase / 800) * Math.PI) : 0
-            g.sprite.setScale(g.scale * (1 - s * 0.0625), g.scale * (1 + s * 0.1125))
-          }
-          break
-        }
-        case "confused": {
-          const marks = [0, 1, 2].map(() => mark(g, "?", "#c9712b", 18))
-          const drop = prop(g, "drop")
-          play(g, "idle")
-          g.tick = (t) => {
-            const hd = head(g)
-            marks.forEach((m, i) => {
-              const a = t / 600 + (i * Math.PI * 2) / 3
-              m.setPosition(hd.x + Math.cos(a) * 34, hd.y + 12 + Math.sin(a) * 10).setAlpha(0.55 + 0.45 * Math.sin(t / 300 + i))
-            })
-            const shake = t % 2000 < 500
-            g.ox = shake ? Math.sin(t / 30) * 2 : 0
-            if (shake && Math.floor(t / 2000) % 2) g.sprite.setTint(0xffb4b4)
-            else g.sprite.clearTint()
-            const fall = (t + g.seed) % 2600
-            drop.setVisible(fall < 900).setPosition(hd.x - g.face * 16, hd.y + 12 + fall / 30).setAlpha(1 - fall / 900)
-          }
-          break
-        }
-        case "sleep": {
-          const mat = prop(g, "mat", 0, -0.6)
-          const pillow = prop(g, "pillow", 0, -0.3)
-          const blanket = prop(g, "blanket", 0, 0.5)
-          const spin = prop(g, "sync")
-          const zs = [0, 1, 2].map(() => mark(g, "z", "#dbeafe", 16))
-          g.sprite.anims.stop()
-          g.sprite.setFrame(4)
-          setFacing(g, -1)
-          g.sprite.setAngle(-90)
-          g.tick = (t) => {
-            const mid = g.y + g.meta.lie
-            const breathe = Math.sin(t / 700) * 1.5
-            mat.setPosition(g.x - g.h / 2 + 4, mid + 6)
-            pillow.setPosition(g.x - g.h + 10, mid)
-            blanket.setPosition(g.x - 26, mid + breathe)
-            spin.setPosition(g.x - g.h / 2, mid - 62).setAngle((t / 6) % 360)
-            zs.forEach((z, i) => {
-              const k = ((t / 1000 + i * 0.8) % 2.4) / 2.4
-              z.setPosition(g.x - g.h + 4 + k * 22, mid - 40 - k * 40).setAlpha(1 - k).setFontSize(12 + k * 10)
-            })
-          }
-          break
-        }
-        default: {
-          // stand: breathe, and look around now and then
-          play(g, "idle")
-          g.tick = (t) => {
-            const look = Math.floor((t + g.seed) / 4500) % 3 === 2 ? -g.spotFace : g.spotFace
-            if (look !== g.face) {
-              setFacing(g, look)
-              play(g, "idle")
-            }
-          }
-        }
-      }
-    }
-
-    function poseFor(g) {
-      const char = g.char
+    function applyDesired(g) {
       const spot = SPOTS[g.zone][g.spot]
-      if (g.zone === "error") return "confused"
-      if (g.zone === "sync") return "sleep"
-      if (g.zone === "idle") return spot.pose || "stand"
-      if (char.waiting) return "wave"
-      if (char.state === "researching") return spot.shelf ? "read" : "search"
-      if (char.state === "executing") return "terminal"
-      if (char.detail && char.detail.kind === "thinking") return "think"
-      return "laptop"
+      const desired = desiredActivity(g.zone, spot, g.char)
+      g.rig.setActivity(desired.activity, { clip: desired.clip })
     }
 
-    // ---------- movement ----------
     function goTo(g, zone, choice) {
       g.zone = zone
       g.spot = choice.spot
       g.spotFace = SPOTS[zone][choice.spot].face || 1
       const dest = spotPoint(zone, choice.spot, choice.extra)
-      clearPose(g)
       g.arrived = false
+      g.rig.setLocomotion("walk")
       g.path = findPath(grid, { x: g.x, y: g.y }, dest, map) || [dest]
     }
 
     function arrive(g) {
       g.arrived = true
       g.nextWanderAt = scene.time.now + 25000 + Math.random() * 35000
-      setFacing(g, g.spotFace)
-      setPose(g, poseFor(g))
+      g.rig.setLocomotion(null)
+      g.rig.setFacing(g.spotFace)
+      applyDesired(g)
     }
 
     function spawn(char, zone, taken) {
       const n = hashIndex(char.name, 6)
       const def = defs.get(n)
       if (!def) throw new Error(`guest character manifest missing for slot ${n}`)
-      const sheet = def.textures[def.sheet]
       const choice = pickSpot(zone, char.inMeeting, taken)
       taken.set(spotKey(zone, choice.spot), (taken.get(spotKey(zone, choice.spot)) || 0) + 1)
       const at = spotPoint(zone, choice.spot, choice.extra)
-      const sprite = scene.add.sprite(at.x, at.y, def.sheet, 0).setScale(def.scale)
-      sprite.setInteractive({ useHandCursor: true })
-      sprite.on("pointerdown", () => onClick(char.name))
+      const rig = factory.create(scene, def, {
+        x: at.x,
+        y: at.y,
+        depth: at.y,
+        scale: def.displayScale,
+        seed: n * 977 + char.name.length * 31,
+        onClick: () => onClick(char.name),
+      })
       const nameText = scene.add
         .text(at.x, at.y, "", { fontFamily: font, fontSize: "15px", fill: "#ffffff", stroke: "#000", strokeThickness: 4 })
         .setOrigin(0.5)
@@ -564,33 +289,21 @@
         .setOrigin(0.5)
         .setDepth(2660)
         .setVisible(false)
-      const meta = def.meta
       const g = {
         name: char.name,
         n,
-        meta,
-        scale: def.scale,
-        frameW: sheet.frameWidth,
-        frameH: sheet.frameHeight,
-        h: (meta.foot - meta.top) * def.scale,
-        sprite,
+        def,
+        rig,
         nameText,
         alert,
         char,
         x: at.x,
         y: at.y,
-        ox: 0,
-        oy: 0,
-        face: 1,
         zone,
         spot: choice.spot,
         spotFace: SPOTS[zone][choice.spot].face || 1,
         path: [],
         arrived: false,
-        props: [],
-        pose: null,
-        tick: null,
-        seed: Math.floor(Math.random() * 5000),
         nextWanderAt: 0,
       }
       guests.set(char.name, g)
@@ -599,8 +312,7 @@
     }
 
     function remove(g) {
-      clearPose(g)
-      g.sprite.destroy()
+      g.rig.destroy()
       g.nameText.destroy()
       g.alert.destroy()
       guests.delete(g.name)
@@ -627,8 +339,7 @@
             taken.set(spotKey(zone, choice.spot), (taken.get(spotKey(zone, choice.spot)) || 0) + 1)
             goTo(g, zone, choice)
           } else if (g.arrived) {
-            const pose = poseFor(g)
-            if (pose !== g.pose) setPose(g, pose)
+            applyDesired(g)
           }
         }
         const count = char.activeSessions > 1 ? ` ×${char.activeSessions}` : ""
@@ -655,33 +366,25 @@
             g.x += (dx / dist) * step
             g.y += (dy / dist) * step
           }
-          if (Math.abs(dx) > 1) setFacing(g, dx > 0 ? 1 : -1)
-          play(g, "walk")
-          g.ox = 0
-          g.oy = -Math.abs(Math.sin(time / 95)) * 3 // steps
+          if (Math.abs(dx) > 1) g.rig.setFacing(dx > 0 ? 1 : -1)
         } else if (!g.arrived) {
           arrive(g)
         } else if (g.zone === "idle" && time > g.nextWanderAt) {
-          // Idle agents change spot now and then, calmly.
           g.nextWanderAt = time + 25000 + Math.random() * 35000
           if (Math.random() < 0.5) {
             const choice = pickSpot("idle", false, occupancy(), g.spot)
             if (choice.spot !== g.spot && !choice.extra) goTo(g, "idle", choice)
           }
-        } else if (g.tick) {
-          g.tick(time)
         }
-        g.sprite.setPosition(g.x + g.ox, g.y + g.oy)
-        g.sprite.setDepth(g.y)
-        for (const p of g.props) p.setDepth(g.y + (p.depthOffset || 0))
-        const hd = head(g)
+        g.rig.setPosition(g.x, g.y)
+        g.rig.update(time, delta)
+        const hd = g.rig.headPoint()
         g.nameText.setPosition(hd.x, hd.y - 14)
         g.alert.setPosition(hd.x, hd.y - 38)
       }
       separateLabels()
     }
 
-    // Two characters side by side: the name of the one further back moves up, so both stay readable.
     function separateLabels() {
       const list = [...guests.values()].sort((a, b) => b.y - a.y)
       for (let i = 1; i < list.length; i++) {
@@ -696,7 +399,6 @@
       }
     }
 
-    // Frames stop while the office is hidden: on return, agents are already where they were heading.
     function snapToTargets() {
       for (const g of guests.values()) {
         if (!g.path.length) continue
@@ -712,11 +414,11 @@
       update,
       snapToTargets,
       has: (name) => guests.has(name),
-      headOf: (name) => (guests.has(name) ? head(guests.get(name)) : null),
+      headOf: (name) => (guests.has(name) ? guests.get(name).rig.headPoint() : null),
     }
   }
 
-  const api = { ART, PALETTE, walkable, buildGrid, findPath, zoneOf, createGuests }
+  const api = { walkable, buildGrid, findPath, zoneOf, desiredActivity, fallbackActivity, createGuests }
   if (typeof module === "object" && module.exports) module.exports = api
   else root.StarGuests = api
 })(typeof window !== "undefined" ? window : globalThis)

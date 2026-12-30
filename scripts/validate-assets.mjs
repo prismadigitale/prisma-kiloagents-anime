@@ -77,13 +77,14 @@ for (const file of actual) {
 const guestModulePath = path.join(root, "media", "guests.js")
 const inlineExpected = new Map()
 if (!fs.existsSync(guestModulePath)) {
-  fail("media/guests.js", "missing inline props module")
+  fail("media/guests.js", "missing guests module")
 } else {
   const G = require(guestModulePath)
-  if (!G.ART || typeof G.ART !== "object") fail("media/guests.js", "ART export missing")
-  else for (const name of Object.keys(G.ART)) inlineExpected.set(name, "ART")
+  if (G.ART && typeof G.ART === "object") for (const name of Object.keys(G.ART)) inlineExpected.set(name, "ART")
   if (G.PALETTE && typeof G.PALETTE === "object") inlineExpected.set("PALETTE", "PALETTE")
-  else fail("media/guests.js", "PALETTE export missing")
+  if (inlineExpected.size === 0 && doc.inlineArt.length > 0) {
+    fail("media/guests.js", "inlineArt registered but no inline ART/PALETTE props are exported")
+  }
 }
 const inlineSeen = new Map()
 for (const entry of doc.inlineArt) {

@@ -67,7 +67,8 @@ describe("webview html", () => {
       room: "office",
     })
     const nonce = html.match(/'nonce-([^']+)'/)![1]
-    assert.equal((html.match(new RegExp(`nonce="${nonce.replace(/[+/=]/g, "\\$&")}"`, "g")) || []).length, 4)
+    assert.equal((html.match(new RegExp(`nonce="${nonce.replace(/[+/=]/g, "\\$&")}"`, "g")) || []).length, 5)
+    assert.match(html, /src="https:\/\/example\/media\/engine\/character\/index\.js"/)
     assert.ok(!html.includes("</script><script>alert(1)"))
     assert.match(html, /<html lang="fr">/)
     assert.match(html, /src="https:\/\/example\/media\/office\.js"/)

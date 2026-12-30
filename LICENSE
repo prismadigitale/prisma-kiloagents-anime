@@ -43,18 +43,22 @@ SOFTWARE.
 
 See `CREDITS.md` for provenance and `assets-licenses.json` for the per-file registry.
 
-- **CC0 1.0**: main character sprites derived from Chibi Swordman by sonild; guest sprites from
-  Kenney Toon Characters 1.
+- **Original character art and props (MIT)**: the anime chibi cast (1 main + 6 guests),
+  expressions, cut-in sprite sheet and the vector prop set (Phase 1) are original works created
+  for this repository. Sources live in `art-sources/characters/` and `art-sources/props/` and
+  are exported by `scripts/build-assets.mjs`. They are covered by the MIT License above, like
+  the rest of the project's original assets.
 - **SIL Open Font License 1.1**: Ark Pixel Font (`media/fonts/`, see `media/fonts/OFL.txt`).
 - **MIT**: Phaser 3.80.1 (`media/vendor/phaser-3.80.1.min.js`), Photon Storm Ltd.
+- **Removed Phase 0 placeholders**: the temporary Chibi Swordman (sonild, CC0) and Kenney Toon
+  Characters (CC0) sprites and the inline pixel props of Phase 0 were removed in Phase 1 and
+  are not reused by the current extension.
 - **Pending replacement — non-commercial only**: the Star-Office-UI room art still present in
   `media/assets/` (backgrounds, furniture, decorations, animations) and the screenshots in
   `images/` come from Star-Office-UI and are licensed for non-commercial learning, demonstration
-  and idea sharing only. They are kept temporarily while the anime art is being produced and
-  **must be replaced before any public package or release**. `npm run validate:release` fails
-  while any non-redistributable asset remains in `assets-licenses.json`.
-- The inline pixel props in `media/guests.js` were authored in Star UI for Kilo (MIT) and are
-  marked for replacement as part of the anime art refresh.
+  and idea sharing only. They are kept temporarily while the anime scene sets are being produced
+  (Phase 2) and **must be replaced before any public package or release**. `npm run validate:release`
+  fails while any non-redistributable asset remains in `assets-licenses.json`.
 
 ## 3. Trademarks
 

@@ -1,36 +1,4594 @@
 {
   "id": "guest-3",
-  "version": 1,
+  "version": 2,
   "role": "guest",
   "slot": 3,
-  "name": "Guest 3",
-  "textures": {
-    "guest_anim_3": {
-      "type": "spritesheet",
-      "file": "guest_anim_3.webp",
-      "frameWidth": 96,
-      "frameHeight": 128
+  "name": "Daichi",
+  "gender": "male",
+  "atlas": {
+    "key": "char_guest_3",
+    "image": "characters/guest-3/atlas.png",
+    "data": "characters/guest-3/atlas.json"
+  },
+  "rasterScale": 2,
+  "displayScale": 0.62,
+  "expressions": [
+    "neutral",
+    "focused",
+    "happy",
+    "tired",
+    "confused",
+    "panic",
+    "sleepy"
+  ],
+  "parts": {
+    "hair_back": {
+      "frame": "hair_back",
+      "x": 0,
+      "y": -148,
+      "depth": 0,
+      "originX": 0.5,
+      "originY": 0.54693
+    },
+    "leg_l": {
+      "frame": "leg_l",
+      "x": -13,
+      "y": -50,
+      "depth": 1,
+      "originX": 0.5,
+      "originY": 0.06897
+    },
+    "leg_r": {
+      "frame": "leg_r",
+      "x": 13,
+      "y": -50,
+      "depth": 2,
+      "originX": 0.5,
+      "originY": 0.06897
+    },
+    "torso": {
+      "frame": "torso",
+      "x": 0,
+      "y": -108,
+      "depth": 3,
+      "originX": 0.5,
+      "originY": 0.07463
+    },
+    "head": {
+      "frame": "head",
+      "x": 0,
+      "y": -148,
+      "depth": 4,
+      "originX": 0.5,
+      "originY": 0.42857
+    },
+    "face": {
+      "frames": {
+        "neutral": "face_neutral",
+        "focused": "face_focused",
+        "happy": "face_happy",
+        "tired": "face_tired",
+        "confused": "face_confused",
+        "panic": "face_panic",
+        "sleepy": "face_sleepy",
+        "blink": "face_blink"
+      },
+      "x": 0,
+      "y": -148,
+      "depth": 5,
+      "originX": 0.5,
+      "originY": 0.375
+    },
+    "hair_front": {
+      "frame": "hair_front",
+      "x": 0,
+      "y": -148,
+      "depth": 6,
+      "originX": 0.5,
+      "originY": 0.55539
+    },
+    "arm_l": {
+      "frame": "arm_l",
+      "x": -26,
+      "y": -102,
+      "depth": 7,
+      "originX": 0.5,
+      "originY": 0.12281
+    },
+    "arm_r": {
+      "frame": "arm_r",
+      "x": 26,
+      "y": -102,
+      "depth": 8,
+      "originX": 0.5,
+      "originY": 0.12281
     }
   },
-  "sheet": "guest_anim_3",
-  "scale": 1.1,
-  "meta": {
-    "foot": 128,
-    "top": 20,
-    "cx": 48,
-    "belly": 103,
-    "lie": 10
+  "groups": {
+    "headGroup": [
+      "hair_back",
+      "head",
+      "face",
+      "hair_front"
+    ]
   },
-  "animation": {
-    "framesPerDirection": 4,
-    "directions": {
-      "right": 0,
-      "left": 4
+  "sockets": {
+    "head": [
+      0,
+      -192
+    ],
+    "front": [
+      0,
+      -76
+    ],
+    "chest": [
+      0,
+      -76
+    ],
+    "back": [
+      0,
+      -82
+    ],
+    "handL": [
+      -30,
+      -58
+    ],
+    "handR": [
+      30,
+      -58
+    ],
+    "sideR": [
+      67,
+      -86
+    ],
+    "earR": [
+      30,
+      -146
+    ]
+  },
+  "clips": {
+    "idle_breath": {
+      "type": "rig",
+      "loop": true,
+      "duration": 2600,
+      "tracks": [
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              -1.8
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "scaleY",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.5,
+              1.012
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              -0.7
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              4
+            ],
+            [
+              0.5,
+              6.5
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -4
+            ],
+            [
+              0.5,
+              -6.5
+            ],
+            [
+              1,
+              -4
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
     },
-    "frameRate": {
-      "walk": 8,
-      "idle": 2.5,
-      "busy": 5
+    "stand": {
+      "type": "rig",
+      "loop": true,
+      "duration": 2200,
+      "tracks": [
+        {
+          "part": "root",
+          "prop": "x",
+          "keys": [
+            [
+              0,
+              -1.2
+            ],
+            [
+              0.5,
+              1.2
+            ],
+            [
+              1,
+              -1.2
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -1.5
+            ],
+            [
+              0.5,
+              1.5
+            ],
+            [
+              1,
+              -1.5
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              5
+            ],
+            [
+              0.5,
+              3
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -5
+            ],
+            [
+              0.5,
+              -3
+            ],
+            [
+              1,
+              -5
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "scaleY",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.5,
+              1.008
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "walk": {
+      "type": "rig",
+      "loop": true,
+      "duration": 640,
+      "tracks": [
+        {
+          "part": "leg_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              15
+            ],
+            [
+              0.25,
+              0
+            ],
+            [
+              0.5,
+              -15
+            ],
+            [
+              0.75,
+              0
+            ],
+            [
+              1,
+              15
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "leg_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -15
+            ],
+            [
+              0.25,
+              0
+            ],
+            [
+              0.5,
+              15
+            ],
+            [
+              0.75,
+              0
+            ],
+            [
+              1,
+              -15
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              -1
+            ],
+            [
+              0.25,
+              -3
+            ],
+            [
+              0.5,
+              -1
+            ],
+            [
+              0.75,
+              -3
+            ],
+            [
+              1,
+              -1
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -2
+            ],
+            [
+              0.5,
+              2
+            ],
+            [
+              1,
+              -2
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              1.5
+            ],
+            [
+              0.5,
+              -1.5
+            ],
+            [
+              1,
+              1.5
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              13
+            ],
+            [
+              0.5,
+              -7
+            ],
+            [
+              1,
+              13
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -13
+            ],
+            [
+              0.5,
+              7
+            ],
+            [
+              1,
+              -13
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "run": {
+      "type": "rig",
+      "loop": true,
+      "duration": 440,
+      "tracks": [
+        {
+          "part": "leg_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              27
+            ],
+            [
+              0.25,
+              0
+            ],
+            [
+              0.5,
+              -27
+            ],
+            [
+              0.75,
+              0
+            ],
+            [
+              1,
+              27
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "leg_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -27
+            ],
+            [
+              0.25,
+              0
+            ],
+            [
+              0.5,
+              27
+            ],
+            [
+              0.75,
+              0
+            ],
+            [
+              1,
+              -27
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              -2
+            ],
+            [
+              0.25,
+              -6
+            ],
+            [
+              0.5,
+              -2
+            ],
+            [
+              0.75,
+              -6
+            ],
+            [
+              1,
+              -2
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -4
+            ],
+            [
+              0.5,
+              4
+            ],
+            [
+              1,
+              -4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              2
+            ],
+            [
+              0.5,
+              -2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              28
+            ],
+            [
+              0.5,
+              -26
+            ],
+            [
+              1,
+              28
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -28
+            ],
+            [
+              0.5,
+              26
+            ],
+            [
+              1,
+              -28
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "sit": {
+      "type": "rig",
+      "loop": true,
+      "duration": 2400,
+      "tracks": [
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              38
+            ],
+            [
+              0.5,
+              38.8
+            ],
+            [
+              1,
+              38
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "leg_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              72
+            ],
+            [
+              1,
+              72
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "leg_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -72
+            ],
+            [
+              1,
+              -72
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -22
+            ],
+            [
+              0.5,
+              -25
+            ],
+            [
+              1,
+              -22
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              22
+            ],
+            [
+              0.5,
+              25
+            ],
+            [
+              1,
+              22
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -2
+            ],
+            [
+              0.5,
+              2
+            ],
+            [
+              1,
+              -2
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "scaleY",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.5,
+              1.012
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "sleep_z": {
+      "type": "rig",
+      "loop": true,
+      "duration": 3600,
+      "tracks": [
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              45
+            ],
+            [
+              0.5,
+              46.2
+            ],
+            [
+              1,
+              45
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "leg_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              64
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "leg_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -64
+            ],
+            [
+              1,
+              -64
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              5
+            ],
+            [
+              0.5,
+              6
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "scaleY",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.5,
+              1.02
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              11
+            ],
+            [
+              0.5,
+              13
+            ],
+            [
+              1,
+              11
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -12
+            ],
+            [
+              0.5,
+              -14
+            ],
+            [
+              1,
+              -12
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              12
+            ],
+            [
+              0.5,
+              14
+            ],
+            [
+              1,
+              12
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "look_around": {
+      "type": "rig",
+      "loop": true,
+      "duration": 3600,
+      "tracks": [
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.25,
+              -7
+            ],
+            [
+              0.5,
+              0
+            ],
+            [
+              0.75,
+              7
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "x",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.25,
+              -1.5
+            ],
+            [
+              0.5,
+              0
+            ],
+            [
+              0.75,
+              1.5
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -5
+            ],
+            [
+              1,
+              -5
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              -1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "stretch": {
+      "type": "rig",
+      "loop": true,
+      "duration": 3200,
+      "expression": "happy",
+      "tracks": [
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              4
+            ],
+            [
+              0.3,
+              150
+            ],
+            [
+              0.55,
+              150
+            ],
+            [
+              0.85,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -4
+            ],
+            [
+              0.3,
+              -150
+            ],
+            [
+              0.55,
+              -150
+            ],
+            [
+              0.85,
+              -4
+            ],
+            [
+              1,
+              -4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "scaleY",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.35,
+              1.03
+            ],
+            [
+              0.6,
+              1.01
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.35,
+              -2
+            ],
+            [
+              0.6,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.35,
+              -2
+            ],
+            [
+              0.6,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "yawn": {
+      "type": "rig",
+      "loop": false,
+      "duration": 1800,
+      "expression": "sleepy",
+      "tracks": [
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -4
+            ],
+            [
+              0.35,
+              150
+            ],
+            [
+              0.55,
+              150
+            ],
+            [
+              0.9,
+              -4
+            ],
+            [
+              1,
+              -4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.4,
+              -6
+            ],
+            [
+              0.7,
+              -4
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.4,
+              -1.5
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.4,
+              -1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "blink": {
+      "type": "rig",
+      "loop": false,
+      "duration": 260,
+      "tracks": [
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "type": {
+      "type": "rig",
+      "loop": true,
+      "duration": 680,
+      "tracks": [
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              -1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -52
+            ],
+            [
+              0.25,
+              -58
+            ],
+            [
+              0.5,
+              -49
+            ],
+            [
+              0.75,
+              -57
+            ],
+            [
+              1,
+              -52
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              52
+            ],
+            [
+              0.25,
+              49
+            ],
+            [
+              0.5,
+              58
+            ],
+            [
+              0.75,
+              51
+            ],
+            [
+              1,
+              52
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              1.5
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -2
+            ],
+            [
+              0.5,
+              1
+            ],
+            [
+              1,
+              -2
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "scaleY",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.5,
+              1.01
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "type_terminal": {
+      "type": "rig",
+      "loop": true,
+      "duration": 600,
+      "tracks": [
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              -1.2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -58
+            ],
+            [
+              0.25,
+              -50
+            ],
+            [
+              0.5,
+              -60
+            ],
+            [
+              0.75,
+              -52
+            ],
+            [
+              1,
+              -58
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              60
+            ],
+            [
+              0.25,
+              52
+            ],
+            [
+              0.5,
+              56
+            ],
+            [
+              0.75,
+              63
+            ],
+            [
+              1,
+              60
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              3
+            ],
+            [
+              0.5,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              2
+            ],
+            [
+              0.5,
+              2.6
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "read_book": {
+      "type": "rig",
+      "loop": true,
+      "duration": 2200,
+      "tracks": [
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -62
+            ],
+            [
+              0.5,
+              -65
+            ],
+            [
+              1,
+              -62
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              62
+            ],
+            [
+              0.5,
+              65
+            ],
+            [
+              1,
+              62
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              2
+            ],
+            [
+              0.5,
+              2.8
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -2
+            ],
+            [
+              0.5,
+              1
+            ],
+            [
+              1,
+              -2
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              -0.8
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "read_tablet": {
+      "type": "rig",
+      "loop": true,
+      "duration": 1900,
+      "tracks": [
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -55
+            ],
+            [
+              0.5,
+              -58
+            ],
+            [
+              1,
+              -55
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              55
+            ],
+            [
+              0.5,
+              52
+            ],
+            [
+              1,
+              55
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              2
+            ],
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              1.5
+            ],
+            [
+              0.5,
+              2.2
+            ],
+            [
+              1,
+              1.5
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "scaleY",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.5,
+              1.01
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "search": {
+      "type": "rig",
+      "loop": true,
+      "duration": 1400,
+      "tracks": [
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -68
+            ],
+            [
+              0.5,
+              -60
+            ],
+            [
+              1,
+              -68
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              8
+            ],
+            [
+              0.5,
+              12
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -4
+            ],
+            [
+              0.5,
+              4
+            ],
+            [
+              1,
+              -4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "x",
+          "keys": [
+            [
+              0,
+              -1.5
+            ],
+            [
+              0.5,
+              1.5
+            ],
+            [
+              1,
+              -1.5
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -1
+            ],
+            [
+              0.5,
+              1
+            ],
+            [
+              1,
+              -1
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "design": {
+      "type": "rig",
+      "loop": true,
+      "duration": 1800,
+      "tracks": [
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -50
+            ],
+            [
+              0.5,
+              -53
+            ],
+            [
+              1,
+              -50
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              58
+            ],
+            [
+              0.25,
+              62
+            ],
+            [
+              0.5,
+              56
+            ],
+            [
+              0.75,
+              63
+            ],
+            [
+              1,
+              58
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -3
+            ],
+            [
+              0.5,
+              3
+            ],
+            [
+              1,
+              -3
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.5,
+              1.8
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "call": {
+      "type": "rig",
+      "loop": true,
+      "duration": 2400,
+      "tracks": [
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -170
+            ],
+            [
+              0.5,
+              -166
+            ],
+            [
+              1,
+              -170
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              6
+            ],
+            [
+              0.5,
+              9
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              6
+            ],
+            [
+              0.5,
+              3
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "x",
+          "keys": [
+            [
+              0,
+              -1
+            ],
+            [
+              0.5,
+              1
+            ],
+            [
+              1,
+              -1
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "whiteboard": {
+      "type": "rig",
+      "loop": true,
+      "duration": 1500,
+      "tracks": [
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -135
+            ],
+            [
+              0.25,
+              -148
+            ],
+            [
+              0.5,
+              -130
+            ],
+            [
+              0.75,
+              -146
+            ],
+            [
+              1,
+              -135
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              10
+            ],
+            [
+              0.5,
+              6
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -4
+            ],
+            [
+              0.5,
+              2
+            ],
+            [
+              1,
+              -4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              -1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "write": {
+      "type": "rig",
+      "loop": true,
+      "duration": 850,
+      "tracks": [
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -58
+            ],
+            [
+              0.5,
+              -54
+            ],
+            [
+              1,
+              -58
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              62
+            ],
+            [
+              0.25,
+              57
+            ],
+            [
+              0.5,
+              63
+            ],
+            [
+              0.75,
+              58
+            ],
+            [
+              1,
+              62
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              2
+            ],
+            [
+              0.5,
+              2.5
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -1
+            ],
+            [
+              0.5,
+              1
+            ],
+            [
+              1,
+              -1
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "think": {
+      "type": "rig",
+      "loop": true,
+      "duration": 2400,
+      "tracks": [
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              142
+            ],
+            [
+              0.5,
+              145
+            ],
+            [
+              1,
+              142
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              10
+            ],
+            [
+              0.5,
+              7
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -4
+            ],
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              -4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.5,
+              0.4
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              -1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "coffee": {
+      "type": "rig",
+      "loop": true,
+      "duration": 2800,
+      "expression": "happy",
+      "tracks": [
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -48
+            ],
+            [
+              1,
+              -48
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              62
+            ],
+            [
+              0.25,
+              74
+            ],
+            [
+              0.5,
+              62
+            ],
+            [
+              0.75,
+              68
+            ],
+            [
+              1,
+              62
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -2
+            ],
+            [
+              0.25,
+              -5
+            ],
+            [
+              0.5,
+              -2
+            ],
+            [
+              1,
+              -2
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              -1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "scaleY",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.5,
+              1.01
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "phone_scroll": {
+      "type": "rig",
+      "loop": true,
+      "duration": 1500,
+      "tracks": [
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -48
+            ],
+            [
+              1,
+              -48
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              52
+            ],
+            [
+              0.25,
+              56
+            ],
+            [
+              0.5,
+              52
+            ],
+            [
+              0.75,
+              56
+            ],
+            [
+              1,
+              52
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              2
+            ],
+            [
+              0.5,
+              2.4
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              2
+            ],
+            [
+              0.5,
+              4
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "talk": {
+      "type": "rig",
+      "loop": true,
+      "duration": 1600,
+      "tracks": [
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -55
+            ],
+            [
+              0.35,
+              -41
+            ],
+            [
+              0.7,
+              -60
+            ],
+            [
+              1,
+              -55
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              5
+            ],
+            [
+              0.5,
+              9
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -3
+            ],
+            [
+              0.5,
+              3
+            ],
+            [
+              1,
+              -3
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.25,
+              -1.2
+            ],
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              -1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "listen": {
+      "type": "rig",
+      "loop": true,
+      "duration": 2200,
+      "tracks": [
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -6
+            ],
+            [
+              1,
+              -6
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              4
+            ],
+            [
+              0.5,
+              6
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              1.5
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "wave": {
+      "type": "rig",
+      "loop": true,
+      "duration": 1200,
+      "expression": "happy",
+      "tracks": [
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -150
+            ],
+            [
+              0.25,
+              -136
+            ],
+            [
+              0.5,
+              -150
+            ],
+            [
+              0.75,
+              -164
+            ],
+            [
+              1,
+              -150
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -3
+            ],
+            [
+              0.5,
+              -1
+            ],
+            [
+              1,
+              -3
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              -1.2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "ask": {
+      "type": "rig",
+      "loop": true,
+      "duration": 1500,
+      "expression": "confused",
+      "tracks": [
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -150
+            ],
+            [
+              0.25,
+              -142
+            ],
+            [
+              0.5,
+              -150
+            ],
+            [
+              0.75,
+              -158
+            ],
+            [
+              1,
+              -150
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              4
+            ],
+            [
+              0.5,
+              2
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "x",
+          "keys": [
+            [
+              0,
+              -1
+            ],
+            [
+              0.5,
+              1
+            ],
+            [
+              1,
+              -1
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "wait": {
+      "type": "rig",
+      "loop": true,
+      "duration": 1600,
+      "expression": "confused",
+      "tracks": [
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -150
+            ],
+            [
+              0.5,
+              -140
+            ],
+            [
+              1,
+              -150
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "leg_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              8
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "x",
+          "keys": [
+            [
+              0,
+              -1.5
+            ],
+            [
+              0.5,
+              1.5
+            ],
+            [
+              1,
+              -1.5
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -3
+            ],
+            [
+              0.5,
+              3
+            ],
+            [
+              1,
+              -3
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "meeting": {
+      "type": "rig",
+      "loop": true,
+      "duration": 1800,
+      "tracks": [
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -44
+            ],
+            [
+              0.35,
+              -55
+            ],
+            [
+              0.7,
+              -40
+            ],
+            [
+              1,
+              -44
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              44
+            ],
+            [
+              0.35,
+              55
+            ],
+            [
+              0.7,
+              40
+            ],
+            [
+              1,
+              44
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.5,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.25,
+              -1
+            ],
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              -1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "cheer": {
+      "type": "rig",
+      "loop": true,
+      "duration": 900,
+      "expression": "happy",
+      "tracks": [
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              150
+            ],
+            [
+              0.5,
+              158
+            ],
+            [
+              1,
+              150
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -150
+            ],
+            [
+              0.5,
+              -158
+            ],
+            [
+              1,
+              -150
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              -8
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              -1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "leg_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              6
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "leg_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              -6
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "scaleY",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.5,
+              1.02
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "high_five": {
+      "type": "rig",
+      "loop": false,
+      "duration": 950,
+      "expression": "happy",
+      "tracks": [
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -4
+            ],
+            [
+              0.3,
+              -155
+            ],
+            [
+              0.6,
+              -142
+            ],
+            [
+              1,
+              -4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.35,
+              -6
+            ],
+            [
+              0.7,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.35,
+              -3
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "confused": {
+      "type": "rig",
+      "loop": true,
+      "duration": 2200,
+      "expression": "confused",
+      "tracks": [
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -5
+            ],
+            [
+              1,
+              -5
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              8
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "x",
+          "keys": [
+            [
+              0,
+              -1
+            ],
+            [
+              0.5,
+              1
+            ],
+            [
+              1,
+              -1
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              -1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "panic": {
+      "type": "rig",
+      "loop": true,
+      "duration": 700,
+      "expression": "panic",
+      "tracks": [
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              140
+            ],
+            [
+              0.5,
+              160
+            ],
+            [
+              1,
+              140
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -160
+            ],
+            [
+              0.5,
+              -140
+            ],
+            [
+              1,
+              -160
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "x",
+          "keys": [
+            [
+              0,
+              -2
+            ],
+            [
+              0.25,
+              2
+            ],
+            [
+              0.5,
+              -2
+            ],
+            [
+              0.75,
+              2
+            ],
+            [
+              1,
+              -2
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5,
+              -3
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -5
+            ],
+            [
+              0.5,
+              5
+            ],
+            [
+              1,
+              -5
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -2
+            ],
+            [
+              0.5,
+              2
+            ],
+            [
+              1,
+              -2
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "glitch": {
+      "type": "rig",
+      "loop": true,
+      "duration": 320,
+      "expression": "confused",
+      "tracks": [
+        {
+          "part": "root",
+          "prop": "x",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.2,
+              2
+            ],
+            [
+              0.4,
+              -2
+            ],
+            [
+              0.6,
+              1.5
+            ],
+            [
+              0.8,
+              -1.5
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "x",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.25,
+              -1.5
+            ],
+            [
+              0.5,
+              1.5
+            ],
+            [
+              0.75,
+              -1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              110
+            ],
+            [
+              0.5,
+              130
+            ],
+            [
+              1,
+              110
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -130
+            ],
+            [
+              0.5,
+              -110
+            ],
+            [
+              1,
+              -130
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -2
+            ],
+            [
+              0.5,
+              2
+            ],
+            [
+              1,
+              -2
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "meditate_retry": {
+      "type": "rig",
+      "loop": true,
+      "duration": 2600,
+      "expression": "tired",
+      "tracks": [
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -50
+            ],
+            [
+              0.5,
+              -52
+            ],
+            [
+              1,
+              -50
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              50
+            ],
+            [
+              0.5,
+              52
+            ],
+            [
+              1,
+              50
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              6
+            ],
+            [
+              0.5,
+              5
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "scaleY",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.5,
+              1.02
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              1.5
+            ],
+            [
+              0.5,
+              1
+            ],
+            [
+              1,
+              1.5
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "sync": {
+      "type": "rig",
+      "loop": true,
+      "duration": 1400,
+      "expression": "tired",
+      "tracks": [
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -24
+            ],
+            [
+              0.5,
+              -34
+            ],
+            [
+              1,
+              -24
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              24
+            ],
+            [
+              0.5,
+              34
+            ],
+            [
+              1,
+              24
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.25,
+              -2
+            ],
+            [
+              0.5,
+              0
+            ],
+            [
+              0.75,
+              -2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -2
+            ],
+            [
+              0.5,
+              2
+            ],
+            [
+              1,
+              -2
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              1.5
+            ],
+            [
+              0.5,
+              2.2
+            ],
+            [
+              1,
+              1.5
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -2
+            ],
+            [
+              0.5,
+              2
+            ],
+            [
+              1,
+              -2
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "task_complete": {
+      "type": "rig",
+      "loop": false,
+      "duration": 1300,
+      "expression": "happy",
+      "tracks": [
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              4
+            ],
+            [
+              0.25,
+              152
+            ],
+            [
+              0.65,
+              158
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -4
+            ],
+            [
+              0.25,
+              -152
+            ],
+            [
+              0.65,
+              -158
+            ],
+            [
+              1,
+              -4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.25,
+              -10
+            ],
+            [
+              0.5,
+              -3
+            ],
+            [
+              0.7,
+              -7
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.25,
+              -2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "scaleY",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.3,
+              1.03
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "error_cutin": {
+      "type": "rig",
+      "loop": false,
+      "duration": 1200,
+      "expression": "panic",
+      "tracks": [
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              4
+            ],
+            [
+              0.2,
+              144
+            ],
+            [
+              0.8,
+              144
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -4
+            ],
+            [
+              0.2,
+              -144
+            ],
+            [
+              0.8,
+              -144
+            ],
+            [
+              1,
+              -4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.2,
+              -6
+            ],
+            [
+              0.45,
+              0
+            ],
+            [
+              0.65,
+              -3
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.3,
+              -6
+            ],
+            [
+              0.6,
+              5
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "meeting_cutin": {
+      "type": "rig",
+      "loop": false,
+      "duration": 1200,
+      "expression": "happy",
+      "tracks": [
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -4
+            ],
+            [
+              0.25,
+              -152
+            ],
+            [
+              0.5,
+              -138
+            ],
+            [
+              0.75,
+              -152
+            ],
+            [
+              1,
+              -4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "headGroup",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.4,
+              -4
+            ],
+            [
+              0.7,
+              3
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.35,
+              -4
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    "release_cutin": {
+      "type": "rig",
+      "loop": false,
+      "duration": 1600,
+      "expression": "happy",
+      "tracks": [
+        {
+          "part": "arm_l",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              4
+            ],
+            [
+              0.2,
+              152
+            ],
+            [
+              0.5,
+              140
+            ],
+            [
+              0.8,
+              152
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "arm_r",
+          "prop": "rotation",
+          "keys": [
+            [
+              0,
+              -4
+            ],
+            [
+              0.2,
+              -152
+            ],
+            [
+              0.5,
+              -140
+            ],
+            [
+              0.8,
+              -152
+            ],
+            [
+              1,
+              -4
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "root",
+          "prop": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.2,
+              -9
+            ],
+            [
+              0.45,
+              -2
+            ],
+            [
+              0.65,
+              -8
+            ],
+            [
+              0.85,
+              -1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "ease": "easeInOut"
+        },
+        {
+          "part": "torso",
+          "prop": "scaleY",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.3,
+              1.03
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "ease": "easeInOut"
+        }
+      ]
+    }
+  },
+  "activities": {
+    "idle": {
+      "clip": "idle_breath",
+      "expression": "neutral"
+    },
+    "wandering": {
+      "clip": "walk",
+      "expression": "neutral"
+    },
+    "coffee": {
+      "clip": "coffee",
+      "expression": "happy",
+      "prop": {
+        "frame": "prop_mug",
+        "socket": "front",
+        "dx": 8,
+        "dy": 0,
+        "scale": 1,
+        "rotation": 0
+      }
+    },
+    "reading": {
+      "clip": "read_book",
+      "expression": "focused",
+      "prop": {
+        "frame": "prop_book",
+        "socket": "front",
+        "dx": 0,
+        "dy": 2,
+        "scale": 1,
+        "rotation": 0
+      }
+    },
+    "phone": {
+      "clip": "phone_scroll",
+      "expression": "neutral",
+      "prop": {
+        "frame": "prop_phone",
+        "socket": "front",
+        "dx": 10,
+        "dy": 2,
+        "scale": 1,
+        "rotation": 0
+      }
+    },
+    "coding": {
+      "clip": "type",
+      "expression": "focused",
+      "prop": {
+        "frame": "prop_laptop",
+        "socket": "front",
+        "dx": 0,
+        "dy": 4,
+        "scale": 1,
+        "rotation": 0
+      }
+    },
+    "terminal": {
+      "clip": "type_terminal",
+      "expression": "focused",
+      "prop": {
+        "frame": "prop_terminal",
+        "socket": "front",
+        "dx": 0,
+        "dy": 2,
+        "scale": 1,
+        "rotation": 0
+      }
+    },
+    "designing": {
+      "clip": "design",
+      "expression": "focused",
+      "prop": {
+        "frame": "prop_tablet",
+        "socket": "front",
+        "dx": 0,
+        "dy": 2,
+        "scale": 1,
+        "rotation": 0
+      }
+    },
+    "searching": {
+      "clip": "search",
+      "expression": "focused",
+      "prop": {
+        "frame": "prop_magnifier",
+        "socket": "sideR",
+        "dx": 0,
+        "dy": 0,
+        "scale": 1,
+        "rotation": 0
+      }
+    },
+    "browsing": {
+      "clip": "read_tablet",
+      "expression": "neutral",
+      "prop": {
+        "frame": "prop_tablet",
+        "socket": "front",
+        "dx": 0,
+        "dy": 2,
+        "scale": 1,
+        "rotation": 0
+      }
+    },
+    "thinking": {
+      "clip": "think",
+      "expression": "focused",
+      "prop": {
+        "frame": "prop_thought",
+        "socket": "head",
+        "dx": 36,
+        "dy": -26,
+        "scale": 1,
+        "rotation": 0
+      }
+    },
+    "writing": {
+      "clip": "write",
+      "expression": "focused",
+      "prop": {
+        "frame": "prop_tablet",
+        "socket": "front",
+        "dx": 0,
+        "dy": 4,
+        "scale": 1,
+        "rotation": 0
+      }
+    },
+    "meeting": {
+      "clip": "meeting",
+      "expression": "neutral"
+    },
+    "talking": {
+      "clip": "talk",
+      "expression": "happy"
+    },
+    "listening": {
+      "clip": "listen",
+      "expression": "happy"
+    },
+    "asking": {
+      "clip": "ask",
+      "expression": "confused",
+      "prop": {
+        "frame": "prop_question",
+        "socket": "head",
+        "dx": 34,
+        "dy": -6,
+        "scale": 1,
+        "rotation": 0
+      }
+    },
+    "waiting": {
+      "clip": "wait",
+      "expression": "confused",
+      "prop": {
+        "frame": "prop_drop",
+        "socket": "head",
+        "dx": -32,
+        "dy": -10,
+        "scale": 1,
+        "rotation": 0
+      }
+    },
+    "celebrating": {
+      "clip": "cheer",
+      "expression": "happy",
+      "prop": {
+        "frame": "prop_spark",
+        "socket": "head",
+        "dx": 36,
+        "dy": -18,
+        "scale": 1,
+        "rotation": 0
+      }
+    },
+    "error": {
+      "clip": "panic",
+      "expression": "panic",
+      "prop": {
+        "frame": "prop_drop",
+        "socket": "head",
+        "dx": -32,
+        "dy": -10,
+        "scale": 1,
+        "rotation": 0
+      }
+    },
+    "retrying": {
+      "clip": "meditate_retry",
+      "expression": "tired",
+      "prop": {
+        "frame": "prop_gear",
+        "socket": "head",
+        "dx": 34,
+        "dy": -4,
+        "scale": 1,
+        "rotation": 0
+      }
+    },
+    "syncing": {
+      "clip": "sync",
+      "expression": "tired",
+      "prop": {
+        "frame": "prop_gear",
+        "socket": "head",
+        "dx": 34,
+        "dy": -2,
+        "scale": 1,
+        "rotation": 0
+      }
+    },
+    "sleeping": {
+      "clip": "sleep_z",
+      "expression": "sleepy",
+      "prop": {
+        "frame": "prop_zzz",
+        "socket": "head",
+        "dx": 36,
+        "dy": -20,
+        "scale": 1,
+        "rotation": 0
+      }
     }
   }
 }

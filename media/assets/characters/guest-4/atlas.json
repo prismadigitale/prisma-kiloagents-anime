@@ -1,0 +1,355 @@
+{
+  "frames": {
+    "hair_back": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 208,
+        "h": 192
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 208,
+        "h": 192
+      },
+      "sourceSize": {
+        "w": 208,
+        "h": 192
+      }
+    },
+    "head": {
+      "frame": {
+        "x": 212,
+        "y": 2,
+        "w": 164,
+        "h": 175
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 164,
+        "h": 175
+      },
+      "sourceSize": {
+        "w": 164,
+        "h": 175
+      }
+    },
+    "hair_front": {
+      "frame": {
+        "x": 378,
+        "y": 2,
+        "w": 168,
+        "h": 171
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 168,
+        "h": 171
+      },
+      "sourceSize": {
+        "w": 168,
+        "h": 171
+      }
+    },
+    "torso": {
+      "frame": {
+        "x": 548,
+        "y": 2,
+        "w": 124,
+        "h": 134
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 124,
+        "h": 134
+      },
+      "sourceSize": {
+        "w": 124,
+        "h": 134
+      }
+    },
+    "leg_l": {
+      "frame": {
+        "x": 674,
+        "y": 2,
+        "w": 52,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 52,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 52,
+        "h": 116
+      }
+    },
+    "leg_r": {
+      "frame": {
+        "x": 728,
+        "y": 2,
+        "w": 52,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 52,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 52,
+        "h": 116
+      }
+    },
+    "arm_l": {
+      "frame": {
+        "x": 782,
+        "y": 2,
+        "w": 48,
+        "h": 114
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 114
+      },
+      "sourceSize": {
+        "w": 48,
+        "h": 114
+      }
+    },
+    "arm_r": {
+      "frame": {
+        "x": 832,
+        "y": 2,
+        "w": 48,
+        "h": 114
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 114
+      },
+      "sourceSize": {
+        "w": 48,
+        "h": 114
+      }
+    },
+    "face_blink": {
+      "frame": {
+        "x": 882,
+        "y": 2,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      }
+    },
+    "face_confused": {
+      "frame": {
+        "x": 2,
+        "y": 196,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      }
+    },
+    "face_focused": {
+      "frame": {
+        "x": 140,
+        "y": 196,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      }
+    },
+    "face_happy": {
+      "frame": {
+        "x": 278,
+        "y": 196,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      }
+    },
+    "face_neutral": {
+      "frame": {
+        "x": 416,
+        "y": 196,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      }
+    },
+    "face_panic": {
+      "frame": {
+        "x": 554,
+        "y": 196,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      }
+    },
+    "face_sleepy": {
+      "frame": {
+        "x": 692,
+        "y": 196,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      }
+    },
+    "face_tired": {
+      "frame": {
+        "x": 830,
+        "y": 196,
+        "w": 136,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 136,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 96
+      }
+    },
+    "accessory": {
+      "frame": {
+        "x": 2,
+        "y": 294,
+        "w": 88,
+        "h": 62
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 62
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 62
+      }
+    }
+  },
+  "meta": {
+    "app": "prisma-kiloagents-anime build-assets",
+    "version": "1.0",
+    "image": "atlas.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1020,
+      "h": 358
+    },
+    "scale": "1"
+  }
+}

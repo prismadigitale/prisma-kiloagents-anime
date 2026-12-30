@@ -2,7 +2,7 @@
   "name": "star-ui-kilo",
   "displayName": "Star UI for Kilo Code",
   "description": "An anime-style office for your Kilo Code agents: watch your multi-agent team work, follow their meetings, and talk to any of them. Based on Star UI for Kilo.",
-  "version": "0.2.0-dev",
+  "version": "0.3.0-dev",
   "publisher": "desanterre",
   "license": "SEE LICENSE IN LICENSE",
   "icon": "images/icon.png",
@@ -34,7 +34,9 @@
     "agents",
     "pixel art",
     "star office",
-    "dashboard"
+    "dashboard",
+    "anime",
+    "chibi"
   ],
   "extensionKind": [
     "workspace"
@@ -237,6 +239,9 @@
     "validate:scenes": "node scripts/validate-scenes.mjs",
     "validate:assets": "node scripts/validate-assets.mjs",
     "validate:release": "node scripts/validate-assets.mjs --strict",
+    "assets": "node scripts/build-assets.mjs",
+    "golden": "node scripts/golden.mjs",
+    "golden:update": "node scripts/golden.mjs --update",
     "package": "vsce package --no-dependencies",
     "vscode:prepublish": "node scripts/build.mjs --production",
     "test:vscode": "node scripts/build.mjs && node test/vscode/run.mjs",
@@ -249,6 +254,7 @@
     "@vscode/vsce": "^3.6.0",
     "ajv": "^8.21.0",
     "esbuild": "^0.25.0",
+    "playwright-core": "^1.66.1",
     "sharp": "^0.33.5",
     "typescript": "^5.8.0"
   }

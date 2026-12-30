@@ -55,16 +55,16 @@ describe("office map", () => {
     assert.equal(G.zoneOf({ state: "syncing", busy: true }), "sync")
   })
 
-  it("draws props as rectangles with known colors", () => {
-    for (const [name, frames] of Object.entries(G.ART as Record<string, string[][]>)) {
-      const w = frames[0][0].length
-      for (const frame of frames) {
-        assert.equal(frame.length, frames[0].length, name)
-        for (const line of frame) {
-          assert.equal(line.length, w, `${name}: ${line}`)
-          for (const ch of line) assert.ok(ch === "." || G.PALETTE[ch], `${name}: ${ch}`)
-        }
-      }
-    }
+  it("maps zone and idle spot to the rig activity", () => {
+    assert.deepEqual(G.desiredActivity("error", {}, { activity: "error" }), { activity: "error" })
+    assert.deepEqual(G.desiredActivity("sync", {}, { activity: "retrying" }), { activity: "retrying" })
+    assert.deepEqual(G.desiredActivity("sync", {}, { activity: "idle" }), { activity: "sleeping" })
+    assert.deepEqual(G.desiredActivity("idle", { pose: "coffee" }, {}), { activity: "coffee" })
+    assert.deepEqual(G.desiredActivity("idle", { pose: "read" }, {}), { activity: "reading" })
+    assert.deepEqual(G.desiredActivity("idle", { pose: "sit" }, {}), { activity: "idle", clip: "sit" })
+    assert.deepEqual(G.desiredActivity("work", {}, { activity: "coding" }), { activity: "coding" })
+    assert.deepEqual(G.desiredActivity("work", {}, { state: "writing", waiting: { kind: "question" } }), { activity: "asking" })
+    assert.deepEqual(G.desiredActivity("work", {}, { state: "writing", waiting: { kind: "permission" } }), { activity: "waiting" })
+    assert.deepEqual(G.desiredActivity("work", {}, { state: "executing" }), { activity: "terminal" })
   })
 })

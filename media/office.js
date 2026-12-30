@@ -96,8 +96,7 @@
   let game = null
   let scene = null
   let hero = null
-  let heroSprites = {}
-  let heroClipPlayable = {}
+  let heroRig = null
   let serverroom = null
   let mainTag, mainAlert
   let currentState = "idle"
@@ -133,13 +132,19 @@
     const loadTexture = (key, tex) => {
       if (tex.type === "spritesheet") {
         this.load.spritesheet(key, asset(tex.file), { frameWidth: tex.frameWidth, frameHeight: tex.frameHeight })
+      } else if (tex.type === "atlas") {
+        this.load.atlas(key, asset(tex.image), asset(tex.data))
       } else {
         this.load.image(key, asset(tex.file))
       }
     }
     for (const [key, tex] of Object.entries(SCENE_MANIFEST.textures)) loadTexture(key, tex)
     for (const char of Object.values(CHARACTERS)) {
-      for (const [key, tex] of Object.entries(char.textures || {})) loadTexture(key, tex)
+      this.load.atlas(char.atlas.key, asset(char.atlas.image), asset(char.atlas.data))
+      for (const [clipName, clip] of Object.entries(char.clips || {})) {
+        if (clip.type !== "sheet") continue
+        this.load.spritesheet(`${char.atlas.key}:${clipName}`, asset(clip.sheet), { frameWidth: clip.frameWidth, frameHeight: clip.frameHeight })
+      }
     }
   }
 
@@ -179,22 +184,14 @@
     }
 
     hero = CHARACTERS.hero
-    heroSprites = {}
-    heroClipPlayable = {}
-    for (const [clipKey, clip] of Object.entries(hero.clips)) {
-      const total = Number(this.textures.get(clip.texture)?.frameTotal || 0)
-      const playable = !clip.minTextureFrames || total >= clip.minTextureFrames
-      heroClipPlayable[clipKey] = playable
-      if (!playable) continue
-      this.anims.create({ key: clipKey, frames: this.anims.generateFrameNumbers(clip.texture, { start: clip.start, end: clip.end }), frameRate: clip.frameRate, repeat: clip.repeat })
-    }
-    for (const [poseKey, pose] of Object.entries(hero.states)) {
-      const clip = hero.clips[pose.clip]
-      const sprite = this.add.sprite(pose.x, pose.y, clip.texture, 0).setOrigin(0.5).setDepth(pose.depth)
-      if (pose.scale !== undefined) sprite.setScale(pose.scale)
-      if (pose.alpha !== undefined) sprite.setAlpha(pose.alpha)
-      heroSprites[poseKey] = sprite
-    }
+    heroRig = window.StarCharacter.CharacterFactory.create(this, hero, {
+      x: hero.states.idle.x,
+      y: hero.states.idle.y,
+      depth: hero.states.idle.depth,
+      scale: hero.displayScale,
+      seed: 4242,
+      onClick: () => snapshot && snapshot.main && openChat({ kind: "agent", name: snapshot.main.name }),
+    })
 
     // plaque
     const plaqueBg = this.add.rectangle(640, 684, 420, 44, 0x5d4037).setDepth(2500)
@@ -220,12 +217,6 @@
       scene: SCENE_MANIFEST,
       characters: CHARACTERS,
     })
-
-    // The main character (the agent of the active conversation) is clickable wherever it is.
-    for (const s of Object.values(heroSprites)) {
-      s.setInteractive({ useHandCursor: true })
-      s.on("pointerdown", () => snapshot && snapshot.main && openChat({ kind: "agent", name: snapshot.main.name }))
-    }
 
     mainTag = this.add
       .text(hero.states.idle.label.x, hero.states.idle.label.y, "", {
@@ -256,29 +247,23 @@
     report("info", "office ready")
   }
 
-  function applyVisualState(state) {
+  function fallbackActivity(state) {
+    if (state === "error") return "error"
+    if (state === "syncing") return "syncing"
+    if (state === "researching") return "searching"
+    if (state === "executing") return "terminal"
+    if (state === "writing") return "coding"
+    return "idle"
+  }
+
+  function applyVisualState(state, activity) {
     currentState = state
     const poseKey = hero.stateMap[state] || "work"
-    for (const [key, sprite] of Object.entries(heroSprites)) {
-      const pose = hero.states[key]
-      const clip = hero.clips[pose.clip]
-      if (key === "syncing") {
-        if (state === "syncing" && heroClipPlayable[pose.clip]) {
-          if (!sprite.anims.isPlaying) sprite.anims.play(pose.clip, true)
-        } else {
-          sprite.anims.stop()
-          sprite.setFrame(clip.hiddenFrame || 0)
-        }
-        continue
-      }
-      const visible = key === poseKey
-      sprite.setVisible(visible)
-      if (visible) {
-        sprite.setPosition(pose.x, pose.y)
-        sprite.anims.play(pose.clip, true)
-      } else {
-        sprite.anims.stop()
-      }
+    const pose = hero.states[poseKey]
+    if (heroRig) {
+      heroRig.setPosition(pose.x, pose.y)
+      heroRig.setDepth(pose.depth)
+      heroRig.setActivity(activity || fallbackActivity(state))
     }
 
     if (serverroom) {
@@ -291,7 +276,7 @@
       }
     }
 
-    const anchor = hero.states[poseKey].label
+    const anchor = pose.label
     mainTag.setPosition(anchor.x, anchor.y)
   }
 
@@ -392,6 +377,7 @@
 
   function update(time, delta) {
     if (guests) guests.update(time, delta)
+    if (heroRig) heroRig.update(time, delta)
     if (time - lastBubble > 8000) {
       showMainBubble()
       lastBubble = time
@@ -433,7 +419,7 @@
     if (!scene) return
     const main = snap.main
     const state = main ? main.state : "idle"
-    applyVisualState(state)
+    applyVisualState(state, main ? main.activity : undefined)
     mainTag.setText(main ? label(main) + (main.activeSessions > 1 ? ` ×${main.activeSessions}` : "") : "")
     mainAlert.setVisible(!!(main && main.waiting))
 
@@ -1118,12 +1104,14 @@
       game = null
       scene = null
       guests = null
+      heroRig = null
       startGame()
     }
     renderPanels()
   }
 
   function startGame() {
+    heroRig = null
     game = new Phaser.Game({
       type: Phaser.AUTO,
       width: 1280,
