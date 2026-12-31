@@ -2,12 +2,23 @@
 // It runs the real OfficeModel + DemoDriver and talks to media/office.js like the extension does.
 import { DemoDriver } from "../src/demo"
 import { OfficeModel } from "../src/office"
-import type { AgentProfile, FromWebview, ToWebview } from "../src/protocol"
+import type { AgentProfile, FromWebview, ToWebview, WebviewSettings } from "../src/protocol"
 
 const params = new URLSearchParams(location.search)
 const language = params.get("lang") ?? "en"
-const room = params.get("room") === "lodge" ? "lodge" : "office"
 const disconnected = params.get("scenario") === "disconnected"
+const legacyScene = params.get("room") === "lodge" ? "cafe-lounge" : null
+const sceneParam = params.get("scene")
+const todParam = params.get("timeOfDay")
+const wxParam = params.get("weather")
+const settings: WebviewSettings = {
+  language,
+  officeName: "",
+  scene: sceneParam === "office-tower" || sceneParam === "cafe-lounge" || sceneParam === "cyber-alley" ? sceneParam : legacyScene ?? "auto",
+  timeOfDay: todParam === "day" || todParam === "sunset" || todParam === "night" ? todParam : "auto",
+  weather: wxParam === "clear" || wxParam === "rain" || wxParam === "snow" || wxParam === "sakura" ? wxParam : "auto",
+  reducedMotion: params.get("reducedMotion") === "1" || params.get("reducedMotion") === "true",
+}
 
 const model = new OfficeModel({ lingerMs: 6000 })
 const demo = new DemoDriver((ev) => {
@@ -42,7 +53,13 @@ const profileOf = (t: { kind: string; name?: string }) => profiles.get(profileKe
   postMessage(msg: FromWebview) {
     console.log("[host] <-", msg)
     if (msg.type === "ready") {
-      send({ type: "init", settings: { language, officeName: "", room }, snapshot: model.snapshot(connection()) })
+      send({ type: "init", settings, snapshot: model.snapshot(connection()) })
+    } else if (msg.type === "setSetting") {
+      if (msg.key === "scene" && typeof msg.value === "string") settings.scene = msg.value as WebviewSettings["scene"]
+      else if (msg.key === "timeOfDay" && typeof msg.value === "string") settings.timeOfDay = msg.value as WebviewSettings["timeOfDay"]
+      else if (msg.key === "weather" && typeof msg.value === "string") settings.weather = msg.value as WebviewSettings["weather"]
+      else if (msg.key === "reducedMotion" && typeof msg.value === "boolean") settings.reducedMotion = msg.value
+      send({ type: "settings", settings })
     } else if (msg.type === "prompt") {
       demo.prompt(msg.agent, msg.text)
       model.notePrompt(msg.agent, msg.text)
@@ -94,9 +111,9 @@ if (params.get("scenario") === "poses") {
   ev({ t: "hello", version: "demo", project: "demo", client: "demo", commands: true })
   ev({
     t: "roster",
-    agents: ["code", "manager", "architect", "developer", "tester", "reviewer", "docs", "sre", "go-developer", "security"].map((name) => ({
+    agents: ["manager", "architect", "developer", "tester", "reviewer", "sre", "go-developer"].map((name) => ({
       name,
-      mode: name === "code" || name === "manager" ? "primary" : "all",
+      mode: name === "manager" ? "primary" : "all",
     })),
   })
   const run = (sid: string, agent: string, parentID?: string) => {
@@ -117,8 +134,6 @@ if (params.get("scenario") === "poses") {
   ev({ t: "status", sid: "s", status: "retry", message: "Rate limited" })
   run("g", "go-developer")
   ev({ t: "error", sid: "g", name: "ToolError", message: "build failed" })
-  run("x", "security")
-  ev({ t: "ask", sid: "x", rid: "x1", kind: "permission", label: "bash" })
 } else if (!disconnected) demo.start()
 setInterval(() => send({ type: "snapshot", snapshot: model.snapshot(connection()) }), 500)
 

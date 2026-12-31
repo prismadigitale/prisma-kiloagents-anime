@@ -3,21 +3,28 @@ import * as fs from "node:fs"
 import * as path from "node:path"
 
 export interface ManifestBundle {
-  scene: unknown
+  scenes: Record<string, unknown>
+  defaultScene: string
   characters: Record<string, unknown>
 }
 
-/** Reads the scene and character manifests from the extension's media/ folder. */
-export function loadManifests(mediaDir: string, sceneId = "office-v1"): ManifestBundle {
+/** Reads all scene manifests and character manifests from the extension's media/ folder. */
+export function loadManifests(mediaDir: string, preferredScene = "office-tower"): ManifestBundle {
   const readJson = (file: string): unknown => JSON.parse(fs.readFileSync(file, "utf8"))
-  const scene = readJson(path.join(mediaDir, "scenes", `${sceneId}.json`))
+  const scenes: Record<string, unknown> = {}
+  const scenesDir = path.join(mediaDir, "scenes")
+  for (const file of fs.readdirSync(scenesDir).filter((f) => f.endsWith(".json")).sort()) {
+    const data = readJson(path.join(scenesDir, file)) as { id?: string }
+    scenes[data.id || path.basename(file, ".json")] = data
+  }
   const characters: Record<string, unknown> = {}
   const charsDir = path.join(mediaDir, "characters")
   for (const file of fs.readdirSync(charsDir).filter((f) => f.endsWith(".json")).sort()) {
     const data = readJson(path.join(charsDir, file)) as { id?: string }
     characters[data.id || path.basename(file, ".json")] = data
   }
-  return { scene, characters }
+  const defaultScene = scenes[preferredScene] ? preferredScene : Object.keys(scenes)[0] || "office-tower"
+  return { scenes, defaultScene, characters }
 }
 
 export interface HtmlOptions {
@@ -27,8 +34,12 @@ export interface HtmlOptions {
   cspSource: string
   language: string
   officeName: string
-  room: "office" | "lodge"
-  /** Scene manifest and character manifests, read with loadManifests(). */
+  /** Scene setting: auto or a scene id (office-tower, cafe-lounge, cyber-alley). */
+  scene?: string
+  timeOfDay?: "auto" | "day" | "sunset" | "night"
+  weather?: "auto" | "clear" | "rain" | "snow" | "sakura"
+  reducedMotion?: boolean
+  /** Scene and character manifests, read with loadManifests(). */
   manifests?: ManifestBundle | null
 }
 
@@ -49,7 +60,10 @@ export function renderOfficeHtml(opts: HtmlOptions): string {
     assets: `${media}/assets`,
     language: opts.language,
     officeName: opts.officeName,
-    room: opts.room,
+    scene: opts.scene ?? "auto",
+    timeOfDay: opts.timeOfDay ?? "auto",
+    weather: opts.weather ?? "auto",
+    reducedMotion: !!opts.reducedMotion,
     manifests: opts.manifests ?? null,
   }).replace(/</g, "\\u003c")
 
@@ -101,6 +115,7 @@ export function renderOfficeHtml(opts: HtmlOptions): string {
       <div id="link-title" class="panel-title"></div>
       <div id="link-status"><span id="link-dot"></span><span id="link-text"></span></div>
       <div id="link-meta"></div>
+      <div id="scene-picker" class="scene-picker"></div>
       <div id="control-buttons"></div>
     </section>
   </div>
@@ -149,7 +164,9 @@ export function renderOfficeHtml(opts: HtmlOptions): string {
 <script id="boot" type="application/json">${boot}</script>
 <script nonce="${nonce}" src="${media}/vendor/phaser-3.80.1.min.js"></script>
 <script nonce="${nonce}" src="${media}/i18n.js"></script>
+<script nonce="${nonce}" src="${media}/engine/character/vn-sprite.js"></script>
 <script nonce="${nonce}" src="${media}/engine/character/index.js"></script>
+<script nonce="${nonce}" src="${media}/engine/scene/index.js"></script>
 <script nonce="${nonce}" src="${media}/guests.js"></script>
 <script nonce="${nonce}" src="${media}/office.js"></script>
 </body>

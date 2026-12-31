@@ -1,42 +1,32 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/prismadigitale/prisma-kiloagents-anime/schemas/character.schema.json",
-  "title": "Character manifest (v2, anime rig)",
+  "title": "Character manifest (v3, anime VN sprite)",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "id",
     "version",
     "role",
-    "atlas",
-    "rasterScale",
-    "displayScale",
+    "name",
+    "gender",
+    "kind",
+    "height",
     "expressions",
-    "parts",
-    "groups",
-    "sockets",
-    "clips",
-    "activities"
+    "expressionMap",
+    "frames",
+    "activities",
+    "clips"
   ],
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
-    "version": { "const": 2 },
+    "version": { "const": 3 },
     "role": { "enum": ["hero", "guest"] },
     "slot": { "type": "integer", "minimum": 1, "maximum": 6 },
     "name": { "type": "string", "minLength": 1 },
     "gender": { "enum": ["female", "male", "neutral"] },
-    "atlas": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["key", "image", "data"],
-      "properties": {
-        "key": { "type": "string", "minLength": 1 },
-        "image": { "type": "string", "minLength": 1 },
-        "data": { "type": "string", "minLength": 1 }
-      }
-    },
-    "rasterScale": { "type": "number", "exclusiveMinimum": 0 },
-    "displayScale": { "type": "number", "exclusiveMinimum": 0 },
+    "kind": { "const": "vn-sprite" },
+    "height": { "type": "number", "exclusiveMinimum": 0 },
     "expressions": {
       "type": "array",
       "minItems": 7,
@@ -44,32 +34,32 @@
       "uniqueItems": true,
       "items": { "enum": ["neutral", "focused", "happy", "tired", "confused", "panic", "sleepy"] }
     },
-    "parts": {
+    "expressionMap": {
       "type": "object",
-      "minProperties": 8,
-      "additionalProperties": { "$ref": "#/definitions/part" }
-    },
-    "groups": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "array",
-        "minItems": 1,
-        "items": { "type": "string", "minLength": 1 }
+      "additionalProperties": false,
+      "required": ["neutral", "focused", "happy", "tired", "confused", "panic", "sleepy"],
+      "properties": {
+        "neutral": { "$ref": "#/definitions/frameKey" },
+        "focused": { "$ref": "#/definitions/frameKey" },
+        "happy": { "$ref": "#/definitions/frameKey" },
+        "tired": { "$ref": "#/definitions/frameKey" },
+        "confused": { "$ref": "#/definitions/frameKey" },
+        "panic": { "$ref": "#/definitions/frameKey" },
+        "sleepy": { "$ref": "#/definitions/frameKey" }
       }
     },
-    "sockets": {
+    "frames": {
       "type": "object",
-      "additionalProperties": {
-        "type": "array",
-        "minItems": 2,
-        "maxItems": 2,
-        "items": { "type": "number" }
+      "additionalProperties": false,
+      "required": ["neutral", "happy", "sad", "surprised", "angry", "embarrassed"],
+      "properties": {
+        "neutral": { "type": "string", "minLength": 1 },
+        "happy": { "type": "string", "minLength": 1 },
+        "sad": { "type": "string", "minLength": 1 },
+        "surprised": { "type": "string", "minLength": 1 },
+        "angry": { "type": "string", "minLength": 1 },
+        "embarrassed": { "type": "string", "minLength": 1 }
       }
-    },
-    "clips": {
-      "type": "object",
-      "minProperties": 1,
-      "additionalProperties": { "$ref": "#/definitions/clip" }
     },
     "activities": {
       "type": "object",
@@ -123,16 +113,9 @@
         "sleeping": { "$ref": "#/definitions/activity" }
       }
     },
-    "states": {
+    "clips": {
       "type": "object",
-      "additionalProperties": false,
-      "required": ["idle", "work", "error", "syncing"],
-      "properties": {
-        "idle": { "$ref": "#/definitions/officePose" },
-        "work": { "$ref": "#/definitions/officePose" },
-        "error": { "$ref": "#/definitions/officePose" },
-        "syncing": { "$ref": "#/definitions/officePose" }
-      }
+      "additionalProperties": { "$ref": "#/definitions/clip" }
     },
     "stateMap": {
       "type": "object",
@@ -162,7 +145,10 @@
   "allOf": [
     {
       "if": { "properties": { "role": { "const": "hero" } }, "required": ["role"] },
-      "then": { "required": ["states", "stateMap", "label"] }
+      "then": {
+        "required": ["stateMap", "label"],
+        "properties": { "id": { "const": "hero" } }
+      }
     },
     {
       "if": { "properties": { "role": { "const": "guest" } }, "required": ["role"] },
@@ -173,149 +159,34 @@
     }
   ],
   "definitions": {
-    "part": {
-      "oneOf": [
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["frame", "x", "y", "depth", "originX", "originY"],
-          "properties": {
-            "frame": { "type": "string", "minLength": 1 },
-            "x": { "type": "number" },
-            "y": { "type": "number" },
-            "depth": { "type": "integer" },
-            "originX": { "type": "number", "minimum": 0, "maximum": 1 },
-            "originY": { "type": "number", "minimum": 0, "maximum": 1 }
-          }
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["frames", "x", "y", "depth", "originX", "originY"],
-          "properties": {
-            "frames": {
-              "type": "object",
-              "required": ["neutral", "focused", "happy", "tired", "confused", "panic", "sleepy"],
-              "additionalProperties": false,
-              "properties": {
-                "neutral": { "type": "string", "minLength": 1 },
-                "focused": { "type": "string", "minLength": 1 },
-                "happy": { "type": "string", "minLength": 1 },
-                "tired": { "type": "string", "minLength": 1 },
-                "confused": { "type": "string", "minLength": 1 },
-                "panic": { "type": "string", "minLength": 1 },
-                "sleepy": { "type": "string", "minLength": 1 },
-                "blink": { "type": "string", "minLength": 1 }
-              }
-            },
-            "x": { "type": "number" },
-            "y": { "type": "number" },
-            "depth": { "type": "integer" },
-            "originX": { "type": "number", "minimum": 0, "maximum": 1 },
-            "originY": { "type": "number", "minimum": 0, "maximum": 1 }
-          }
-        }
-      ]
-    },
+    "frameKey": { "enum": ["neutral", "happy", "sad", "surprised", "angry", "embarrassed"] },
     "activity": {
       "type": "object",
       "additionalProperties": false,
       "required": ["clip", "expression"],
       "properties": {
         "clip": { "type": "string", "minLength": 1 },
-        "expression": { "enum": ["neutral", "focused", "happy", "tired", "confused", "panic", "sleepy"] },
-        "prop": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["frame", "socket"],
-          "properties": {
-            "frame": { "type": "string", "minLength": 1 },
-            "socket": { "type": "string", "minLength": 1 },
-            "dx": { "type": "number" },
-            "dy": { "type": "number" },
-            "scale": { "type": "number", "exclusiveMinimum": 0 },
-            "rotation": { "type": "number" }
-          }
-        }
+        "expression": { "enum": ["neutral", "focused", "happy", "tired", "confused", "panic", "sleepy"] }
       }
     },
     "clip": {
-      "oneOf": [
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["type", "loop", "duration", "tracks"],
-          "properties": {
-            "type": { "const": "rig" },
-            "loop": { "type": "boolean" },
-            "duration": { "type": "number", "exclusiveMinimum": 0 },
-            "expression": { "enum": ["neutral", "focused", "happy", "tired", "confused", "panic", "sleepy"] },
-            "tracks": {
-              "type": "array",
-              "items": { "$ref": "#/definitions/track" }
-            }
-          }
-        },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["type", "sheet", "frameWidth", "frameHeight", "frames", "fps", "loop"],
-          "properties": {
-            "type": { "const": "sheet" },
-            "sheet": { "type": "string", "minLength": 1 },
-            "frameWidth": { "type": "integer", "minimum": 1 },
-            "frameHeight": { "type": "integer", "minimum": 1 },
-            "frames": { "type": "integer", "minimum": 1 },
-            "fps": { "type": "number", "exclusiveMinimum": 0 },
-            "loop": { "type": "boolean" },
-            "scale": { "type": "number", "exclusiveMinimum": 0 },
-            "origin": {
-              "type": "array",
-              "minItems": 2,
-              "maxItems": 2,
-              "items": { "type": "number", "minimum": 0, "maximum": 1 }
-            },
-            "expression": { "enum": ["neutral", "focused", "happy", "tired", "confused", "panic", "sleepy"] }
-          }
-        }
-      ]
-    },
-    "track": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["part", "prop", "keys"],
+      "required": ["type", "sheet", "frameWidth", "frameHeight", "frames", "fps", "loop"],
       "properties": {
-        "part": { "type": "string", "minLength": 1 },
-        "prop": { "enum": ["x", "y", "rotation", "scaleX", "scaleY", "alpha"] },
-        "ease": { "enum": ["linear", "easeIn", "easeOut", "easeInOut"] },
-        "keys": {
+        "type": { "const": "sheet" },
+        "sheet": { "type": "string", "minLength": 1 },
+        "frameWidth": { "type": "integer", "minimum": 1 },
+        "frameHeight": { "type": "integer", "minimum": 1 },
+        "frames": { "type": "integer", "minimum": 1 },
+        "fps": { "type": "number", "exclusiveMinimum": 0 },
+        "loop": { "type": "boolean" },
+        "scale": { "type": "number", "exclusiveMinimum": 0 },
+        "origin": {
           "type": "array",
           "minItems": 2,
-          "items": {
-            "type": "array",
-            "minItems": 2,
-            "maxItems": 3,
-            "items": { "type": "number" }
-          }
-        }
-      }
-    },
-    "officePose": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["x", "y", "depth", "label"],
-      "properties": {
-        "x": { "type": "number" },
-        "y": { "type": "number" },
-        "depth": { "type": "integer" },
-        "label": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["x", "y"],
-          "properties": {
-            "x": { "type": "number" },
-            "y": { "type": "number" }
-          }
+          "maxItems": 2,
+          "items": { "type": "number", "minimum": 0, "maximum": 1 }
         }
       }
     }

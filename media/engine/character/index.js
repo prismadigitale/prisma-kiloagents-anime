@@ -219,9 +219,9 @@
     }
 
     playOneShot(clipName, now, opts = {}) {
-      const clip = this.manifest.clips[clipName]
+      const clip = (this.manifest.clips && this.manifest.clips[clipName]) || (this.manifest.oneShots && this.manifest.oneShots[clipName])
       if (!clip) return null
-      const duration = clipDuration(clip)
+      const duration = clip.duration || clipDuration(clip)
       this.oneShot = {
         clip: clipName,
         startedAt: now,
@@ -261,13 +261,15 @@
         if (this.oneShot.expression) expression = this.oneShot.expression
         oneShot = true
       }
-      const clipDef = this.manifest.clips[clipName] || this.manifest.clips[this.activityClipFallback()]
+      const clipDef =
+        (this.manifest.clips && (this.manifest.clips[clipName] || this.manifest.clips[this.activityClipFallback()])) || { type: "sprite" }
       return {
         clip: clipName,
         clipDef,
         expression,
         activity: this.activity,
         oneShot,
+        oneShotData: this.oneShot ? { ...this.oneShot } : null,
         locomotion: this.locomotion,
         appliedPending,
         pending: this.pending ? { ...this.pending } : null,
@@ -553,15 +555,29 @@
     }
   }
 
+  function getVnSpriteClass() {
+    if (root.VnSpriteCharacter) return root.VnSpriteCharacter
+    if (typeof require === "function") {
+      try {
+        return require("./vn-sprite.js").VnSpriteCharacter
+      } catch {
+        // ignore: falls back to error below
+      }
+    }
+    return null
+  }
+
   const CharacterFactory = {
     create(scene, manifest, opts = {}) {
+      if (manifest && manifest.kind === "vn-sprite") {
+        const VnSprite = getVnSpriteClass()
+        if (!VnSprite) throw new Error("VnSpriteCharacter is not loaded")
+        return new VnSprite(scene, manifest, opts)
+      }
       return new RigCharacter(scene, manifest, opts)
     },
     build(scene, manifest, opts = {}) {
-      return new RigCharacter(scene, manifest, opts)
-    },
-    createCharacter(scene, manifest) {
-      return new RigCharacter(scene, manifest)
+      return CharacterFactory.create(scene, manifest, opts)
     },
   }
 

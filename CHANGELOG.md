@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.4.0-dev
+
+- Phase 2 — dynamic scene engine and art-direction rework with free anime resources:
+  - 3 scene sets built on **AniBG** free anime backgrounds (Office Tower BG-331, Café / Lounge
+    BG-005, Cyber Alley BG-348) with day/sunset/night variants, project overlays/particles for
+    rain/snow/sakura and foreground table masks/props (laptop, error laptop, mug, zzz);
+  - **cy2026** free VN sprite cast of 7 adults (3 F / 4 M): Nova (hero) + Kaito, Mio, Vittorio,
+    Shun, Lucien, Haruka; expressions mapped to the 22 Activities; hero 4-frame cut-in sheet;
+  - new `VnSpriteCharacter` runtime (expression crossfade, gentle breathing/sway, dissolve
+    transitions, reduced motion, cut-in sheet one-shot); kept rig `computePose`/`AnimationController`
+    as double-rail/test model;
+  - scene engine: `SceneLoader`/`deriveRender` with workstations, `SceneRenderer` variant
+    background crossfade + overlay + particles + lazy cache, `SceneDirector` dwell/hysteresis,
+    events, time/weather rules; those work behind masked tables with props shown only on
+    occupied spots; guests no longer walk as cut-outs and no longer appear cut above a sofa;
+  - VS Code settings `scene`, `timeOfDay`, `weather`, `reducedMotion`, deprecated `room`;
+    palette command “Scegli scena”; control bar scene picker;
+  - schemas/validators updated (scene v2 backgrounds/workstations, character v3 VN sprite,
+    non-empty frame checks), 97 unit tests, galleries + 15 golden screenshots (12 scenes + 3
+    cast/expression/cut-in), license registry with `LicenseRef-AniBG` and `LicenseRef-cy2026`
+    and AI-generated disclosure; old vector rig/scene assets removed; strict release gate passes;
+  - docs: rewritten `docs/SCENES.md`, `docs/CHARACTERS.md`, `CREDITS.md`, `LICENSE`, README and
+    `art-sources/FREE_ASSETS.md`; artistic addendum in the development plan.
+
 ## 0.3.0-dev
 
 - Phase 1 — anime character engine and original MVP art:

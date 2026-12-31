@@ -1,8 +1,7 @@
 #!/usr/bin/env node
-// Validates scene and character manifests against the JSON schemas and semantic rules:
-// referenced assets and atlases exist, atlas frames are not empty, rig clips reference real parts,
-// every Activity is mapped to an existing clip/expression/prop, sheet clips have non-empty frames,
-// scene animations exist, spots are on walkable floor and reachable from each other.
+// Validates scene and character manifests (v2 scenes with AniBG backgrounds + VN sprites v3):
+// schema validation, asset/frame existence and non-empty frames, activities coverage, sheet clips,
+// workstations/props, walkable spots/portals/hero anchors and full spot reachability.
 // Usage: node scripts/validate-scenes.mjs [--dir <repo-root>]
 import Ajv from "ajv"
 import { createRequire } from "node:module"
@@ -41,32 +40,13 @@ const validateScene = ajv.compile(sceneSchema)
 const validateCharacter = ajv.compile(characterSchema)
 const schemaErrors = (validator) => (validator.errors || []).map((e) => `${e.instancePath || "/"} ${e.message}`).join("; ")
 
-const EXPECTED_EXPRESSIONS = ["neutral", "focused", "happy", "tired", "confused", "panic", "sleepy"]
 const ACTIVITIES = [
-  "idle",
-  "wandering",
-  "coffee",
-  "reading",
-  "phone",
-  "coding",
-  "terminal",
-  "designing",
-  "searching",
-  "browsing",
-  "thinking",
-  "writing",
-  "meeting",
-  "talking",
-  "listening",
-  "asking",
-  "waiting",
-  "celebrating",
-  "error",
-  "retrying",
-  "syncing",
-  "sleeping",
+  "idle", "wandering", "coffee", "reading", "phone", "coding", "terminal", "designing", "searching", "browsing",
+  "thinking", "writing", "meeting", "talking", "listening", "asking", "waiting", "celebrating", "error", "retrying", "syncing", "sleeping",
 ]
-const REQUIRED_PARTS = ["hair_back", "leg_l", "leg_r", "torso", "head", "face", "hair_front", "arm_l", "arm_r"]
+const REQUIRED_EXPRESSIONS = ["neutral", "focused", "happy", "tired", "confused", "panic", "sleepy"]
+const FRAME_KEYS = ["neutral", "happy", "sad", "surprised", "angry", "embarrassed"]
+const PROP_FILES = { laptop: "props/laptop.webp", "error-laptop": "props/laptop-error.webp", mug: "props/mug.webp", zzz: "props/zzz.webp" }
 
 const metaCache = new Map()
 async function assetMeta(rel) {
@@ -114,75 +94,12 @@ function opaqueInRect(sheet, x, y, w, h) {
 
 function opaquePixels(sheet, frameWidth, frameHeight, index) {
   const cols = Math.floor(sheet.width / frameWidth)
-  const rows = Math.floor(sheet.height / frameHeight)
-  if (index < 0 || index >= cols * rows) return null
+  const total = cols * Math.floor(sheet.height / frameHeight)
+  if (index < 0 || index >= total) return null
   return opaqueInRect(sheet, (index % cols) * frameWidth, Math.floor(index / cols) * frameHeight, frameWidth, frameHeight)
 }
 
-const seenAtlasKeys = new Set()
-async function loadAtlas(meta, where) {
-  if (!meta || typeof meta.key !== "string" || typeof meta.data !== "string" || typeof meta.image !== "string") {
-    fail(where, "invalid atlas descriptor")
-    return null
-  }
-  if (seenAtlasKeys.has(meta.key)) fail(where, `duplicate atlas key "${meta.key}"`)
-  seenAtlasKeys.add(meta.key)
-  const dataAbs = path.join(ASSETS, meta.data)
-  const imageRel = meta.imagePath || meta.image
-  const doc = fs.existsSync(dataAbs) ? readJson(dataAbs, `media/assets/${meta.data}`) : null
-  if (!doc) {
-    if (!fs.existsSync(dataAbs)) fail(where, `atlas data not found: media/assets/${meta.data}`)
-    return null
-  }
-  const imageMeta = await assetMeta(imageRel)
-  if (!imageMeta) {
-    fail(where, `atlas image not found: media/assets/${imageRel}`)
-    return null
-  }
-  if (imageMeta.error) {
-    fail(where, `atlas image cannot be decoded: ${imageMeta.error}`)
-    return null
-  }
-  const sheet = await sheetData(imageRel)
-  const frames = doc.frames || {}
-  if (!Object.keys(frames).length) fail(where, `atlas ${meta.data} has no frames`)
-  for (const [name, entry] of Object.entries(frames)) {
-    const f = entry && entry.frame
-    if (!f || f.w <= 0 || f.h <= 0 || f.x < 0 || f.y < 0 || f.x + f.w > imageMeta.width || f.y + f.h > imageMeta.height) {
-      fail(where, `atlas frame "${name}" is outside the atlas image`)
-      continue
-    }
-    const opaque = opaqueInRect(sheet, f.x, f.y, f.w, f.h)
-    if (opaque === 0) fail(where, `atlas frame "${name}" is empty in media/assets/${imageRel}`)
-  }
-  return { ...meta, imageRel, frames, sheet }
-}
-
-async function checkSceneTexture(key, tex, where) {
-  if (tex.type === "atlas") {
-    const atlas = await loadAtlas({ key, image: tex.image, imagePath: tex.image, data: tex.data }, where)
-    return { type: "atlas", key, atlas, tex }
-  }
-  const meta = await assetMeta(tex.file)
-  if (!meta) {
-    fail(where, `texture "${key}" references missing asset media/assets/${tex.file}`)
-    return null
-  }
-  if (meta.error) {
-    fail(where, `texture "${key}" cannot be decoded: ${meta.error}`)
-    return null
-  }
-  if (tex.type === "image") return { ...tex, type: "image", width: meta.width, height: meta.height }
-  if (meta.width % tex.frameWidth !== 0 || meta.height % tex.frameHeight !== 0) {
-    fail(where, `texture "${key}" (${meta.width}x${meta.height}) is not divisible by frame ${tex.frameWidth}x${tex.frameHeight}`)
-    return null
-  }
-  const cols = meta.width / tex.frameWidth
-  const rows = meta.height / tex.frameHeight
-  return { ...tex, width: meta.width, height: meta.height, cols, rows, totalFrames: cols * rows }
-}
-
-async function checkFrames({ where, label, file, frameWidth, frameHeight, start, end, hidden }) {
+async function checkFrames({ where, label, file, frameWidth, frameHeight, start, end }) {
   const sheet = await sheetData(file)
   if (!sheet) return
   const cols = Math.floor(sheet.width / frameWidth)
@@ -192,21 +109,19 @@ async function checkFrames({ where, label, file, frameWidth, frameHeight, start,
     return
   }
   for (let i = start; i <= end; i++) {
-    if (i === hidden) continue
     if (opaquePixels(sheet, frameWidth, frameHeight, i) === 0) fail(where, `${label}: frame ${i} is empty in media/assets/${file}`)
   }
 }
 
-// Props atlas (used by activity prop sockets).
-const propsAtlasAbs = path.join(ASSETS, "props", "atlas.json")
-let propFrames = new Set()
-if (fs.existsSync(propsAtlasAbs)) {
-  const propsDoc = JSON.parse(fs.readFileSync(propsAtlasAbs, "utf8"))
-  propFrames = new Set(Object.keys(propsDoc.frames || {}))
-  const propsImage = path.join(ASSETS, "props", "atlas.png")
-  if (!fs.existsSync(propsImage)) fail("media/assets/props/atlas.png", "props atlas image not found")
-} else {
-  fail("media/assets/props/atlas.json", "props atlas not found")
+// props assets must exist and be non-empty
+for (const [type, rel] of Object.entries(PROP_FILES)) {
+  const meta = await assetMeta(rel)
+  if (!meta) fail(`media/assets/${rel}`, `workstation prop "${type}" asset missing`)
+  else if (meta.error) fail(`media/assets/${rel}`, `workstation prop "${type}" cannot be decoded (${meta.error})`)
+  else {
+    const sheet = await sheetData(rel)
+    if (opaqueInRect(sheet, 0, 0, meta.width, meta.height) === 0) fail(`media/assets/${rel}`, `workstation prop "${type}" is empty`)
+  }
 }
 
 const characters = []
@@ -230,84 +145,45 @@ for (const name of charFiles) {
     if (guestSlots.has(doc.slot)) fail(where, `slot ${doc.slot} is already used by ${guestSlots.get(doc.slot)}`)
     guestSlots.set(doc.slot, doc.id)
   }
-
-  const atlas = await loadAtlas(doc.atlas, where)
-  if (atlas) {
-    // parts and expression frames must exist in the atlas (non-empty check is done by loadAtlas for every frame)
-    for (const partName of REQUIRED_PARTS) {
-      if (!doc.parts[partName]) fail(where, `missing required part "${partName}"`)
+  for (const key of REQUIRED_EXPRESSIONS) {
+    if (!doc.expressions.includes(key)) fail(where, `missing expression "${key}"`)
+    if (!doc.expressionMap[key]) fail(where, `expressionMap missing "${key}"`)
+    else if (!FRAME_KEYS.includes(doc.expressionMap[key])) fail(where, `expressionMap.${key} points to unknown frame "${doc.expressionMap[key]}"`)
+  }
+  for (const key of FRAME_KEYS) {
+    const rel = doc.frames[key]
+    if (!rel) continue
+    if (path.basename(rel) !== `${key}.webp` || !rel.startsWith(`characters/${doc.id}/`)) {
+      fail(where, `frame "${key}" should live in characters/${doc.id}/${key}.webp`)
     }
-    for (const [partName, part] of Object.entries(doc.parts)) {
-      const names = part.frames ? Object.values(part.frames) : [part.frame]
-      for (const frameName of names) {
-        if (!frameName) continue
-        if (!atlas.frames[frameName]) fail(where, `part "${partName}" references missing atlas frame "${frameName}"`)
-      }
-      if (partName === "face") {
-        for (const expr of EXPECTED_EXPRESSIONS) {
-          if (!part.frames || !part.frames[expr]) fail(where, `face part is missing expression frame "${expr}"`)
-        }
-      }
+    const meta = await assetMeta(rel)
+    if (!meta) fail(where, `frame "${key}" missing media/assets/${rel}`)
+    else if (meta.error) fail(where, `frame "${key}" cannot be decoded (${meta.error})`)
+    else {
+      const sheet = await sheetData(rel)
+      if (opaqueInRect(sheet, 0, 0, meta.width, meta.height) === 0) fail(where, `frame "${key}" is empty in media/assets/${rel}`)
     }
-    for (const [groupName, members] of Object.entries(doc.groups || {})) {
-      for (const member of members) {
-        if (member !== "root" && !doc.parts[member]) fail(where, `group "${groupName}" references missing part "${member}"`)
-      }
+  }
+  for (const activity of ACTIVITIES) {
+    const def = doc.activities[activity]
+    if (!def) {
+      fail(where, `activity "${activity}" is not mapped`)
+      continue
     }
-    for (const [clipName, clip] of Object.entries(doc.clips)) {
-      if (clip.type === "sheet") {
-        const meta = await assetMeta(clip.sheet)
-        if (!meta) fail(where, `sheet clip "${clipName}" references missing file media/assets/${clip.sheet}`)
-        else if (meta.error) fail(where, `sheet clip "${clipName}" cannot be decoded: ${meta.error}`)
-        else {
-          if (meta.width !== clip.frameWidth * clip.frames || meta.height !== clip.frameHeight) {
-            fail(where, `sheet clip "${clipName}" image is ${meta.width}x${meta.height}, expected ${clip.frameWidth * clip.frames}x${clip.frameHeight}`)
-          } else {
-            await checkFrames({
-              where,
-              label: `sheet clip "${clipName}"`,
-              file: clip.sheet,
-              frameWidth: clip.frameWidth,
-              frameHeight: clip.frameHeight,
-              start: 0,
-              end: clip.frames - 1,
-            })
-          }
-        }
-      } else {
-        for (const [i, tr] of clip.tracks.entries()) {
-          const isRoot = tr.part === "root"
-          const group = (doc.groups || {})[tr.part]
-          const validPart = isRoot || !!doc.parts[tr.part] || (group && group.length > 0)
-          if (!validPart) fail(where, `clip "${clipName}" track ${i} references unknown part "${tr.part}"`)
-          if (!Array.isArray(tr.keys) || tr.keys.length < 2) fail(where, `clip "${clipName}" track ${i} needs at least 2 keys`)
-          else {
-            let prev = -Infinity
-            for (const key of tr.keys) {
-              if (key[0] < 0 || key[0] > 1) fail(where, `clip "${clipName}" track ${i} key time ${key[0]} outside 0..1`)
-              if (key[0] < prev) fail(where, `clip "${clipName}" track ${i} keys are not ordered by time`)
-              prev = key[0]
-            }
-          }
-          if (tr.prop === "scaleX" || tr.prop === "scaleY" || tr.prop === "alpha") {
-            for (const key of tr.keys) if (key[1] < 0) fail(where, `clip "${clipName}" track ${i} ${tr.prop} cannot be negative`)
-          }
-        }
-        if (clip.expression && !EXPECTED_EXPRESSIONS.includes(clip.expression)) fail(where, `clip "${clipName}" has unknown expression`)
-      }
+    if (!doc.expressions.includes(def.expression)) fail(where, `activity "${activity}" uses unknown expression "${def.expression}"`)
+  }
+  for (const [clipName, clip] of Object.entries(doc.clips || {})) {
+    if (!clip) {
+      fail(where, `clip "${clipName}" is empty`)
+      continue
     }
-    for (const activity of ACTIVITIES) {
-      const def = doc.activities[activity]
-      if (!def) {
-        fail(where, `activity "${activity}" is not mapped`)
-        continue
-      }
-      if (!doc.clips[def.clip]) fail(where, `activity "${activity}" references unknown clip "${def.clip}"`)
-      if (!doc.expressions.includes(def.expression)) fail(where, `activity "${activity}" uses unknown expression "${def.expression}"`)
-      if (def.prop) {
-        if (!propFrames.has(def.prop.frame)) fail(where, `activity "${activity}" references missing prop frame "${def.prop.frame}"`)
-        if (!doc.sockets[def.prop.socket]) fail(where, `activity "${activity}" references unknown socket "${def.prop.socket}"`)
-      }
+    const meta = await assetMeta(clip.sheet)
+    if (!meta) fail(where, `clip "${clipName}" references missing file media/assets/${clip.sheet}`)
+    else if (meta.error) fail(where, `clip "${clipName}" cannot be decoded: ${meta.error}`)
+    else if (meta.width !== clip.frameWidth * clip.frames || meta.height !== clip.frameHeight) {
+      fail(where, `clip "${clipName}" image is ${meta.width}x${meta.height}, expected ${clip.frameWidth * clip.frames}x${clip.frameHeight}`)
+    } else {
+      await checkFrames({ where, label: `clip "${clipName}"`, file: clip.sheet, frameWidth: clip.frameWidth, frameHeight: clip.frameHeight, start: 0, end: clip.frames - 1 })
     }
   }
   characters.push({ file: name, doc })
@@ -321,7 +197,8 @@ const scenesDir = path.join(root, "media", "scenes")
 const sceneFiles = fs.existsSync(scenesDir) ? fs.readdirSync(scenesDir).filter((f) => f.endsWith(".json")).sort() : []
 if (!sceneFiles.length) fail("media/scenes", "no scene manifests found")
 const seenSceneIds = new Set()
-let sceneClipCount = 0
+let variantCount = 0
+let portalCount = 0
 for (const name of sceneFiles) {
   const where = `media/scenes/${name}`
   const doc = readJson(path.join(scenesDir, name), where)
@@ -332,76 +209,46 @@ for (const name of sceneFiles) {
   }
   if (seenSceneIds.has(doc.id)) fail(where, `duplicate scene id "${doc.id}"`)
   seenSceneIds.add(doc.id)
-
   const [sceneW, sceneH] = doc.size
-  for (const [room, file] of Object.entries(doc.background.files)) {
-    const meta = await assetMeta(file)
-    if (!meta) fail(where, `background "${room}" references missing asset media/assets/${file}`)
-    else if (meta.error) fail(where, `background "${room}" cannot be decoded (${meta.error})`)
-    else if (meta.width !== sceneW || meta.height !== sceneH) fail(where, `background "${room}" is ${meta.width}x${meta.height}, expected ${sceneW}x${sceneH}`)
+  if (sceneW !== 1920 || sceneH !== 1080) fail(where, `logical scene size must be 1920x1080 (found ${sceneW}x${sceneH})`)
+
+  const layerIds = new Set()
+  for (const layer of doc.layers) {
+    if (layerIds.has(layer.id)) fail(where, `duplicate layer id "${layer.id}"`)
+    layerIds.add(layer.id)
+    const meta = await assetMeta(layer.file)
+    if (!meta) fail(where, `layer "${layer.id}" references missing file media/assets/${layer.file}`)
+    else if (meta.error) fail(where, `layer "${layer.id}" cannot be decoded (${meta.error})`)
+    else if (meta.width !== sceneW || meta.height !== sceneH) fail(where, `layer "${layer.id}" is ${meta.width}x${meta.height}, expected ${sceneW}x${sceneH}`)
   }
+  if (!layerIds.has("backdrop")) fail(where, `scene needs a backdrop layer`)
 
-  const textures = {}
-  for (const [key, tex] of Object.entries(doc.textures)) textures[key] = await checkSceneTexture(key, tex, where)
-
-  for (const [animKey, anim] of Object.entries(doc.animations)) {
-    const tex = textures[anim.texture]
-    if (!tex) {
-      fail(where, `animation "${animKey}" references unknown scene texture "${anim.texture}"`)
-      continue
+  for (const [variantName, variant] of Object.entries(doc.variants)) {
+    variantCount++
+    for (const field of ["background", "overlay"]) {
+      const rel = variant[field]
+      const meta = await assetMeta(rel)
+      if (!meta) fail(where, `variant "${variantName}" references missing ${field} media/assets/${rel}`)
+      else if (meta.error) fail(where, `variant "${variantName}" ${field} cannot be decoded (${meta.error})`)
+      else if (meta.width !== sceneW || meta.height !== sceneH) fail(where, `variant "${variantName}" ${field} is ${meta.width}x${meta.height}, expected ${sceneW}x${sceneH}`)
     }
-    if (tex.type !== "spritesheet") {
-      fail(where, `animation "${animKey}" must use a spritesheet texture`)
-      continue
-    }
-    await checkFrames({
-      where,
-      label: `animation "${animKey}"`,
-      file: tex.file,
-      frameWidth: tex.frameWidth,
-      frameHeight: tex.frameHeight,
-      start: anim.start,
-      end: anim.end,
-    })
   }
-  sceneClipCount += Object.keys(doc.animations).length
-
-  const decorIds = new Set()
-  for (const item of doc.decor) {
-    if (decorIds.has(item.id)) fail(where, `duplicate decor id "${item.id}"`)
-    decorIds.add(item.id)
-    const tex = textures[item.texture]
-    if (!tex) {
-      fail(where, `decor "${item.id}" references unknown texture "${item.texture}"`)
-      continue
-    }
-    if (tex.type === "atlas") fail(where, `decor "${item.id}" cannot use an atlas texture directly`)
-    if (item.randomFrame && tex.type !== "spritesheet") fail(where, `decor "${item.id}" uses randomFrame on a non-spritesheet texture`)
-    if (item.animation) {
-      const anim = doc.animations[item.animation]
-      if (!anim) fail(where, `decor "${item.id}" references unknown animation "${item.animation}"`)
-      else if (anim.texture !== item.texture) fail(where, `decor "${item.id}" animation texture differs from sprite texture`)
-    }
-    if (item.frame !== undefined && tex.type === "spritesheet" && item.frame >= tex.totalFrames) {
-      fail(where, `decor "${item.id}" frame ${item.frame} out of range`)
-    }
-    if (item.autoplay && !item.animation) fail(where, `decor "${item.id}" has autoplay without animation`)
+  for (const required of ["day", "sunset", "night", "rain"]) {
+    if (!doc.variants[required]) fail(where, `missing required variant "${required}"`)
   }
 
   const map = doc.map
   const { cell, cols, rows } = map.grid
   if (cols * cell < sceneW || rows * cell < sceneH) fail(where, `grid ${cols}x${rows} @${cell}px does not cover scene ${sceneW}x${sceneH}`)
   const insideScene = (r) => r[0] >= 0 && r[1] >= 0 && r[2] <= sceneW && r[3] <= sceneH && r[0] < r[2] && r[1] < r[3]
-  for (const [kind, rects] of [
-    ["floor", map.floor],
-    ["obstacle", map.obstacles],
-  ]) {
+  for (const [kind, rects] of [["floor", map.floor], ["obstacle", map.obstacles]]) {
     rects.forEach((r, i) => {
       if (!insideScene(r)) fail(where, `${kind} #${i} [${r.join(",")}] is outside the scene or empty`)
     })
   }
   const spots = []
   for (const [zone, list] of Object.entries(map.spots)) {
+    if (!list.length) fail(where, `zone "${zone}" has no spots`)
     list.forEach((spot, i) => {
       const label = `${zone}[${i}] (${spot.x},${spot.y})`
       if (spot.x < 0 || spot.y < 0 || spot.x > sceneW || spot.y > sceneH) fail(where, `spot ${label} is outside the scene`)
@@ -417,6 +264,39 @@ for (const name of sceneFiles) {
       if (!pathFound || !pathFound.length) fail(where, `spot ${a.label} cannot reach ${b.label}`)
     }
   }
+
+  const zonesWithWorkstation = new Set()
+  for (const ws of doc.workstations) {
+    zonesWithWorkstation.add(ws.zone)
+    if (!map.spots[ws.zone] || !map.spots[ws.zone].length) fail(where, `workstation zone "${ws.zone}" has no spots`)
+    const meta = await assetMeta(ws.overlay.file)
+    if (!meta) fail(where, `workstation overlay media/assets/${ws.overlay.file} missing`)
+    else if (meta.error) fail(where, `workstation overlay ${ws.overlay.file} cannot be decoded (${meta.error})`)
+    if (!PROP_FILES[ws.prop.type]) fail(where, `workstation prop type "${ws.prop.type}" has no asset`)
+    if (ws.prop.y < 0 || ws.prop.y > sceneH) fail(where, `workstation prop y ${ws.prop.y} is outside the scene`)
+  }
+  for (const zone of ["work", "idle", "error", "sync"]) {
+    if (!zonesWithWorkstation.has(zone)) fail(where, `zone "${zone}" has no workstation setup`)
+  }
+
+  const portalIds = new Set()
+  for (const portal of doc.portals) {
+    portalCount++
+    if (portalIds.has(portal.id)) fail(where, `duplicate portal id "${portal.id}"`)
+    portalIds.add(portal.id)
+    if (portal.x < 0 || portal.y < 0 || portal.x > sceneW || portal.y > sceneH) fail(where, `portal "${portal.id}" is outside the scene`)
+    else if (!G.walkable(map, portal.x, portal.y)) fail(where, `portal "${portal.id}" is not on walkable floor`)
+    if (!map.spots[portal.zone]) fail(where, `portal "${portal.id}" references unknown zone "${portal.zone}"`)
+  }
+
+  for (const [poseKey, pose] of Object.entries(doc.hero.states)) {
+    if (pose.x < 0 || pose.y < 0 || pose.x > sceneW || pose.y > sceneH) fail(where, `hero pose "${poseKey}" is outside the scene`)
+    else if (!G.walkable(map, pose.x, pose.y)) fail(where, `hero pose "${poseKey}" (${pose.x},${pose.y}) is not on walkable floor`)
+    if (pose.label.x < 0 || pose.label.y < 0 || pose.label.x > sceneW || pose.label.y > sceneH) fail(where, `hero label "${poseKey}" is outside the scene`)
+    if (pose.height !== undefined && pose.height <= 0) fail(where, `hero pose "${poseKey}" height must be positive`)
+  }
+  const cam = doc.camera
+  if (cam.x < 0 || cam.y < 0 || cam.x > sceneW || cam.y > sceneH) fail(where, `camera anchor (${cam.x},${cam.y}) is outside the scene`)
 }
 
 if (errors.length) {
@@ -424,7 +304,6 @@ if (errors.length) {
   for (const e of errors) console.error(`  - ${e}`)
   process.exit(1)
 }
-const clipTotal = characters.reduce((n, c) => n + Object.keys(c.doc.clips).length, 0)
 console.log(
-  `Scenes OK: ${sceneFiles.length} scene manifest${sceneFiles.length === 1 ? "" : "s"}, ${characters.length} character manifests (rig v2, ${clipTotal} clips, ${ACTIVITIES.length} activities each), ${sceneClipCount} scene animations, sprites, sheets and spots valid.`,
+  `Scenes OK: ${sceneFiles.length} scene manifests (v2, ${variantCount} variants, ${portalCount} portals), ${characters.length} character manifests (VN sprite v3, ${ACTIVITIES.length} activities each), workstations and props valid.`,
 )

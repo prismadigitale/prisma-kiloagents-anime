@@ -46,7 +46,7 @@ describe("manifest validators", () => {
   it("fails on a fixture whose spot is not on walkable floor", () => {
     const dir = fixture(false)
     try {
-      editJson(path.join(dir, "media", "scenes", "office-v1.json"), (scene) => {
+      editJson(path.join(dir, "media", "scenes", "office-tower.json"), (scene) => {
         scene.map.spots.work[0] = { x: 200, y: 400, face: -1 }
       })
       const res = runValidator("validate-scenes.mjs", dir)
@@ -60,17 +60,14 @@ describe("manifest validators", () => {
   it("fails on a fixture with an empty sprite frame", async () => {
     const dir = fixture(false)
     try {
-      const atlasImage = path.join(dir, "media", "assets", "characters", "guest-1", "atlas.png")
-      const meta = await sharp(atlasImage).metadata()
-      await sharp({
+      const framePath = path.join(dir, "media", "assets", "characters", "guest-1", "neutral.webp")
+      const meta = await sharp(framePath).metadata()
+      fs.writeFileSync(framePath, await sharp({
         create: { width: meta.width!, height: meta.height!, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
-      })
-        .png()
-        .toFile(atlasImage + ".blank")
-      fs.renameSync(atlasImage + ".blank", atlasImage)
+      }).webp({ lossless: true }).toBuffer())
       const res = runValidator("validate-scenes.mjs", dir)
       assert.notEqual(res.status, 0, res.output)
-      assert.match(res.output, /is empty in media\/assets\/characters\/guest-1\/atlas\.png/)
+      assert.match(res.output, /frame "neutral" is empty in media\/assets\/characters\/guest-1\/neutral\.webp/)
     } finally {
       fs.rmSync(dir, { recursive: true, force: true })
     }
@@ -80,7 +77,7 @@ describe("manifest validators", () => {
     const dir = fixture(true)
     try {
       editJson(path.join(dir, "assets-licenses.json"), (doc) => {
-        doc.files = doc.files.filter((f: { path: string }) => f.path !== "media/assets/office_bg.webp")
+        doc.files = doc.files.filter((f: { path: string }) => f.path !== "images/icon.png")
       })
       const res = runValidator("validate-assets.mjs", dir)
       assert.notEqual(res.status, 0, res.output)
@@ -90,9 +87,21 @@ describe("manifest validators", () => {
     }
   })
 
-  it("blocks the strict release gate while non-redistributable art remains", () => {
-    const res = runValidator("validate-assets.mjs", ROOT, ["--strict"])
-    assert.notEqual(res.status, 0, res.output)
-    assert.match(res.output, /non-redistributable asset\(s\) still present/)
+  it("passes the strict release gate on the repository and blocks non-redistributable fixture assets", () => {
+    const repo = runValidator("validate-assets.mjs", ROOT, ["--strict"])
+    assert.equal(repo.status, 0, repo.output)
+    const dir = fixture(true)
+    try {
+      editJson(path.join(dir, "assets-licenses.json"), (doc) => {
+        const icon = doc.files.find((f: { path: string }) => f.path === "images/icon.png")
+        icon.redistributable = false
+        icon.replace = true
+      })
+      const res = runValidator("validate-assets.mjs", dir, ["--strict"])
+      assert.notEqual(res.status, 0, res.output)
+      assert.match(res.output, /non-redistributable asset\(s\) still present/)
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true })
+    }
   })
 })

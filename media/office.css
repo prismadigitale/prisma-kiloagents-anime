@@ -213,19 +213,18 @@ button {
   line-height: 1.6;
 }
 
-/* memo / activity log (memo-bg.webp: paper area on the right) */
+/* memo / activity log: original paper panel (Phase 2, replaces the old non-commercial background) */
 #memo-panel {
-  background-image: var(--memo-bg);
-  background-size: 100% 100%;
   flex: 1.2 1 0;
+  position: relative;
+  background: linear-gradient(180deg, #fdf4df 0%, #f7e9c8 100%);
+  border: 3px solid #8a6a3f;
+  box-shadow: inset 0 0 0 2px #fff8e8, inset 0 -18px 30px rgba(138, 106, 63, 0.14);
+  color: #3b3b32;
 }
-/* paper area of memo-bg.webp, in % of the panel */
 .memo-inner {
   position: absolute;
-  left: 21%;
-  right: 9%;
-  top: 8%;
-  bottom: 17%;
+  inset: 10px 14px;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -873,3 +872,8 @@ button {
   max-height: 50vh;
   overflow: auto;
 }
+
+/* Phase 2 scene selector */
+.scene-picker { display: flex; align-items: center; gap: 8px; margin: 8px 0 10px; }
+.scene-picker .scene-label { font-size: 12px; opacity: 0.8; white-space: nowrap; }
+.scene-picker .scene-select { flex: 1; min-width: 0; background: #1a1b2f; color: #ffffff; border: 2px solid #4a4a6a; border-radius: 4px; padding: 4px 6px; font-family: inherit; font-size: 12px; }

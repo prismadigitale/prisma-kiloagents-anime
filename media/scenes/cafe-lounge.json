@@ -1,0 +1,399 @@
+{
+  "id": "cafe-lounge",
+  "version": 2,
+  "title": {
+    "en": "Café / Lounge",
+    "it": "Café / Lounge"
+  },
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "backdrop",
+      "file": "scenes/cafe-lounge/day.webp",
+      "depth": -100,
+      "parallax": 0.008
+    }
+  ],
+  "variants": {
+    "day": {
+      "label": {
+        "en": "Day",
+        "it": "Day"
+      },
+      "background": "scenes/cafe-lounge/day.webp",
+      "overlay": "scenes/cafe-lounge/overlay-day.webp",
+      "palette": {
+        "ambient": "#fff3c4",
+        "particle": "#fff3c4"
+      },
+      "particles": {
+        "type": "dust",
+        "count": 16
+      }
+    },
+    "sunset": {
+      "label": {
+        "en": "Sunset",
+        "it": "Sunset"
+      },
+      "background": "scenes/cafe-lounge/sunset.webp",
+      "overlay": "scenes/cafe-lounge/overlay-sunset.webp",
+      "palette": {
+        "ambient": "#ffd9a8",
+        "particle": "#ffd9a8"
+      },
+      "particles": {
+        "type": "dust",
+        "count": 16
+      }
+    },
+    "night": {
+      "label": {
+        "en": "Night",
+        "it": "Night"
+      },
+      "background": "scenes/cafe-lounge/night.webp",
+      "overlay": "scenes/cafe-lounge/overlay-night.webp",
+      "palette": {
+        "ambient": "#ffe9a6",
+        "particle": "#ffe9a6"
+      },
+      "particles": {
+        "type": "fireflies",
+        "count": 16
+      }
+    },
+    "rain": {
+      "label": {
+        "en": "Rain",
+        "it": "Rain"
+      },
+      "background": "scenes/cafe-lounge/night.webp",
+      "overlay": "scenes/cafe-lounge/overlay-rain.webp",
+      "palette": {
+        "ambient": "#cfe6ff",
+        "particle": "#cfe6ff"
+      },
+      "particles": {
+        "type": "rain",
+        "count": 40
+      }
+    },
+    "snow": {
+      "label": {
+        "en": "Snow",
+        "it": "Snow"
+      },
+      "background": "scenes/cafe-lounge/day.webp",
+      "overlay": "scenes/cafe-lounge/overlay-snow.webp",
+      "palette": {
+        "ambient": "#ffffff",
+        "particle": "#ffffff"
+      },
+      "particles": {
+        "type": "snow",
+        "count": 30
+      }
+    },
+    "sakura": {
+      "label": {
+        "en": "Sakura",
+        "it": "Sakura"
+      },
+      "background": "scenes/cafe-lounge/sunset.webp",
+      "overlay": "scenes/cafe-lounge/overlay-sakura.webp",
+      "palette": {
+        "ambient": "#ffb7d2",
+        "particle": "#ffb7d2"
+      },
+      "particles": {
+        "type": "sakura",
+        "count": 22
+      }
+    }
+  },
+  "hero": {
+    "states": {
+      "idle": {
+        "x": 300,
+        "y": 930,
+        "height": 430,
+        "label": {
+          "x": 300,
+          "y": 440
+        }
+      },
+      "work": {
+        "x": 800,
+        "y": 930,
+        "height": 430,
+        "label": {
+          "x": 800,
+          "y": 440
+        }
+      },
+      "error": {
+        "x": 1300,
+        "y": 930,
+        "height": 430,
+        "label": {
+          "x": 1300,
+          "y": 440
+        }
+      },
+      "syncing": {
+        "x": 400,
+        "y": 970,
+        "height": 430,
+        "label": {
+          "x": 400,
+          "y": 470
+        }
+      }
+    }
+  },
+  "map": {
+    "floor": [
+      [
+        60,
+        520,
+        1860,
+        1040
+      ]
+    ],
+    "obstacles": [
+      [
+        0,
+        420,
+        220,
+        720
+      ],
+      [
+        1460,
+        420,
+        1700,
+        720
+      ]
+    ],
+    "grid": {
+      "cell": 24,
+      "cols": 80,
+      "rows": 45
+    },
+    "spots": {
+      "work": [
+        {
+          "x": 300,
+          "y": 930,
+          "face": 1
+        },
+        {
+          "x": 420,
+          "y": 930,
+          "face": -1
+        },
+        {
+          "x": 540,
+          "y": 930,
+          "face": 1
+        },
+        {
+          "x": 660,
+          "y": 930,
+          "face": -1
+        },
+        {
+          "x": 780,
+          "y": 930,
+          "face": 1
+        },
+        {
+          "x": 900,
+          "y": 930,
+          "face": -1
+        },
+        {
+          "x": 1020,
+          "y": 930,
+          "face": 1
+        },
+        {
+          "x": 1140,
+          "y": 930,
+          "face": -1
+        }
+      ],
+      "idle": [
+        {
+          "x": 280,
+          "y": 930,
+          "face": 1,
+          "pose": "coffee"
+        },
+        {
+          "x": 380,
+          "y": 930,
+          "face": -1,
+          "pose": "coffee"
+        },
+        {
+          "x": 480,
+          "y": 930,
+          "face": 1,
+          "pose": "read"
+        },
+        {
+          "x": 580,
+          "y": 930,
+          "face": -1,
+          "pose": "sit"
+        },
+        {
+          "x": 680,
+          "y": 930,
+          "face": 1,
+          "pose": "sit"
+        },
+        {
+          "x": 780,
+          "y": 930,
+          "face": -1,
+          "pose": "stretch"
+        },
+        {
+          "x": 880,
+          "y": 930,
+          "face": 1,
+          "pose": "stand"
+        }
+      ],
+      "error": [
+        {
+          "x": 1120,
+          "y": 930,
+          "face": 1
+        },
+        {
+          "x": 1220,
+          "y": 930,
+          "face": -1
+        },
+        {
+          "x": 1320,
+          "y": 930,
+          "face": -1
+        },
+        {
+          "x": 1400,
+          "y": 930,
+          "face": -1
+        }
+      ],
+      "sync": [
+        {
+          "x": 300,
+          "y": 970,
+          "face": -1
+        },
+        {
+          "x": 400,
+          "y": 970,
+          "face": -1
+        },
+        {
+          "x": 500,
+          "y": 970,
+          "face": -1
+        }
+      ]
+    },
+    "speeds": {
+      "idle": 70,
+      "busy": 165
+    }
+  },
+  "portals": [
+    {
+      "id": "entry-left",
+      "x": 245,
+      "y": 980,
+      "zone": "work",
+      "label": {
+        "en": "Entry",
+        "it": "Ingresso"
+      }
+    },
+    {
+      "id": "exit-right",
+      "x": 1820,
+      "y": 980,
+      "zone": "idle",
+      "label": {
+        "en": "Exit",
+        "it": "Uscita"
+      }
+    }
+  ],
+  "camera": {
+    "x": 960,
+    "y": 540,
+    "zoom": 1
+  },
+  "workstations": [
+    {
+      "zone": "work",
+      "overlay": {
+        "file": "scenes/cafe-lounge/table.webp",
+        "depth": 2450
+      },
+      "prop": {
+        "type": "laptop",
+        "y": 790,
+        "width": 105,
+        "depth": 2470
+      }
+    },
+    {
+      "zone": "idle",
+      "overlay": {
+        "file": "scenes/cafe-lounge/table.webp",
+        "depth": 2450
+      },
+      "prop": {
+        "type": "mug",
+        "y": 780,
+        "width": 34,
+        "depth": 2470
+      }
+    },
+    {
+      "zone": "error",
+      "overlay": {
+        "file": "scenes/cafe-lounge/table.webp",
+        "depth": 2450
+      },
+      "prop": {
+        "type": "error-laptop",
+        "y": 790,
+        "width": 105,
+        "depth": 2470
+      }
+    },
+    {
+      "zone": "sync",
+      "overlay": {
+        "file": "scenes/cafe-lounge/table.webp",
+        "depth": 2450
+      },
+      "prop": {
+        "type": "zzz",
+        "y": 470,
+        "width": 34,
+        "depth": 2470
+      }
+    }
+  ]
+}

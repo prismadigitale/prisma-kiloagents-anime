@@ -212,6 +212,7 @@
     const defs = guestDefs(opts && opts.characters)
     const grid = buildGrid(map)
     const guests = new Map()
+    let heroX = null
 
     const spotKey = (zone, spot) => `${zone}:${spot}`
     function occupancy() {
@@ -222,13 +223,23 @@
 
     function pickSpot(zone, near, taken, exclude) {
       const spots = SPOTS[zone]
-      const order = spots.map((_, i) => i)
-      if (zone === "work" && !near) order.reverse()
-      if (zone === "idle") order.sort(() => Math.random() - 0.5)
-      const free = order.filter((i) => i !== exclude && !taken.get(spotKey(zone, i)))
-      if (free.length) return { spot: free[0], extra: 0 }
-      const spot = order.reduce((a, b) => ((taken.get(spotKey(zone, b)) || 0) < (taken.get(spotKey(zone, a)) || 0) ? b : a))
-      return { spot, extra: taken.get(spotKey(zone, spot)) || 1 }
+      const occupiedX = [...guests.values()].map((g) => g.x)
+      if (heroX !== null) occupiedX.push(heroX)
+      const scored = spots
+        .map((spot, i) => {
+          const usedCount = taken.get(spotKey(zone, i)) || 0
+          const minDist = occupiedX.length ? Math.min(...occupiedX.map((ox) => Math.abs(ox - spot.x))) : 1e9
+          return { spot: i, usedCount, minDist }
+        })
+        .filter((s) => s.spot !== exclude)
+      const free = scored.filter((s) => s.usedCount === 0)
+      if (free.length) {
+        free.sort((a, b) => b.minDist - a.minDist)
+        return { spot: free[0].spot, extra: 0 }
+      }
+      scored.sort((a, b) => a.usedCount - b.usedCount || b.minDist - a.minDist)
+      const choice = scored[0] || { spot: 0, usedCount: 0 }
+      return { spot: choice.spot, extra: Math.max(1, choice.usedCount) }
     }
 
     function spotPoint(zone, spot, extra) {
@@ -250,6 +261,21 @@
       g.spot = choice.spot
       g.spotFace = SPOTS[zone][choice.spot].face || 1
       const dest = spotPoint(zone, choice.spot, choice.extra)
+      if (g.rig.transitionTo && g.rig.kind === "vn-sprite") {
+        g.x = dest.x
+        g.y = dest.y
+        g.path = []
+        g.arrived = false
+        g.transitioning = true
+        g.rig.transitionTo(dest.x, dest.y, {
+          duration: opts.reducedMotion ? 0 : 320,
+          onComplete: () => {
+            g.transitioning = false
+            arrive(g)
+          },
+        })
+        return
+      }
       g.arrived = false
       g.rig.setLocomotion("walk")
       g.path = findPath(grid, { x: g.x, y: g.y }, dest, map) || [dest]
@@ -257,14 +283,22 @@
 
     function arrive(g) {
       g.arrived = true
+      g.transitioning = false
       g.nextWanderAt = scene.time.now + 25000 + Math.random() * 35000
       g.rig.setLocomotion(null)
       g.rig.setFacing(g.spotFace)
+      g.rig.setPosition(g.x, g.y)
       applyDesired(g)
     }
 
     function spawn(char, zone, taken) {
-      const n = hashIndex(char.name, 6)
+      const preferred = hashIndex(char.name, 6)
+      const usedSlots = new Set([...guests.values()].map((g) => g.n))
+      let n = preferred
+      if (!defs.has(n) || usedSlots.has(n)) {
+        const freeSlot = [1, 2, 3, 4, 5, 6].find((slot) => defs.has(slot) && !usedSlots.has(slot))
+        if (freeSlot !== undefined) n = freeSlot
+      }
       const def = defs.get(n)
       if (!def) throw new Error(`guest character manifest missing for slot ${n}`)
       const choice = pickSpot(zone, char.inMeeting, taken)
@@ -274,8 +308,10 @@
         x: at.x,
         y: at.y,
         depth: at.y,
-        scale: def.displayScale,
+        height: def.height * (sceneManifest.renderScale || 1),
+        scale: 1,
         seed: n * 977 + char.name.length * 31,
+        reducedMotion: !!opts.reducedMotion,
         onClick: () => onClick(char.name),
       })
       const nameText = scene.add
@@ -304,6 +340,7 @@
         spotFace: SPOTS[zone][choice.spot].face || 1,
         path: [],
         arrived: false,
+        transitioning: false,
         nextWanderAt: 0,
       }
       guests.set(char.name, g)
@@ -352,31 +389,45 @@
 
     function update(time, delta) {
       for (const g of guests.values()) {
-        if (g.path.length) {
-          const target = g.path[0]
-          const dx = target.x - g.x
-          const dy = target.y - g.y
-          const dist = Math.hypot(dx, dy)
-          const step = ((g.zone === "idle" ? SPEED.idle : SPEED.busy) * Math.min(delta, 100)) / 1000
-          if (dist <= step) {
-            g.x = target.x
-            g.y = target.y
-            g.path.shift()
-          } else {
-            g.x += (dx / dist) * step
-            g.y += (dy / dist) * step
+        if (g.rig.kind === "vn-sprite") {
+          if (!g.transitioning) {
+            if (!g.arrived) arrive(g)
+            else if (g.zone === "idle" && time > g.nextWanderAt) {
+              g.nextWanderAt = time + 25000 + Math.random() * 35000
+              if (Math.random() < 0.5) {
+                const choice = pickSpot("idle", false, occupancy(), g.spot)
+                if (choice.spot !== g.spot && !choice.extra) goTo(g, "idle", choice)
+              }
+            }
+            g.rig.setPosition(g.x, g.y)
           }
-          if (Math.abs(dx) > 1) g.rig.setFacing(dx > 0 ? 1 : -1)
-        } else if (!g.arrived) {
-          arrive(g)
-        } else if (g.zone === "idle" && time > g.nextWanderAt) {
-          g.nextWanderAt = time + 25000 + Math.random() * 35000
-          if (Math.random() < 0.5) {
-            const choice = pickSpot("idle", false, occupancy(), g.spot)
-            if (choice.spot !== g.spot && !choice.extra) goTo(g, "idle", choice)
+        } else {
+          if (g.path.length) {
+            const target = g.path[0]
+            const dx = target.x - g.x
+            const dy = target.y - g.y
+            const dist = Math.hypot(dx, dy)
+            const step = ((g.zone === "idle" ? SPEED.idle : SPEED.busy) * Math.min(delta, 100)) / 1000
+            if (dist <= step) {
+              g.x = target.x
+              g.y = target.y
+              g.path.shift()
+            } else {
+              g.x += (dx / dist) * step
+              g.y += (dy / dist) * step
+            }
+            if (Math.abs(dx) > 1) g.rig.setFacing(dx > 0 ? 1 : -1)
+          } else if (!g.arrived) {
+            arrive(g)
+          } else if (g.zone === "idle" && time > g.nextWanderAt) {
+            g.nextWanderAt = time + 25000 + Math.random() * 35000
+            if (Math.random() < 0.5) {
+              const choice = pickSpot("idle", false, occupancy(), g.spot)
+              if (choice.spot !== g.spot && !choice.extra) goTo(g, "idle", choice)
+            }
           }
+          g.rig.setPosition(g.x, g.y)
         }
-        g.rig.setPosition(g.x, g.y)
         g.rig.update(time, delta)
         const hd = g.rig.headPoint()
         g.nameText.setPosition(hd.x, hd.y - 14)
@@ -409,10 +460,30 @@
       }
     }
 
+    function destroy() {
+      for (const g of [...guests.values()]) remove(g)
+    }
+
+    function occupiedSpots() {
+      return [...guests.values()].map((g) => ({ zone: g.zone, index: g.spot }))
+    }
+
+    function setReducedMotion(value) {
+      for (const g of guests.values()) if (g.rig.setReducedMotion) g.rig.setReducedMotion(value)
+    }
+
+    function setHeroPosition(x) {
+      heroX = x
+    }
+
     return {
       render,
       update,
+      destroy,
       snapToTargets,
+      occupiedSpots,
+      setReducedMotion,
+      setHeroPosition,
       has: (name) => guests.has(name),
       headOf: (name) => (guests.has(name) ? guests.get(name).rig.headPoint() : null),
     }

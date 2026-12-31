@@ -79,6 +79,7 @@ class StarOffice implements vscode.Disposable, vscode.WebviewViewProvider {
     reg("starUiKilo.editTeamFile", () => this.editTeamFile())
     reg("starUiKilo.openKilo", () => this.openKilo())
     reg("starUiKilo.showLog", () => this.output.show())
+    reg("starUiKilo.chooseScene", () => this.chooseScene())
     // Not contributed to the palette: used by the integration tests and for bug reports.
     reg("starUiKilo.diagnostics", () => ({ ...this.diagnostics, bridgePort: this.bridge.port, snapshot: this.snapshot() }))
 
@@ -174,7 +175,10 @@ class StarOffice implements vscode.Disposable, vscode.WebviewViewProvider {
       cspSource: webview.cspSource,
       language: settings.language,
       officeName: settings.officeName,
-      room: settings.room,
+      scene: settings.scene,
+      timeOfDay: settings.timeOfDay,
+      weather: settings.weather,
+      reducedMotion: settings.reducedMotion,
       manifests: loadManifests(media.fsPath),
     })
     webview.onDidReceiveMessage((msg: FromWebview) => this.onMessage(webview, msg))
@@ -189,6 +193,15 @@ class StarOffice implements vscode.Disposable, vscode.WebviewViewProvider {
       case "command":
         await this.runWebviewCommand(msg.command)
         return
+      case "setSetting": {
+        const key = msg.key
+        if (key === "scene" || key === "timeOfDay" || key === "weather" || key === "reducedMotion") {
+          const target = vscode.workspace.workspaceFolders?.length ? vscode.ConfigurationTarget.Workspace : vscode.ConfigurationTarget.Global
+          await this.cfg().update(key, msg.value, target)
+          await webview.postMessage({ type: "settings", settings: this.settings() } satisfies ToWebview)
+        }
+        return
+      }
       case "prompt": {
         const result = await this.prompt(msg.agent, msg.text, msg.continueSession)
         await webview.postMessage({
@@ -358,11 +371,39 @@ class StarOffice implements vscode.Disposable, vscode.WebviewViewProvider {
   private settings(): WebviewSettings {
     const cfg = this.cfg()
     const pref = cfg.get<string>("language", "en")
+    const rawScene = cfg.get<string>("scene", "auto")
+    const legacyRoom = cfg.get<string>("room", "office")
+    const scene =
+      rawScene === "office-tower" || rawScene === "cafe-lounge" || rawScene === "cyber-alley"
+        ? rawScene
+        : rawScene === "auto" && legacyRoom === "lodge"
+          ? "cafe-lounge"
+          : "auto"
+    const tod = cfg.get<string>("timeOfDay", "auto")
+    const timeOfDay = tod === "day" || tod === "sunset" || tod === "night" ? tod : "auto"
+    const wx = cfg.get<string>("weather", "auto")
+    const weather = wx === "clear" || wx === "rain" || wx === "snow" || wx === "sakura" ? wx : "auto"
     return {
       language: pref === "auto" ? (vscode.env.language.startsWith("fr") ? "fr" : "en") : pref === "fr" ? "fr" : "en",
       officeName: cfg.get<string>("officeName", ""),
-      room: cfg.get<string>("room", "office") === "lodge" ? "lodge" : "office",
+      scene,
+      timeOfDay,
+      weather,
+      reducedMotion: cfg.get<boolean>("reducedMotion", false),
     }
+  }
+
+  private async chooseScene(): Promise<void> {
+    const items: Array<{ label: string; description: string; value: WebviewSettings["scene"] }> = [
+      { label: "Auto", description: "Follow the team's dominant activity, time of day and weather", value: "auto" },
+      { label: "Office Tower", description: "Bright team office with workstations, lounge, server corner and nap pod", value: "office-tower" },
+      { label: "Café / Lounge", description: "Cozy café with counter, communal table, kitchen pass and window daybed", value: "cafe-lounge" },
+      { label: "Cyber Alley", description: "Neon night tech alley with RGB desks, server racks, vending bar and capsule pod", value: "cyber-alley" },
+    ]
+    const pick = await vscode.window.showQuickPick(items, { placeHolder: "Choose the office scene" })
+    if (!pick) return
+    const target = vscode.workspace.workspaceFolders?.length ? vscode.ConfigurationTarget.Workspace : vscode.ConfigurationTarget.Global
+    await this.cfg().update("scene", pick.value, target)
   }
 
   private updateStatusBar(snapshot: OfficeSnapshot): void {

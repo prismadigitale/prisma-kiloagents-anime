@@ -1,19 +1,14 @@
 # Prisma Kilo Agents Anime — License & Usage Notice
 
 Prisma Kilo Agents Anime is an independent project based on **Star UI for Kilo** v0.1.7
-(<https://github.com/desanterre/star-ui-kilo>) and its fork
-`prismadigitale/star-ui-kilo-cartoon`. Star UI for Kilo is in turn a fork of
-[Star-Office-UI](https://github.com/ringhyacinth/Star-Office-UI) by Ring Hyacinth & Simon Lee,
-adapted into a VS Code extension for Kilo Code.
-
-The source code is MIT licensed. Third-party art, fonts, runtime and pending assets are covered by
-their own terms, listed in `assets-licenses.json` and `CREDITS.md`.
+(<https://github.com/desanterre/star-ui-kilo>), which is in turn a fork of
+[Star-Office-UI](https://github.com/ringhyacinth/Star-Office-UI) by Ring Hyacinth & Simon Lee.
 
 ## 1. Code (MIT)
 
 This covers the source code of this repository (`src/`, `plugin/`, `media/*.js`, `media/*.css`,
-`scripts/`, `dev/`, `test/`, `schemas/`, manifests) including the parts adapted from
-Star-Office-UI and Star UI for Kilo.
+`media/engine/`, `scripts/`, `dev/*.ts|js|mjs`, `test/`, `schemas/`, manifests, tooling) and the
+original parts adapted from Star-Office-UI and Star UI for Kilo.
 
 MIT License
 
@@ -42,26 +37,31 @@ SOFTWARE.
 ## 2. Art and third-party assets
 
 See `CREDITS.md` for provenance and `assets-licenses.json` for the per-file registry.
+The art in this project is **not** all MIT:
 
-- **Original character art and props (MIT)**: the anime chibi cast (1 main + 6 guests),
-  expressions, cut-in sprite sheet and the vector prop set (Phase 1) are original works created
-  for this repository. Sources live in `art-sources/characters/` and `art-sources/props/` and
-  are exported by `scripts/build-assets.mjs`. They are covered by the MIT License above, like
-  the rest of the project's original assets.
+- **AniBG backgrounds** (`LicenseRef-AniBG`), source <https://anibg.com>: free for personal and
+  commercial use, modification/crop allowed, no attribution required; not allowed to resell or
+  give away the images on their own or as a pack, nor claim them as your own or use them to train
+  image models. AI-generated.
+- **cy2026 character sprites** (`LicenseRef-cy2026`), source <https://cy2026.itch.io>: free for
+  personal and commercial projects, edit/recolour/crop allowed; do not resell/share/redistribute
+  the assets as-is or as an asset pack, do not upload raw files separately from the project, no
+  NFT, no AI training. AI-generated (SDXL), curated by cy2026.
+- **Original project art (MIT)**: weather/lighting overlays, the `zzz` prop, the cut-in
+  composition, masks/scripts and UI code are original works of this repository. The icon and
+  panel icon come from Star UI for Kilo (MIT).
 - **SIL Open Font License 1.1**: Ark Pixel Font (`media/fonts/`, see `media/fonts/OFL.txt`).
 - **MIT**: Phaser 3.80.1 (`media/vendor/phaser-3.80.1.min.js`), Photon Storm Ltd.
-- **Removed Phase 0 placeholders**: the temporary Chibi Swordman (sonild, CC0) and Kenney Toon
-  Characters (CC0) sprites and the inline pixel props of Phase 0 were removed in Phase 1 and
-  are not reused by the current extension.
-- **Pending replacement — non-commercial only**: the Star-Office-UI room art still present in
-  `media/assets/` (backgrounds, furniture, decorations, animations) and the screenshots in
-  `images/` come from Star-Office-UI and are licensed for non-commercial learning, demonstration
-  and idea sharing only. They are kept temporarily while the anime scene sets are being produced
-  (Phase 2) and **must be replaced before any public package or release**. `npm run validate:release`
-  fails while any non-redistributable asset remains in `assets-licenses.json`.
+
+Removed art: the Phase 0 CC0 placeholders, the Phase 1/2 original vector rigs/scenes and the
+non-commercial Star-Office-UI room art/screenshots were removed and remain only in git history.
+`npm run validate:release` passes with zero non-redistributable assets; the free AniBG/cy2026
+assets remain governed by the project-use terms summarised above.
+
+**AI disclosure**: AniBG backgrounds and cy2026 character sprites are AI-generated content.
 
 ## 3. Trademarks
 
 "Kilo" and "Kilo Code" are trademarks of their respective owners. This project is an independent
-community extension and is not affiliated with or endorsed by Kilo Code or by the authors of
-Star-Office-UI.
+community extension and is not affiliated with or endorsed by Kilo Code, Star-Office-UI, AniBG or
+cy2026.

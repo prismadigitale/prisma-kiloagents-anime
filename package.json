@@ -2,7 +2,7 @@
   "name": "star-ui-kilo",
   "displayName": "Star UI for Kilo Code",
   "description": "An anime-style office for your Kilo Code agents: watch your multi-agent team work, follow their meetings, and talk to any of them. Based on Star UI for Kilo.",
-  "version": "0.3.0-dev",
+  "version": "0.4.0-dev",
   "publisher": "desanterre",
   "license": "SEE LICENSE IN LICENSE",
   "icon": "images/icon.png",
@@ -129,6 +129,11 @@
         "command": "starUiKilo.showLog",
         "title": "Show Log",
         "category": "Star UI"
+      },
+      {
+        "command": "starUiKilo.chooseScene",
+        "title": "Scegli scena",
+        "category": "Star UI"
       }
     ],
     "menus": {
@@ -152,7 +157,7 @@
           ],
           "enumDescriptions": [
             "English",
-            "Français",
+            "Fran\u00e7ais",
             "Follow the VS Code display language (French if VS Code is in French, English otherwise)"
           ],
           "default": "en",
@@ -174,7 +179,8 @@
             "A snowy mountain lodge"
           ],
           "default": "office",
-          "description": "Background of the office."
+          "description": "Deprecated background option; mapped to the Caf\u00e9 / Lounge scene when starUiKilo.scene is auto.",
+          "deprecationMessage": "Deprecated: use starUiKilo.scene. 'lodge' maps to cafe-lounge while scene is 'auto'."
         },
         "starUiKilo.scope": {
           "type": "string",
@@ -214,13 +220,71 @@
           "type": "string",
           "default": "",
           "description": "Kilo config folder where the plugin is installed. Empty = KILO_CONFIG_DIR, or ~/.config/kilo."
+        },
+        "starUiKilo.scene": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "office-tower",
+            "cafe-lounge",
+            "cyber-alley"
+          ],
+          "enumDescriptions": [
+            "Follow the team's dominant activity (dwell 8 s)",
+            "Office Tower",
+            "Caf\u00e9 / Lounge",
+            "Cyber Alley / Neon Night"
+          ],
+          "default": "auto",
+          "description": "Scene set shown in the office."
+        },
+        "starUiKilo.timeOfDay": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "day",
+            "sunset",
+            "night"
+          ],
+          "enumDescriptions": [
+            "Follow the local time of day",
+            "Day",
+            "Sunset",
+            "Night"
+          ],
+          "default": "auto",
+          "description": "Variant lighting of the current scene."
+        },
+        "starUiKilo.weather": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "clear",
+            "rain",
+            "snow",
+            "sakura"
+          ],
+          "enumDescriptions": [
+            "No weather unless time of day changes lighting",
+            "Clear",
+            "Rain",
+            "Snow",
+            "Sakura petals"
+          ],
+          "default": "auto",
+          "description": "Weather variant of the current scene."
+        },
+        "starUiKilo.reducedMotion": {
+          "type": "boolean",
+          "default": false,
+          "description": "Disable scene transitions, parallax and ambient particles (also follows the OS reduced-motion preference)."
         }
       }
     },
     "viewsWelcome": [
       {
         "view": "starUiKilo.home",
-        "contents": "Your Kilo Code agents, as a pixel office.\n[Open the office](command:starUiKilo.openOffice)\n[Connect to Kilo Code](command:starUiKilo.connect)\n[Create a virtual team](command:starUiKilo.createTeam)\nThe office also lives in the bottom panel, next to the terminal."
+        "contents": "Your Kilo Code agents, as an anime office.\n[Open the office](command:starUiKilo.openOffice)\n[Connect to Kilo Code](command:starUiKilo.connect)\n[Create a virtual team](command:starUiKilo.createTeam)\nThe office also lives in the bottom panel, next to the terminal."
       },
       {
         "view": "starUiKilo.home",
@@ -239,13 +303,14 @@
     "validate:scenes": "node scripts/validate-scenes.mjs",
     "validate:assets": "node scripts/validate-assets.mjs",
     "validate:release": "node scripts/validate-assets.mjs --strict",
-    "assets": "node scripts/build-assets.mjs",
+    "assets": "node scripts/build-free-assets.mjs",
     "golden": "node scripts/golden.mjs",
     "golden:update": "node scripts/golden.mjs --update",
     "package": "vsce package --no-dependencies",
     "vscode:prepublish": "node scripts/build.mjs --production",
     "test:vscode": "node scripts/build.mjs && node test/vscode/run.mjs",
-    "test:kilo": "node scripts/build.mjs && node test/vscode/run-kilo.mjs"
+    "test:kilo": "node scripts/build.mjs && node test/vscode/run-kilo.mjs",
+    "assets:free": "node scripts/build-free-assets.mjs"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",

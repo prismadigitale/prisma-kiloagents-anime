@@ -7,7 +7,7 @@ import * as path from "node:path"
 import { describe, it } from "node:test"
 
 const G = createRequire(__filename)(path.resolve("media/guests.js"))
-const scene = JSON.parse(fs.readFileSync(path.resolve("media/scenes/office-v1.json"), "utf8"))
+const scene = JSON.parse(fs.readFileSync(path.resolve("media/scenes/office-tower.json"), "utf8"))
 const map = scene.map
 
 describe("office map", () => {

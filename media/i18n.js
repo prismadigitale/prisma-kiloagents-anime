@@ -24,6 +24,11 @@ const I18N = {
     btnOpenKilo: "Open Kilo",
     btnTeam: "Create team",
     btnSettings: "Settings",
+    sceneLabel: "Scene",
+    sceneAuto: "Auto",
+    sceneOfficeTower: "Office Tower",
+    sceneCafe: "Café / Lounge",
+    sceneCyber: "Cyber Alley",
     connectBanner: "Star Office is not connected to Kilo Code",
     states: {
       idle: "Idle",
@@ -153,6 +158,11 @@ const I18N = {
     btnOpenKilo: "Ouvrir Kilo",
     btnTeam: "Créer l’équipe",
     btnSettings: "Réglages",
+    sceneLabel: "Scène",
+    sceneAuto: "Auto",
+    sceneOfficeTower: "Office Tower",
+    sceneCafe: "Café / Lounge",
+    sceneCyber: "Cyber Alley",
     connectBanner: "Star Office n’est pas connecté à Kilo Code",
     states: {
       idle: "En pause",

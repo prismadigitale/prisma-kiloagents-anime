@@ -64,11 +64,13 @@ describe("webview html", () => {
       cspSource: "https://example",
       language: "fr",
       officeName: "</script><script>alert(1)</script>",
-      room: "office",
+      scene: "auto",
     })
     const nonce = html.match(/'nonce-([^']+)'/)![1]
-    assert.equal((html.match(new RegExp(`nonce="${nonce.replace(/[+/=]/g, "\\$&")}"`, "g")) || []).length, 5)
+    assert.equal((html.match(new RegExp(`nonce="${nonce.replace(/[+/=]/g, "\\$&")}"`, "g")) || []).length, 7)
+    assert.match(html, /src="https:\/\/example\/media\/engine\/character\/vn-sprite\.js"/)
     assert.match(html, /src="https:\/\/example\/media\/engine\/character\/index\.js"/)
+    assert.match(html, /src="https:\/\/example\/media\/engine\/scene\/index\.js"/)
     assert.ok(!html.includes("</script><script>alert(1)"))
     assert.match(html, /<html lang="fr">/)
     assert.match(html, /src="https:\/\/example\/media\/office\.js"/)

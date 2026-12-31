@@ -4,30 +4,81 @@
   "title": "Asset license registry (v1)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "licenses", "files", "inlineArt"],
+  "required": [
+    "version",
+    "licenses",
+    "files",
+    "inlineArt"
+  ],
   "properties": {
-    "version": { "const": 1 },
-    "updated": { "type": "string" },
+    "version": {
+      "const": 1
+    },
+    "updated": {
+      "type": "string"
+    },
     "licenses": {
       "type": "object",
       "minProperties": 1,
-      "additionalProperties": { "type": "string", "minLength": 1 }
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
     },
     "files": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["path", "kind", "license", "author", "source", "redistributable", "replace"],
+        "required": [
+          "path",
+          "kind",
+          "license",
+          "author",
+          "source",
+          "redistributable",
+          "replace"
+        ],
         "properties": {
-          "path": { "type": "string", "minLength": 1 },
-          "kind": { "enum": ["art", "font", "vendor", "screenshot", "icon", "license", "other"] },
-          "license": { "type": "string", "minLength": 1 },
-          "author": { "type": "string", "minLength": 1 },
-          "source": { "type": "string", "minLength": 1 },
-          "redistributable": { "type": "boolean" },
-          "replace": { "type": "boolean" },
-          "notes": { "type": "string" }
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "art",
+              "font",
+              "vendor",
+              "screenshot",
+              "icon",
+              "license",
+              "other"
+            ]
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "redistributable": {
+            "type": "boolean"
+          },
+          "replace": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "aiGenerated": {
+            "type": "boolean"
+          }
         }
       }
     },
@@ -36,17 +87,54 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["name", "file", "symbol", "license", "author", "redistributable", "replace"],
+        "required": [
+          "name",
+          "file",
+          "symbol",
+          "license",
+          "author",
+          "redistributable",
+          "replace"
+        ],
         "properties": {
-          "name": { "type": "string", "minLength": 1 },
-          "file": { "type": "string", "minLength": 1 },
-          "symbol": { "enum": ["ART", "PALETTE"] },
-          "license": { "type": "string", "minLength": 1 },
-          "author": { "type": "string", "minLength": 1 },
-          "source": { "type": "string", "minLength": 1 },
-          "redistributable": { "type": "boolean" },
-          "replace": { "type": "boolean" },
-          "notes": { "type": "string" }
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "symbol": {
+            "enum": [
+              "ART",
+              "PALETTE"
+            ]
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "redistributable": {
+            "type": "boolean"
+          },
+          "replace": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "aiGenerated": {
+            "type": "boolean"
+          }
         }
       }
     }

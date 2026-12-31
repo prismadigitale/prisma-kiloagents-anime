@@ -213,7 +213,10 @@ export interface OfficeSnapshot {
 export interface WebviewSettings {
   language: string
   officeName: string
-  room: "office" | "lodge"
+  scene: "auto" | "office-tower" | "cafe-lounge" | "cyber-alley"
+  timeOfDay: "auto" | "day" | "sunset" | "night"
+  weather: "auto" | "clear" | "rain" | "snow" | "sakura"
+  reducedMotion: boolean
 }
 
 export type ToWebview =
@@ -245,6 +248,7 @@ export type WebviewCommand =
 export type FromWebview =
   | { type: "ready" }
   | { type: "command"; command: WebviewCommand }
+  | { type: "setSetting"; key: "scene" | "timeOfDay" | "weather" | "reducedMotion"; value: string | boolean }
   | { type: "prompt"; requestId: string; agent: string; text: string; continueSession: boolean }
   | { type: "meetingPrompt"; requestId: string; meetingID: string; text: string; stopFirst: boolean }
   | { type: "openSession"; agent: string }

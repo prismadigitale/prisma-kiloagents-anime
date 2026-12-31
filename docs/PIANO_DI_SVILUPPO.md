@@ -609,3 +609,45 @@ Tutti i punti P1–P7 sono stati **chiusi il 2026-12-29**. Le decisioni sono vin
    - importare la base v0.1.7 da `prismadigitale/star-ui-kilo-cartoon` nel nuovo repo `prismadigitale/prisma-kiloagents-anime` (preferibilmente mantenendo la storia git e aggiungendo il commit con questo piano e l'identità P7);
    - CI, audit licenze con rimozione arte non commerciale, manifest v1, activity model;
    - quindi Fase 1 (rig anime + cut-in) e Fase 2 (3 set: Office Tower, Café/Lounge, Cyber Alley/Neon Night).
+
+---
+
+## Addendum 2026-12-31 — Revisione direzione artistica (supera P1 e la pipeline vettoriale)
+
+Dopo la revisione dei prototipi della Fase 1/2, la direzione artistica «chibi 2,5 teste + arte
+vettoriale generata da codice» è stata **abbandonata**: non soddisfaceva il requisito di
+personaggi in età da lavoro e disegno anime giapponese definito.
+
+Nuove specifiche vincolanti (già applicate in Fase 2):
+
+- **Personaggi**: adulti in età da lavoro, stile anime giapponese definito. Cast MVP: 7 VN
+  sprite da risorse gratuite **cy2026** (Free Anime VN Sampler + demo Modern City Cast):
+  Nova (main, F), Kaito (M), Mio (F), Vittorio (M), Shun (M), Lucien (M), Haruka (F).
+  Espressioni mappate sulle 22 Activity con `expressionMap`; cut-in sheet 4 frame per il main.
+  Licenza `LicenseRef-cy2026` (uso commerciale, edit/recolor ok; vietata redistribuzione raw/
+  come pack; AI-generated SDXL) — crediti in `CREDITS.md` e `assets-licenses.json`.
+- **Ambienti**: sfondi anime **AniBG** 1920×1080 (Office Tower BG-331, Café/Lounge BG-005,
+  Cyber Alley BG-348) con varianti day/sunset/night; `rain`/`snow`/`sakura` tramite overlay
+  originali + particelle. Licenza `LicenseRef-AniBG` (uso commerciale, edit/crop ok, nessuna
+  attribuzione richiesta; vietato rivendere/cedere le immagini da sole o come pack; AI-generated).
+- **Lavoro e riposo**: i personaggi sono **seduti dietro scrivanie/tavoli mascherati** in primo
+  piano (`workstations` + `table.webp`); laptop/tazza/zzz sono mostrati solo sulle postazioni
+  occupate. Niente più sprite tagliati sopra un divano: pausa caffè/relax e sonno avvengono al
+  tavolo con tazza/zzz; il main è ancorato a `hero.states` per stato.
+- **Animazione**: `VnSpriteCharacter` (crossfade espressioni, micro-respiro/sway, transizioni
+  dissolve, `reducedMotion`, cut-in sheet one-shot); `AnimationController` condiviso (debounce,
+  priorità, one-shot, fallback) e rig engine mantenuto come doppio binario/test. I guest non
+  camminano più come cutout: cambio zona con dissolvenza; scelta posti che massimizza la distanza
+  dagli altri attori (incluso il main) e slot personaggio unici finché disponibili.
+- **Motore scene**: `SceneLoader/Renderer/Director` restano quelli di Fase 2, estesi con
+  `variant.background` (crossfade background), `workstations`/prop e derivazione coordinate
+  render; restano dwell 8 s/isteresi, eventi speciali, varianti ora/meteo, fallback sicuro,
+  lazy load, particelle, reduced motion.
+- **Licenze/repo**: nessun asset non ridistribuibile (`npm run validate:release` passa); i
+  termini AniBG/cy2026 sono registrati per file in `assets-licenses.json` e `CREDITS.md`; i file
+  originali dei pack non sono nel repo (solo derivati WebP ottimizzati). Disclosure AI inclusa.
+- **Test**: manifest scena v2/workstation, personaggi v3 `vn-sprite`, validatori aggiornati,
+  `VnSpriteCharacter`/controller/griglia VN, gallery e 15 golden screenshot (3 cast + 12
+  set×variante).
+
+Restano validi gli altri punti del piano (Fasi 3–5, P2–P7), salvo P1 (chibi) qui superato.

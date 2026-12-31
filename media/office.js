@@ -21,7 +21,14 @@
   const asset = (name) => `${BOOT.assets}/${name}`
   const FONT = "ArkPixelLatin, monospace"
 
-  let settings = { language: resolveLanguage(BOOT.language), officeName: BOOT.officeName || "", room: BOOT.room || "office" }
+  let settings = {
+    language: resolveLanguage(BOOT.language),
+    officeName: BOOT.officeName || "",
+    scene: BOOT.scene || "auto",
+    timeOfDay: BOOT.timeOfDay || "auto",
+    weather: BOOT.weather || "auto",
+    reducedMotion: !!BOOT.reducedMotion,
+  }
   let L = I18N[settings.language] || I18N.en
   let snapshot = null
   let firstSnapshot = true
@@ -89,15 +96,18 @@
 
   // ---------- game state ----------
   const MANIFESTS = BOOT.manifests || {}
-  const SCENE_MANIFEST = MANIFESTS.scene
   const CHARACTERS = MANIFESTS.characters || {}
-  if (!SCENE_MANIFEST) throw new Error("scene manifest missing from webview boot")
+  const StarScene = window.StarScene
+  if (!StarScene) throw new Error("scene engine (StarScene) is not loaded")
+  if (!MANIFESTS.scenes) throw new Error("scene manifests missing from webview boot")
+  const RENDER_W = 1280
+  const RENDER_H = 720
+  const heroDef = CHARACTERS.hero
+  if (!heroDef) throw new Error("hero manifest missing from webview boot")
 
   let game = null
   let scene = null
-  let hero = null
   let heroRig = null
-  let serverroom = null
   let mainTag, mainAlert
   let currentState = "idle"
   let bubble = null
@@ -113,11 +123,42 @@
   const guestBubbles = {} // name -> container
   let seenGuests = new Set()
   let meetingMarker = null
+  let director = null
+  let sceneRenderer = null
+  let activeSceneId = null
+  let activeManifest = null
+  let activeRenderScene = null
+  let activeVariant = "day"
+  let heroAnchorX = 800
+  let switchingScene = false
+  let lastDirectorTick = 0
+  let workstationNodes = []
+  const PROP_ASSETS = { laptop: "props/laptop.webp", "error-laptop": "props/laptop-error.webp", mug: "props/mug.webp", zzz: "props/zzz.webp" }
+  const workstationKey = (file) => "ws:" + file
+  const wsPropKey = (type) => "wsprop:" + type
 
-  function hashIndex(name, mod) {
-    let hash = 0
-    for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0
-    return (hash % mod) + 1
+  function prefersReducedMotion() {
+    try {
+      return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    } catch {
+      return false
+    }
+  }
+  function reducedMotion() {
+    return !!settings.reducedMotion || prefersReducedMotion()
+  }
+  function wait(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms))
+  }
+
+  function prepareInitialScene() {
+    const now = Date.now()
+    director = new StarScene.SceneDirector({ scenes: MANIFESTS.scenes, dwellMs: 8000 })
+    const decision = director.update({ settings, snapshot: null, now, hour: new Date(now).getHours() })
+    activeManifest = StarScene.SceneLoader.resolve(decision.scene, MANIFESTS)
+    activeSceneId = activeManifest.id
+    activeVariant = activeManifest.variants[decision.variant] ? decision.variant : "day"
+    activeRenderScene = StarScene.SceneLoader.deriveRender(activeManifest, RENDER_W, RENDER_H)
   }
 
   function preload() {
@@ -127,71 +168,52 @@
     })
     this.load.on("complete", hideLoading)
     this.load.on("loaderror", (file) => report("error", `could not load ${file.key} (${file.src})`))
-    const bg = SCENE_MANIFEST.background
-    this.load.image(bg.key, asset(bg.files[settings.room] || bg.files.office))
-    const loadTexture = (key, tex) => {
-      if (tex.type === "spritesheet") {
-        this.load.spritesheet(key, asset(tex.file), { frameWidth: tex.frameWidth, frameHeight: tex.frameHeight })
-      } else if (tex.type === "atlas") {
-        this.load.atlas(key, asset(tex.image), asset(tex.data))
-      } else {
-        this.load.image(key, asset(tex.file))
-      }
-    }
-    for (const [key, tex] of Object.entries(SCENE_MANIFEST.textures)) loadTexture(key, tex)
+    const Keys = window.VnSpriteKeys
     for (const char of Object.values(CHARACTERS)) {
-      this.load.atlas(char.atlas.key, asset(char.atlas.image), asset(char.atlas.data))
+      for (const [expr, file] of Object.entries(char.frames || {})) {
+        this.load.image(Keys.frameKey(char.id, expr), asset(file))
+      }
       for (const [clipName, clip] of Object.entries(char.clips || {})) {
-        if (clip.type !== "sheet") continue
-        this.load.spritesheet(`${char.atlas.key}:${clipName}`, asset(clip.sheet), { frameWidth: clip.frameWidth, frameHeight: clip.frameHeight })
+        if (!clip || clip.type !== "sheet") continue
+        this.load.spritesheet(Keys.sheetKey(char.id, clipName), asset(clip.sheet), { frameWidth: clip.frameWidth, frameHeight: clip.frameHeight })
       }
     }
-  }
-
-  function randomFrameSprite(s, x, y, key, depth) {
-    const total = Math.max(1, (s.textures.get(key)?.frameTotal || 2) - 1)
-    const sprite = s.add.sprite(x, y, key, Math.floor(Math.random() * total)).setOrigin(0.5).setDepth(depth)
-    sprite.setInteractive({ useHandCursor: true })
-    sprite.on("pointerdown", () => sprite.setFrame(Math.floor(Math.random() * total)))
-    return sprite
+    // workstation table/counter overlays and props for all sets
+    const wsFiles = new Set()
+    const propTypes = new Set()
+    for (const sc of Object.values(MANIFESTS.scenes || {})) {
+      for (const ws of sc.workstations || []) {
+        if (ws.overlay && ws.overlay.file) wsFiles.add(ws.overlay.file)
+        if (ws.prop && ws.prop.type) propTypes.add(ws.prop.type)
+      }
+    }
+    for (const file of wsFiles) this.load.image(workstationKey(file), asset(file))
+    for (const type of propTypes) {
+      if (PROP_ASSETS[type]) this.load.image(wsPropKey(type), asset(PROP_ASSETS[type]))
+    }
+    // initial scene backgrounds + overlay (other scenes are loaded lazily on switch)
+    if (activeManifest) {
+      const v = activeManifest.variants[activeVariant]
+      for (const layer of activeManifest.layers) {
+        const file = layer.id === "backdrop" && v && v.background ? v.background : layer.file
+        this.load.image(StarScene.SceneRenderer.textureKey(file), asset(file))
+      }
+      if (v && v.overlay) this.load.image(StarScene.SceneRenderer.textureKey(v.overlay), asset(v.overlay))
+    }
   }
 
   function create() {
     scene = this
     const sk = document.getElementById("game-skeleton")
     if (sk) sk.remove()
-
-    const bg = SCENE_MANIFEST.background
-    this.add.image(bg.x, bg.y, bg.key).setDepth(bg.depth)
-
-    for (const [key, anim] of Object.entries(SCENE_MANIFEST.animations)) {
-      this.anims.create({ key, frames: this.anims.generateFrameNumbers(anim.texture, { start: anim.start, end: anim.end }), frameRate: anim.frameRate, repeat: anim.repeat })
-    }
-
-    // Depths follow the floor line of each object, so guests (depth = their feet) pass in front of or behind it.
-    serverroom = null
-    for (const item of SCENE_MANIFEST.decor) {
-      const tex = SCENE_MANIFEST.textures[item.texture]
-      let sprite
-      if (item.randomFrame) sprite = randomFrameSprite(this, item.x, item.y, item.texture, item.depth)
-      else if (tex && tex.type === "spritesheet") sprite = this.add.sprite(item.x, item.y, item.texture, item.frame || 0).setOrigin(0.5).setDepth(item.depth)
-      else sprite = this.add.image(item.x, item.y, item.texture).setOrigin(0.5).setDepth(item.depth)
-      if (item.scale !== undefined) sprite.setScale(item.scale)
-      if (item.alpha !== undefined) sprite.setAlpha(item.alpha)
-      if (item.id === "cat") window.catSprite = sprite
-      if (item.id === "serverroom") serverroom = sprite
-      if (item.animation && item.autoplay) sprite.anims.play(item.animation, true)
-    }
-
-    hero = CHARACTERS.hero
-    heroRig = window.StarCharacter.CharacterFactory.create(this, hero, {
-      x: hero.states.idle.x,
-      y: hero.states.idle.y,
-      depth: hero.states.idle.depth,
-      scale: hero.displayScale,
-      seed: 4242,
-      onClick: () => snapshot && snapshot.main && openChat({ kind: "agent", name: snapshot.main.name }),
+    sceneRenderer = new StarScene.SceneRenderer(scene, {
+      width: RENDER_W,
+      height: RENDER_H,
+      resolveAsset: asset,
+      reducedMotion: reducedMotion(),
     })
+    sceneRenderer.setScene(activeManifest, activeVariant, { reducedMotion: reducedMotion() })
+    buildWorkstationsForScene(activeRenderScene)
 
     // plaque
     const plaqueBg = this.add.rectangle(640, 684, 420, 44, 0x5d4037).setDepth(2500)
@@ -211,40 +233,157 @@
     this.add.text(450, 684, "⭐", { fontFamily: FONT, fontSize: "20px" }).setOrigin(0.5).setDepth(2501)
     this.add.text(830, 684, "⭐", { fontFamily: FONT, fontSize: "20px" }).setOrigin(0.5).setDepth(2501)
 
-    guests = window.StarGuests.createGuests(this, {
-      font: FONT,
-      onClick: (name) => openChat({ kind: "agent", name }),
-      scene: SCENE_MANIFEST,
-      characters: CHARACTERS,
+    const idlePose = activeRenderScene.hero.states.idle
+    heroRig = window.StarCharacter.CharacterFactory.create(scene, heroDef, {
+      x: idlePose.x,
+      y: idlePose.y,
+      depth: idlePose.y,
+      height: idlePose.height || heroDef.height * activeRenderScene.renderScale,
+      seed: 4242,
+      onClick: () => snapshot && snapshot.main && openChat({ kind: "agent", name: snapshot.main.name }),
     })
 
+    rebuildGuests()
+
     mainTag = this.add
-      .text(hero.states.idle.label.x, hero.states.idle.label.y, "", {
+      .text(idlePose.label.x, idlePose.label.y, "", {
         fontFamily: FONT,
-        fontSize: hero.label.fontSize,
+        fontSize: heroDef.label.fontSize,
         fill: "#ffffff",
         stroke: "#000",
         strokeThickness: 4,
       })
       .setOrigin(0.5)
-      .setDepth(hero.label.depth)
+      .setDepth(heroDef.label.depth)
     mainAlert = this.add
-      .text(0, 0, "!", { fontFamily: FONT, fontSize: hero.label.alertFontSize, fill: "#1a1b2f", backgroundColor: "#ffd700", padding: { x: 6, y: 1 } })
+      .text(0, 0, "!", { fontFamily: FONT, fontSize: heroDef.label.alertFontSize, fill: "#1a1b2f", backgroundColor: "#ffd700", padding: { x: 6, y: 1 } })
       .setOrigin(0.5)
-      .setDepth(hero.label.alertDepth)
+      .setDepth(heroDef.label.alertDepth)
       .setVisible(false)
 
     meetingMarker = this.add
-      .text(217, 236, "", { fontFamily: FONT, fontSize: "14px", fill: "#1a1b2f", backgroundColor: "#ffd700", padding: { x: 6, y: 3 } })
+      .text(0, 0, "", { fontFamily: FONT, fontSize: "14px", fill: "#1a1b2f", backgroundColor: "#ffd700", padding: { x: 6, y: 3 } })
       .setOrigin(0.5)
       .setDepth(2650)
       .setVisible(false)
     meetingMarker.setInteractive({ useHandCursor: true })
     meetingMarker.on("pointerdown", () => meetingMarker.meetingID && openChat({ kind: "meeting", id: meetingMarker.meetingID }))
+    positionHud()
 
     if (snapshot) applySnapshot(snapshot)
     else applyVisualState("idle")
     report("info", "office ready")
+  }
+
+  function clearWorkstations() {
+    for (const node of workstationNodes) if (node && node.destroy) node.destroy()
+    workstationNodes = []
+  }
+
+  function buildWorkstationsForScene(derived) {
+    clearWorkstations()
+    if (!scene || !derived) return
+    const createdOverlays = new Set()
+    for (const ws of derived.workstations || []) {
+      if (ws.overlay && ws.overlay.file && !createdOverlays.has(ws.overlay.file)) {
+        const key = workstationKey(ws.overlay.file)
+        if (scene.textures.exists(key)) {
+          const overlay = scene.add.image(RENDER_W / 2, RENDER_H / 2, key).setDisplaySize(RENDER_W, RENDER_H)
+          overlay.setDepth(ws.overlay.depth === undefined ? 2450 : ws.overlay.depth)
+          workstationNodes.push(overlay)
+          createdOverlays.add(ws.overlay.file)
+        }
+      }
+      if (ws.prop) {
+        const key = wsPropKey(ws.prop.type)
+        if (!scene.textures.exists(key)) continue
+        const spots = (derived.map.spots && derived.map.spots[ws.zone]) || []
+        spots.forEach((spot, index) => {
+          const img = scene.add.image(spot.x, ws.prop.y, key)
+          const nativeW = Number(img.width) || 1
+          const nativeH = Number(img.height) || 1
+          img.setDisplaySize(ws.prop.width || 60, ((ws.prop.width || 60) * nativeH) / nativeW)
+          img.setDepth(ws.prop.depth === undefined ? 2470 : ws.prop.depth)
+          img.setVisible(false)
+          workstationNodes.push({ kind: "prop", img, zone: ws.zone, index })
+        })
+      }
+    }
+  }
+
+  function mainZoneForState(state) {
+    if (state === "error") return "error"
+    if (state === "syncing") return "sync"
+    if (state === "idle") return "idle"
+    return "work"
+  }
+
+  function refreshWorkstationProps() {
+    if (!activeRenderScene || !guests) return
+    const occupied = new Set()
+    if (guests.occupiedSpots) {
+      for (const o of guests.occupiedSpots()) occupied.add(`${o.zone}:${o.index}`)
+    }
+    const zone = mainZoneForState(currentState)
+    const spots = (activeRenderScene.map.spots && activeRenderScene.map.spots[zone]) || []
+    if (spots.length && heroRig) {
+      const hx = heroRig.baseX
+      let best = 0
+      let bestD = Infinity
+      spots.forEach((s, i) => {
+        const d = Math.abs(s.x - hx)
+        if (d < bestD) {
+          bestD = d
+          best = i
+        }
+      })
+      occupied.add(`${zone}:${best}`)
+    }
+    for (const node of workstationNodes) {
+      if (node && node.kind === "prop") node.img.setVisible(occupied.has(`${node.zone}:${node.index}`))
+    }
+  }
+
+  function rebuildGuests() {
+    if (guests && guests.destroy) guests.destroy()
+    for (const name of Object.keys(guestBubbles)) {
+      const b = guestBubbles[name]
+      if (b && b.destroy) b.destroy()
+      delete guestBubbles[name]
+    }
+    if (!scene) {
+      guests = null
+      return
+    }
+    guests = window.StarGuests.createGuests(scene, {
+      font: FONT,
+      onClick: (name) => openChat({ kind: "agent", name }),
+      scene: activeRenderScene,
+      characters: CHARACTERS,
+    })
+    guests.setHeroPosition(heroAnchorX)
+    seenGuests = new Set()
+  }
+
+  function positionHud() {
+    if (!meetingMarker || !activeRenderScene) return
+    const workLabel = activeRenderScene.hero.states.work.label
+    meetingMarker.setPosition(workLabel.x, workLabel.y + 64)
+  }
+
+  function applyVisualState(state, activity) {
+    currentState = state
+    if (!activeRenderScene) return
+    const poseKey = heroDef.stateMap[state] || "work"
+    const pose = activeRenderScene.hero.states[poseKey] || activeRenderScene.hero.states.work
+    if (heroRig) {
+      heroRig.setPosition(pose.x, pose.y)
+      heroRig.setDepth(pose.y)
+      heroRig.setActivity(activity || fallbackActivity(state))
+    }
+    heroAnchorX = pose.x
+    if (guests && guests.setHeroPosition) guests.setHeroPosition(pose.x)
+    if (mainTag) mainTag.setPosition(pose.label.x, pose.label.y)
   }
 
   function fallbackActivity(state) {
@@ -256,28 +395,64 @@
     return "idle"
   }
 
-  function applyVisualState(state, activity) {
-    currentState = state
-    const poseKey = hero.stateMap[state] || "work"
-    const pose = hero.states[poseKey]
-    if (heroRig) {
-      heroRig.setPosition(pose.x, pose.y)
-      heroRig.setDepth(pose.depth)
-      heroRig.setActivity(activity || fallbackActivity(state))
-    }
+  function cameraFade(inward, duration) {
+    return new Promise((resolve) => {
+      if (!scene || !scene.cameras || duration <= 0) return resolve()
+      const cam = scene.cameras.main
+      if (inward) cam.fadeIn(duration, 0, 0, 0)
+      else cam.fadeOut(duration, 0, 0, 0)
+      setTimeout(resolve, duration + 20)
+    })
+  }
 
-    if (serverroom) {
-      const def = SCENE_MANIFEST.decor.find((d) => d.id === "serverroom")
-      if (state === "idle") {
-        serverroom.anims.stop()
-        serverroom.setFrame(def && def.idleFrame !== undefined ? def.idleFrame : 0)
-      } else if (def && def.animation && !serverroom.anims.isPlaying) {
-        serverroom.anims.play(def.animation, true)
+  async function switchScene(sceneId, variant, opts) {
+    if (switchingScene || !scene || !sceneRenderer) return
+    switchingScene = true
+    try {
+      const nextManifest = StarScene.SceneLoader.resolve(sceneId, MANIFESTS)
+      const nextVariant = nextManifest.variants[variant] ? variant : "day"
+      const reduced = reducedMotion()
+      const duration = reduced ? 0 : Math.min(800, Math.max(300, (opts && opts.duration) || 450))
+      const sceneChanged = nextManifest.id !== activeSceneId
+      if (sceneChanged) {
+        await sceneRenderer.ensureLoaded(scene, nextManifest)
+        if (!scene) return
+        if (duration) await cameraFade(false, Math.round(duration / 2))
+        if (!scene) return
+        activeManifest = nextManifest
+        activeSceneId = nextManifest.id
+        activeVariant = nextVariant
+        activeRenderScene = StarScene.SceneLoader.deriveRender(nextManifest, RENDER_W, RENDER_H)
+        sceneRenderer.setScene(nextManifest, nextVariant, { reducedMotion: reduced })
+        buildWorkstationsForScene(activeRenderScene)
+        rebuildGuests()
+        if (snapshot) {
+          applyVisualState(snapshot.main ? snapshot.main.state : "idle", snapshot.main ? snapshot.main.activity : undefined)
+          guests.render(snapshot.guests || [], snapshot.main)
+          refreshWorkstationProps()
+        }
+        positionHud()
+        if (duration) {
+          cameraFade(true, Math.round(duration / 2))
+          await wait(Math.round(duration / 2))
+        }
+      } else {
+        await sceneRenderer.ensureLoaded(scene, activeManifest)
+        if (!scene) return
+        activeVariant = nextVariant
+        sceneRenderer.setVariant(nextVariant, { duration, reducedMotion: reduced })
       }
+    } catch (err) {
+      report("error", `scene switch: ${err && err.message ? err.message : err}`)
+    } finally {
+      switchingScene = false
     }
+  }
 
-    const anchor = pose.label
-    mainTag.setPosition(anchor.x, anchor.y)
+  function maybeUpdateScene() {
+    if (!director || !scene || switchingScene) return
+    const decision = director.update({ settings, snapshot, now: Date.now(), hour: new Date().getHours() })
+    if (decision.sceneChanged || decision.variantChanged) void switchScene(decision.scene, decision.variant, decision)
   }
 
   // Frames stop while the office is hidden: on return, agents are already where they were heading.
@@ -376,15 +551,16 @@
   }
 
   function update(time, delta) {
+    if (sceneRenderer) sceneRenderer.update(time, delta)
     if (guests) guests.update(time, delta)
     if (heroRig) heroRig.update(time, delta)
+    if (time - lastDirectorTick > 4000) {
+      lastDirectorTick = time
+      maybeUpdateScene()
+    }
     if (time - lastBubble > 8000) {
       showMainBubble()
       lastBubble = time
-    }
-    if (time - lastCatBubble > 18000) {
-      showCatBubble()
-      lastCatBubble = time
     }
     maybeShowGuestBubble(time)
 
@@ -433,6 +609,7 @@
     }
 
     if (guests) guests.render(snap.guests, snap.main)
+    refreshWorkstationProps()
 
     // Star welcomes agents that just started working.
     const busyNow = new Set(snap.guests.filter((c) => c.busy).map((c) => c.name))
@@ -454,6 +631,7 @@
     meetingMarker.setText(meeting ? `🗨 ${t("chat.meetingMarker", { count: meeting.members.length })}` : "")
     meetingMarker.setVisible(!!meeting)
     if (chat.target) refreshChatHeader()
+    maybeUpdateScene()
   }
 
   function el(tag, cls, text) {
@@ -635,6 +813,37 @@
     banner.classList.toggle("show", !c.pluginInstalled && !c.demo)
     document.getElementById("connect-banner-text").textContent = t("connectBanner")
     document.getElementById("connect-banner-btn").textContent = t("btnConnect")
+    renderScenePicker()
+  }
+
+  function renderScenePicker() {
+    const box = document.getElementById("scene-picker")
+    if (!box) return
+    const current = settings.scene || "auto"
+    const key = [settings.language, current].join("|")
+    if (box._key === key) return
+    box._key = key
+    box.replaceChildren()
+    const label = el("label", "scene-label", t("sceneLabel"))
+    label.htmlFor = "scene-select"
+    const sel = el("select")
+    sel.id = "scene-select"
+    sel.className = "scene-select"
+    const options = [
+      ["auto", t("sceneAuto")],
+      ["office-tower", t("sceneOfficeTower")],
+      ["cafe-lounge", t("sceneCafe")],
+      ["cyber-alley", t("sceneCyber")],
+    ]
+    for (const [value, text] of options) {
+      const opt = document.createElement("option")
+      opt.value = value
+      opt.textContent = text
+      if (value === current) opt.selected = true
+      sel.append(opt)
+    }
+    sel.addEventListener("change", () => vscode.postMessage({ type: "setSetting", key: "scene", value: sel.value }))
+    box.append(label, sel)
   }
 
   // ---------- chat panel: one agent's conversation, or a whole meeting ----------
@@ -1094,20 +1303,15 @@
   }
 
   function applySettings(next) {
-    const roomChanged = next.room && next.room !== settings.room
-    settings = { ...settings, ...next, language: resolveLanguage(next.language || settings.language) }
+    settings = { ...settings, ...next, language: resolveLanguage((next && next.language) || settings.language) }
     L = I18N[settings.language] || I18N.en
     document.documentElement.lang = settings.language
     if (window.officePlaque) window.officePlaque.setText(settings.officeName || t("officeName"))
-    if (roomChanged && game) {
-      game.destroy(true)
-      game = null
-      scene = null
-      guests = null
-      heroRig = null
-      startGame()
-    }
+    if (sceneRenderer) sceneRenderer.setReducedMotion(reducedMotion())
+    if (heroRig && heroRig.setReducedMotion) heroRig.setReducedMotion(reducedMotion())
+    if (guests && guests.setReducedMotion) guests.setReducedMotion(reducedMotion())
     renderPanels()
+    if (snapshot && scene) maybeUpdateScene()
   }
 
   function startGame() {
@@ -1127,7 +1331,9 @@
 
   // Resize the canvas as soon as the view changes size.
   if (typeof ResizeObserver === "function") {
-    new ResizeObserver(() => game && game.scale && game.scale.refresh()).observe(document.getElementById("game-container"))
+    new ResizeObserver(() => {
+      if (game && game.scale && game.canvas) game.scale.refresh()
+    }).observe(document.getElementById("game-container"))
   }
 
   window.addEventListener("message", (event) => {
@@ -1178,13 +1384,13 @@
 
   async function boot() {
     document.getElementById("loading-text").textContent = t("loading")
-    document.documentElement.style.setProperty("--memo-bg", `url("${asset("memo-bg.webp")}")`)
     bindChat()
     bindPanelTabs()
     renderPanels()
     try {
       await Promise.race([document.fonts.load("16px ArkPixelLatin"), new Promise((r) => setTimeout(r, 2500))])
     } catch {}
+    prepareInitialScene()
     startGame()
     setTimeout(hideLoading, 8000)
     vscode.postMessage({ type: "ready" })

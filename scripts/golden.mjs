@@ -20,10 +20,21 @@ const explicitUrl = urlFlag >= 0 ? args[urlFlag + 1] : null
 const PORT = Number(process.env.GOLDEN_PORT || 5399)
 
 const VIEWS = [
-  { name: "activities", query: "view=activities", width: 1260, height: 880 },
-  { name: "expressions", query: "view=expressions", width: 1260, height: 392 },
-  { name: "cutin", query: "view=cutin", width: 840, height: 230 },
+  { name: "activities", url: "/dev/gallery.html?view=activities", width: 1260, height: 880, ready: "window.__galleryReady === true" },
+  { name: "expressions", url: "/dev/gallery.html?view=expressions", width: 1260, height: 392, ready: "window.__galleryReady === true" },
+  { name: "cutin", url: "/dev/gallery.html?view=cutin", width: 840, height: 230, ready: "window.__galleryReady === true" },
 ]
+for (const scene of ["office-tower", "cafe-lounge", "cyber-alley"]) {
+  for (const variant of ["day", "sunset", "night", "rain"]) {
+    VIEWS.push({
+      name: `scene-${scene}-${variant}`,
+      url: `/dev/scene-gallery.html?scene=${scene}&variant=${variant}`,
+      width: 1280,
+      height: 720,
+      ready: "window.__sceneGalleryReady === true || !!window.__sceneGalleryError",
+    })
+  }
+}
 
 function findBrowser() {
   const candidates = [
@@ -128,8 +139,10 @@ try {
   let failures = 0
   for (const view of VIEWS) {
     const page = await browser.newPage({ viewport: { width: view.width, height: view.height }, deviceScaleFactor: 1 })
-    await page.goto(`${baseUrl}/dev/gallery.html?${view.query}`, { waitUntil: "load" })
-    await page.waitForFunction("window.__galleryReady === true", null, { timeout: 20000 })
+    await page.goto(`${baseUrl}${view.url}`, { waitUntil: "load" })
+    await page.waitForFunction(view.ready, null, { timeout: 20000 })
+    const galleryError = await page.evaluate(() => window.__sceneGalleryError || null)
+    if (galleryError) throw new Error(`${view.name}: ${galleryError}`)
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(150)
     const shot = await page.screenshot({ type: "png" })

@@ -14,7 +14,10 @@ let html = renderOfficeHtml({
   cspSource: "",
   language: "en",
   officeName: "",
-  room: "office",
+  scene: "auto",
+  timeOfDay: "auto",
+  weather: "auto",
+  reducedMotion: false,
   manifests: loadManifests("media"),
 })
 const nonce = html.match(/nonce="([^"]+)"/)[1]
