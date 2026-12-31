@@ -626,8 +626,9 @@ Nuove specifiche vincolanti (già applicate in Fase 2):
   Espressioni mappate sulle 22 Activity con `expressionMap`; cut-in sheet 4 frame per il main.
   Licenza `LicenseRef-cy2026` (uso commerciale, edit/recolor ok; vietata redistribuzione raw/
   come pack; AI-generated SDXL) — crediti in `CREDITS.md` e `assets-licenses.json`.
-- **Ambienti**: sfondi anime **AniBG** 1920×1080 (Office Tower BG-331, Café/Lounge BG-005,
-  Cyber Alley BG-348) con varianti day/sunset/night; `rain`/`snow`/`sakura` tramite overlay
+- **Ambienti**: sfondi anime **AniBG** 1920×1080 (Office Tower BG-331, Café/Lounge BG-005;
+  Cyber Alley BG-348 rimossa su revisione del 2026-12-31 perché non coerente col concetto)
+  con varianti day/sunset/night; `rain`/`snow`/`sakura` tramite overlay
   originali + particelle. Licenza `LicenseRef-AniBG` (uso commerciale, edit/crop ok, nessuna
   attribuzione richiesta; vietato rivendere/cedere le immagini da sole o come pack; AI-generated).
 - **Lavoro e riposo**: i personaggi sono **seduti dietro scrivanie/tavoli mascherati** in primo

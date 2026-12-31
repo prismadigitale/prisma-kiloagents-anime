@@ -4,7 +4,7 @@
 ;(function (root) {
   "use strict"
 
-  const SCENE_IDS = ["office-tower", "cafe-lounge", "cyber-alley"]
+  const SCENE_IDS = ["office-tower", "cafe-lounge"]
   const VARIANTS = ["day", "sunset", "night", "rain", "snow", "sakura"]
   const FALLBACK_SCENE = "office-tower"
   const REQUIRED_ZONES = ["work", "idle", "error", "sync"]
@@ -215,7 +215,7 @@
 
     /** Special event hints (meeting/error/sync): requests an urgent scene for a short TTL. */
     event(type, now = Date.now()) {
-      const map = { error: "cyber-alley", meeting: "office-tower", sync: "cafe-lounge" }
+      const map = { error: "office-tower", meeting: "office-tower", sync: "cafe-lounge" }
       const target = map[type]
       if (!target || !this.hasScene(target)) return null
       this.eventHint = { type, scene: target, at: now, until: now + this.eventTtlMs }
@@ -231,7 +231,6 @@
       const counts = activityCounts(snapshot)
       let desired = "office-tower"
       if (counts.total === 0) desired = "office-tower"
-      else if (counts.error > 0 && counts.error >= counts.work && counts.error >= counts.idle && counts.error >= counts.sync) desired = "cyber-alley"
       else if (counts.idle + counts.sync > counts.work && counts.idle + counts.sync >= Math.ceil(counts.total * 0.5)) desired = "cafe-lounge"
       if (available.includes(desired)) return desired
       return available.includes(FALLBACK_SCENE) ? FALLBACK_SCENE : available[0] || FALLBACK_SCENE

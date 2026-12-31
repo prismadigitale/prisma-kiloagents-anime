@@ -213,7 +213,7 @@ export interface OfficeSnapshot {
 export interface WebviewSettings {
   language: string
   officeName: string
-  scene: "auto" | "office-tower" | "cafe-lounge" | "cyber-alley"
+  scene: "auto" | "office-tower" | "cafe-lounge"
   timeOfDay: "auto" | "day" | "sunset" | "night"
   weather: "auto" | "clear" | "rain" | "snow" | "sakura"
   reducedMotion: boolean

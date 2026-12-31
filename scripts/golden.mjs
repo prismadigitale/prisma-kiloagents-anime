@@ -24,7 +24,7 @@ const VIEWS = [
   { name: "expressions", url: "/dev/gallery.html?view=expressions", width: 1260, height: 392, ready: "window.__galleryReady === true" },
   { name: "cutin", url: "/dev/gallery.html?view=cutin", width: 840, height: 230, ready: "window.__galleryReady === true" },
 ]
-for (const scene of ["office-tower", "cafe-lounge", "cyber-alley"]) {
+for (const scene of ["office-tower", "cafe-lounge"]) {
   for (const variant of ["day", "sunset", "night", "rain"]) {
     VIEWS.push({
       name: `scene-${scene}-${variant}`,

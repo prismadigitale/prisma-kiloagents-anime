@@ -28,7 +28,6 @@ const I18N = {
     sceneAuto: "Auto",
     sceneOfficeTower: "Office Tower",
     sceneCafe: "Café / Lounge",
-    sceneCyber: "Cyber Alley",
     connectBanner: "Star Office is not connected to Kilo Code",
     states: {
       idle: "Idle",
@@ -162,7 +161,6 @@ const I18N = {
     sceneAuto: "Auto",
     sceneOfficeTower: "Office Tower",
     sceneCafe: "Café / Lounge",
-    sceneCyber: "Cyber Alley",
     connectBanner: "Star Office n’est pas connecté à Kilo Code",
     states: {
       idle: "En pause",

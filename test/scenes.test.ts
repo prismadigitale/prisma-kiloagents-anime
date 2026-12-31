@@ -22,7 +22,7 @@ describe("SceneLoader", () => {
   it("lists the three MVP sets and resolves invalid ids to a safe fallback", () => {
     assert.deepEqual(
       Scene.SceneLoader.list(manifests).map((s: any) => s.id),
-      ["office-tower", "cafe-lounge", "cyber-alley"],
+      ["office-tower", "cafe-lounge"],
     )
     assert.equal(Scene.SceneLoader.resolve("cafe-lounge", manifests).id, "cafe-lounge")
     assert.equal(Scene.SceneLoader.resolve("does-not-exist", manifests).id, "office-tower")
@@ -81,7 +81,7 @@ describe("SceneDirector", () => {
     const d2 = new Scene.SceneDirector({ scenes })
     assert.equal(d2.update({ settings: settings(), snapshot: snap([{ activity: "idle" }, { activity: "coffee" }, { activity: "coding" }]), now: 0, hour: 10 }).scene, "cafe-lounge")
     const d3 = new Scene.SceneDirector({ scenes })
-    assert.equal(d3.update({ settings: settings(), snapshot: snap([{ activity: "error" }, { activity: "coding" }, { activity: "idle" }]), now: 0, hour: 10 }).scene, "cyber-alley")
+    assert.equal(d3.update({ settings: settings(), snapshot: snap([{ activity: "error" }, { activity: "coding" }, { activity: "idle" }]), now: 0, hour: 10 }).scene, "office-tower")
     const d4 = new Scene.SceneDirector({ scenes })
     assert.equal(d4.update({ settings: settings(), snapshot: snap([]), now: 0, hour: 10 }).scene, "office-tower")
   })
@@ -114,11 +114,11 @@ describe("SceneDirector", () => {
   it("applies a manual scene change immediately and falls back for unknown ids", () => {
     const d = new Scene.SceneDirector({ scenes, dwellMs: 8000 })
     d.update({ settings: settings(), snapshot: snap([{ activity: "coding" }]), now: 0, hour: 10 })
-    const r = d.update({ settings: settings({ scene: "cyber-alley" }), snapshot: snap([{ activity: "coding" }]), now: 100, hour: 10 })
-    assert.equal(r.scene, "cyber-alley")
+    const r = d.update({ settings: settings({ scene: "cafe-lounge" }), snapshot: snap([{ activity: "coding" }]), now: 100, hour: 10 })
+    assert.equal(r.scene, "cafe-lounge")
     assert.equal(r.sceneChanged, true)
     const bad = d.update({ settings: settings({ scene: "no-such-scene" }), snapshot: snap([{ activity: "coding" }]), now: 9000, hour: 10 })
-    assert.equal(bad.scene, "cyber-alley")
+    assert.equal(bad.scene, "cafe-lounge")
     assert.equal(bad.sceneChanged, false)
     assert.equal(bad.reason, "unknown-scene-fallback")
     const badLater = d.update({ settings: settings({ scene: "no-such-scene" }), snapshot: snap([{ activity: "coding" }]), now: 18000, hour: 10 })
@@ -128,7 +128,7 @@ describe("SceneDirector", () => {
     const unknown = new Scene.SceneDirector({ scenes })
     const u = unknown.update({ settings: settings({ scene: "bogus" }), snapshot: snap([{ activity: "coding" }]), now: 0, hour: 10 })
     assert.equal(u.reason, "initial")
-    assert.ok(["office-tower", "cafe-lounge", "cyber-alley"].includes(u.scene))
+    assert.ok(["office-tower", "cafe-lounge"].includes(u.scene))
   })
 
   it("picks variants by hour, time setting and weather; explicit changes are immediate", () => {
@@ -154,17 +154,18 @@ describe("SceneDirector", () => {
   it("supports special event hints with TTL and cooldown", () => {
     const d = new Scene.SceneDirector({ scenes, dwellMs: 8000, eventTtlMs: 5000, eventCooldownMs: 1000 })
     d.update({ settings: settings(), snapshot: snap([{ activity: "coding" }]), now: 0, hour: 10 })
-    assert.equal(d.event("error", 100), "cyber-alley")
+    assert.equal(d.event("error", 100), "office-tower")
+    assert.equal(d.event("sync", 100), "cafe-lounge")
     let r = d.update({ settings: settings(), snapshot: snap([{ activity: "coding" }]), now: 500, hour: 10 })
     assert.equal(r.scene, "office-tower") // cooldown not elapsed
     r = d.update({ settings: settings(), snapshot: snap([{ activity: "coding" }]), now: 1500, hour: 10 })
-    assert.equal(r.scene, "cyber-alley")
-    assert.equal(r.reason, "event-error")
+    assert.equal(r.scene, "cafe-lounge")
+    assert.equal(r.reason, "event-sync")
     r = d.update({ settings: settings(), snapshot: snap([{ activity: "coding" }]), now: 7000, hour: 10 })
-    assert.equal(r.scene, "cyber-alley") // back to auto work: dwell still pending
+    assert.equal(r.scene, "cafe-lounge") // event expired, auto work: dwell still pending
     r = d.update({ settings: settings(), snapshot: snap([{ activity: "coding" }]), now: 16000, hour: 10 })
     assert.equal(r.scene, "office-tower")
-    assert.equal(d.event("sync", 17000), "cafe-lounge")
+    assert.equal(d.event("meeting", 17000), "office-tower")
     assert.equal(d.event("unknown", 17000), null)
   })
 

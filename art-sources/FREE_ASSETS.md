@@ -10,7 +10,6 @@ optimized WebP derivatives and manifest data are stored in `media/`.
 | --- | --- | --- | --- |
 | Office Tower background | AniBG **BG-331** High-Rise Meeting Room — <https://anibg.com/backgrounds/office/high-rise-meeting-room> (day/sunset/night 1920×1080) | [AniBG license](https://anibg.com/license.md) | commercial use OK, no attribution required, edits allowed; no resale as pack; AI-generated |
 | Café / Lounge background | AniBG **BG-005** Corner Café — <https://anibg.com/backgrounds/cafe/corner-cafe> (day/sunset/night) | as above | used as backdrop, warm tint on table mask |
-| Cyber Alley background | AniBG **BG-348** Cel-Shaded Cyber Alley — <https://anibg.com/backgrounds/cyberpunk-alley/cel-shaded-cyber-alley> (day/sunset/night) | as above | table overlay tinted neon blue |
 | Table mask + props | AniBG **BG-331** conference table; **BG-374** executive office laptop; **BG-407** office break lounge mug | as above | crops/masks/tints; hidden lower bodies of VN sprites |
 | Characters | cy2026 **Free Anime VN Sampler** <https://cy2026.itch.io/free-anime-vn-sampler> (Nova, Mio, Vittorio, Shun, Lucien) and **Modern City Cast** free demos <https://cy2026.itch.io/modern-city-cast> (Kaito, Haruka casual) | cy2026 pack LICENSE.txt: commercial use, edit/recolour/crop allowed; no raw redistribution / no resale as pack / no AI training; AI-generated (SDXL) | sprites 1664×2432 PNG → 900 px-high WebP derivatives |
 
@@ -32,7 +31,7 @@ unzip -q cy-sampler.zip && mv Free_Anime_VN_Sampler_v1.2 sampler
 unzip -q cy-mc-demo1.zip -d mc1
 unzip -q cy-mc-demo2.zip -d mc2
 # AniBG 1920×1080 backgrounds
-for spec in "331 media-office-tower" "005 media-cafe-lounge" "348 media-cyber-alley" "374 media-laptop-desk" "407 media-mug"; do
+for spec in "331 media-office-tower" "005 media-cafe-lounge" "374 media-laptop-desk" "407 media-mug"; do
   set -- $spec; mkdir -p "$2"; for v in day sunset night; do
     curl -L -s -o "$2/$v.jpg" "https://anibg.com/i/s/bg-$1/$v-1920.jpg"; done; done
 ```

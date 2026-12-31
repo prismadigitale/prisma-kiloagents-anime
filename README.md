@@ -10,9 +10,9 @@ lavorare al computer, seguire le riunioni e rilassarsi in pausa caffè. Progetto
   licenze.
 - **Fase 1** — primo motore personaggi (rig a parti, ora dismesso dopo la revisione artistica).
 - **Fase 2** — motore scene dinamico e **rework artistico con risorse gratuite**:
-  - **3 set**: Office Tower (`BG-331` AniBG), Café / Lounge (`BG-005`), Cyber Alley (`BG-348`),
-    ognuno con varianti giorno/tramonto/notte + pioggia/neve/sakura (overlay e particelle),
-    logica 1920×1080 renderizzata a 1280×720;
+  - **2 set**: Office Tower (`BG-331` AniBG) e Café / Lounge (`BG-005`), ognuno con varianti
+    giorno/tramonto/notte + pioggia/neve/sakura (overlay e particelle), logica 1920×1080
+    renderizzata a 1280×720;
   - **personaggi anime adulti** (VN sprite da cy2026, 3 F / 4 M) dietro postazioni/tavoli
     mascherati in primo piano: Nova (main), Kaito, Mio, Vittorio, Shun, Lucien, Haruka;
   - **motore VN sprite** (`media/engine/character/vn-sprite.js`): espressioni mappate sulle
@@ -59,7 +59,7 @@ npm run golden          # confronta gli screenshot golden (rig + 3 set × 4 vari
 npm run package         # VSIX di verifica (esegue vscode:prepublish)
 ```
 
-Preview: `?scenario=poses`, `?scene=office-tower|cafe-lounge|cyber-alley|auto`,
+Preview: `?scenario=poses`, `?scene=office-tower|cafe-lounge|auto`,
 `?timeOfDay=auto|day|sunset|night`, `?weather=auto|clear|rain|snow|sakura`, `?reducedMotion=1`,
 `?lang=it`. Gallery deterministiche: `/dev/gallery.html?view=activities` (anche `expressions`,
 `cutin`) e `/dev/scene-gallery.html?scene=cafe-lounge&variant=rain`.

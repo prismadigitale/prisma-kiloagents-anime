@@ -1,7 +1,7 @@
 # Scene Engine & Scene Sets (Fase 2, rework artistico con risorse gratuite)
 
-Fase 2 fornisce il motore scene dinamico (`SceneLoader`, `SceneRenderer`, `SceneDirector`) e tre
-set in stile anime. Dopo la revisione del 2026-12-31 gli sfondi sono **AniBG** (gratuiti, uso
+Fase 2 fornisce il motore scene dinamico (`SceneLoader`, `SceneRenderer`, `SceneDirector`) e due
+set in stile anime (Cyber Alley è stata rimossa su revisione: non coerente col concetto di ufficio). Dopo la revisione del 2026-12-31 gli sfondi sono **AniBG** (gratuiti, uso
 commerciale, AI-generated) con varianti giorno/tramonto/notte, overlay meteo originali e
 postazioni mascherate che fanno sedere i personaggi VN cy2026 dietro un tavolo di lavoro.
 Vedi `art-sources/FREE_ASSETS.md`, `CREDITS.md`, `assets-licenses.json`.
@@ -12,7 +12,6 @@ Vedi `art-sources/FREE_ASSETS.md`, `CREDITS.md`, `assets-licenses.json`.
 | --- | --- | --- | --- |
 | `office-tower` | BG-331 High-Rise Meeting Room (day/sunset/night) | tavolo conferenze con mascheratura `table.webp`: laptop per work/error, tazze per idle, zzz per sync | day, sunset, night, rain, snow, sakura |
 | `cafe-lounge` | BG-005 Corner Café (day/sunset/night) | stesso tavolo comunitario in primo piano (tinta calda), sfondo caffetteria; laptop/tazze | come sopra |
-| `cyber-alley` | BG-348 Cel-Shaded Cyber Alley (day/sunset/night) | tavolo `table.webp` tinto neon blu, laptop/tazze, atmosfera cyber | come sopra |
 
 Ogni scena ha tutte e quattro le zone (`work`, `idle`, `error`, `sync`), ≥7 spot work, 7 idle,
 4 error, 3 sync, ancore hero per stato, 2 portali e 4 workstation (una per zona). Le varianti
@@ -24,7 +23,7 @@ Ogni scena ha tutte e quattro le zone (`work`, `idle`, `error`, `sync`), ≥7 sp
 - `scripts/build-free-assets.mjs` + `scripts/lib/free-assets-config.mjs` generano:
   - `media/assets/scenes/<id>/{day,sunset,night}.webp` (1920×1080, da AniBG);
   - `overlay-{day,sunset,night,rain,snow,sakura}.webp` (SVG originali, MIT);
-  - `table.webp` (maschera del tavolo BG-331, tinta per café/cyber) e
+  - `table.webp` (maschera del tavolo BG-331, tinta calda per il café) e
     `props/{laptop,laptop-error,mug,zzz}.webp` (crop/edit AniBG + zzz originale MIT);
   - `media/assets/characters/<id>/*.webp` (frame VN 900 px) + `hero/cutin_task_complete.png`;
   - `media/scenes/*.json` e `media/characters/*.json`.
@@ -102,8 +101,8 @@ rendering a 1280×720 (`deriveRender`, `renderScale = 2/3`).
   - `update`: parallasse sinusoidale lieve e particelle (wrap, drift, pulse); `setReducedMotion`
     disattiva parallasse e particelle.
 - **SceneDirector** (puro, testato)
-  - Scelta scena: manuale vince subito; `auto` → error dominante = `cyber-alley`, maggioranza
-    idle/sync = `cafe-lounge`, altrimenti `office-tower`; nessun agente = `office-tower`.
+  - Scelta scena: manuale vince subito; `auto` → maggioranza idle/sync = `cafe-lounge`,
+    altrimenti `office-tower` (anche in caso di errori); nessun agente = `office-tower`.
   - Dwell/isteresi: una nuova scena candidata deve restare per `dwellMs` (8000 ms) e non si cambia
     prima di `dwellMs` dall'ultimo cambio; tornare alla scena attuale azzera il candidato.
     I cambi manuali sono immediati.
@@ -111,7 +110,7 @@ rendering a 1280×720 (`deriveRender`, `renderScale = 2/3`).
     `auto` per ora locale (06–17 day, 17–20 sunset, altrimenti night). Cambi manuali immediati,
     automatici con `variantDwellMs` (1200 ms).
   - Eventi speciali: `event("error"|"meeting"|"sync", now)` imposta hint con TTL (12 s) e
-    cooldown (2 s): error→cyber-alley, meeting→office-tower, sync→cafe-lounge; non sovrascrive
+    cooldown (2 s): error/meeting→office-tower, sync→cafe-lounge; non sovrascrive
     un'impostazione manuale.
   - `normalizeSettings`: valori invalidi → `auto`.
 
@@ -130,7 +129,7 @@ rendering a 1280×720 (`deriveRender`, `renderScale = 2/3`).
 ## Impostazioni, comando e UI
 
 - Impostazioni VS Code (`starUiKilo.*`, identità P7 in Fase 5): `scene` (`auto`|`office-tower`|
-  `cafe-lounge`|`cyber-alley`), `timeOfDay` (`auto`|`day`|`sunset`|`night`), `weather`
+  `cafe-lounge`), `timeOfDay` (`auto`|`day`|`sunset`|`night`), `weather`
   (`auto`|`clear`|`rain`|`snow`|`sakura`), `reducedMotion` (boolean, combinato con
   `prefers-reduced-motion`); `room` deprecato → `cafe-lounge` con `scene=auto`.
 - Comando palette **Scegli scena** (`starUiKilo.chooseScene`) e `<select id="scene-select">`
@@ -150,5 +149,5 @@ rendering a 1280×720 (`deriveRender`, `renderScale = 2/3`).
   release (passa: 0 asset non ridistribuibili; restano i termini d'uso AniBG/cy2026).
 - Gallery: `/dev/gallery.html?view=activities|expressions|cutin` (VN sprite/espressioni/cut-in)
   e `/dev/scene-gallery.html?scene=<id>&variant=<variant>` (scena + cast fisso dietro il tavolo).
-- Golden: 15 PNG in `test/golden/` (3 rig gallery + 12 scene set×variant); `npm run golden`
+- Golden: 11 PNG in `test/golden/` (3 VN sprite gallery + 8 scene set×variant); `npm run golden`
   confronta (tolleranza 1,2%), `golden:update` rigenera; CI esegue preview + golden su Ubuntu.

@@ -34,7 +34,7 @@ export interface HtmlOptions {
   cspSource: string
   language: string
   officeName: string
-  /** Scene setting: auto or a scene id (office-tower, cafe-lounge, cyber-alley). */
+  /** Scene setting: auto or a scene id (office-tower, cafe-lounge). */
   scene?: string
   timeOfDay?: "auto" | "day" | "sunset" | "night"
   weather?: "auto" | "clear" | "rain" | "snow" | "sakura"

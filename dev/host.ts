@@ -14,7 +14,7 @@ const wxParam = params.get("weather")
 const settings: WebviewSettings = {
   language,
   officeName: "",
-  scene: sceneParam === "office-tower" || sceneParam === "cafe-lounge" || sceneParam === "cyber-alley" ? sceneParam : legacyScene ?? "auto",
+  scene: sceneParam === "office-tower" || sceneParam === "cafe-lounge" ? sceneParam : legacyScene ?? "auto",
   timeOfDay: todParam === "day" || todParam === "sunset" || todParam === "night" ? todParam : "auto",
   weather: wxParam === "clear" || wxParam === "rain" || wxParam === "snow" || wxParam === "sakura" ? wxParam : "auto",
   reducedMotion: params.get("reducedMotion") === "1" || params.get("reducedMotion") === "true",

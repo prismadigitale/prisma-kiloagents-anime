@@ -69,7 +69,7 @@ async function buildSceneAssets(scene) {
   }
 
   const tableType = scene.table.type
-  const tint = tableType === "neon" ? { brightness: 0.55, saturation: 1.05, hue: 205 } : tableType === "cafe" ? { brightness: 1.03, saturation: 1.05, hue: 12 } : undefined
+  const tint = tableType === "cafe" ? { brightness: 1.03, saturation: 1.05, hue: 12 } : undefined
   await maskedWebp(`${SRC}/media-office-tower/day.jpg`, MEETING_TABLE, path.join(sceneDir, "table.webp"), tint)
 }
 
@@ -224,11 +224,9 @@ function buildSceneManifest(scene) {
     { zone: "error", overlay, prop: { type: "error-laptop", y: 790, width: 105, depth: 2470 } },
     { zone: "sync", overlay, prop: { type: "zzz", y: 470, width: 34, depth: 2470 } },
   ]
-  const leftObstacle = scene.id === "cyber-alley" ? [0, 420, 240, 720] : [0, 420, 220, 720]
-  const rightObstacle = scene.id === "cyber-alley" ? [1460, 420, 1720, 720] : [1460, 420, 1700, 720]
   const map = {
-    floor: scene.id === "cyber-alley" ? [[60, 600, 1860, 1040]] : [[60, 520, 1860, 1040]],
-    obstacles: [leftObstacle, rightObstacle],
+    floor: [[60, 520, 1860, 1040]],
+    obstacles: [[0, 420, 220, 720], [1460, 420, 1700, 720]],
     grid: { cell: 24, cols: 80, rows: 45 },
     spots: {
       work: [

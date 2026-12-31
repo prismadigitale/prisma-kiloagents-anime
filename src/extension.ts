@@ -374,7 +374,7 @@ class StarOffice implements vscode.Disposable, vscode.WebviewViewProvider {
     const rawScene = cfg.get<string>("scene", "auto")
     const legacyRoom = cfg.get<string>("room", "office")
     const scene =
-      rawScene === "office-tower" || rawScene === "cafe-lounge" || rawScene === "cyber-alley"
+      rawScene === "office-tower" || rawScene === "cafe-lounge"
         ? rawScene
         : rawScene === "auto" && legacyRoom === "lodge"
           ? "cafe-lounge"
@@ -398,7 +398,6 @@ class StarOffice implements vscode.Disposable, vscode.WebviewViewProvider {
       { label: "Auto", description: "Follow the team's dominant activity, time of day and weather", value: "auto" },
       { label: "Office Tower", description: "Bright team office with workstations, lounge, server corner and nap pod", value: "office-tower" },
       { label: "Café / Lounge", description: "Cozy café with counter, communal table, kitchen pass and window daybed", value: "cafe-lounge" },
-      { label: "Cyber Alley", description: "Neon night tech alley with RGB desks, server racks, vending bar and capsule pod", value: "cyber-alley" },
     ]
     const pick = await vscode.window.showQuickPick(items, { placeHolder: "Choose the office scene" })
     if (!pick) return

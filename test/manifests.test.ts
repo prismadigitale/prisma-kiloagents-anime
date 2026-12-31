@@ -8,7 +8,7 @@ describe("manifest bundle", () => {
 
   it("loads the office scene and all character manifests", () => {
     assert.equal(manifests.defaultScene, "office-tower")
-    assert.deepEqual(Object.keys(manifests.scenes).sort(), ["cafe-lounge", "cyber-alley", "office-tower"])
+    assert.deepEqual(Object.keys(manifests.scenes).sort(), ["cafe-lounge", "office-tower"])
     const scene = manifests.scenes["office-tower"] as {
       id: string
       version: number

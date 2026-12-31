@@ -3,9 +3,10 @@
 ## 0.4.0-dev
 
 - Phase 2 — dynamic scene engine and art-direction rework with free anime resources:
-  - 3 scene sets built on **AniBG** free anime backgrounds (Office Tower BG-331, Café / Lounge
-    BG-005, Cyber Alley BG-348) with day/sunset/night variants, project overlays/particles for
-    rain/snow/sakura and foreground table masks/props (laptop, error laptop, mug, zzz);
+  - 2 scene sets built on **AniBG** free anime backgrounds (Office Tower BG-331, Café / Lounge
+    BG-005) with day/sunset/night variants, project overlays/particles for rain/snow/sakura and
+    foreground table masks/props (laptop, error laptop, mug, zzz); Cyber Alley was later removed
+    on review (it did not fit the office concept);
   - **cy2026** free VN sprite cast of 7 adults (3 F / 4 M): Nova (hero) + Kaito, Mio, Vittorio,
     Shun, Lucien, Haruka; expressions mapped to the 22 Activities; hero 4-frame cut-in sheet;
   - new `VnSpriteCharacter` runtime (expression crossfade, gentle breathing/sway, dissolve

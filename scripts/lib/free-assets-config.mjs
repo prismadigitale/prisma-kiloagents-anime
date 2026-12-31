@@ -17,13 +17,7 @@ export const SCENES = [
     bgDir: `${SRC}/media-cafe-lounge`,
     table: { type: "cafe", depth: 2450 },
   },
-  {
-    id: "cyber-alley",
-    title: { en: "Cyber Alley", it: "Cyber Alley" },
-    bg: "BG-348",
-    bgDir: `${SRC}/media-cyber-alley`,
-    table: { type: "neon", depth: 2450 },
-  },
+
 ]
 
 export const PROPS = {

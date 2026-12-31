@@ -433,7 +433,7 @@
       "redistributable": true,
       "replace": false,
       "aiGenerated": true,
-      "notes": "Nova — main character (hero), expression angry; cropped/resized/WebP derivative (900px high). cy2026 license: commercial use OK, no raw redistribution, AI-generated."
+      "notes": "Nova \u2014 main character (hero), expression angry; cropped/resized/WebP derivative (900px high). cy2026 license: commercial use OK, no raw redistribution, AI-generated."
     },
     {
       "path": "media/assets/characters/hero/cutin_task_complete.png",
@@ -455,7 +455,7 @@
       "redistributable": true,
       "replace": false,
       "aiGenerated": true,
-      "notes": "Nova — main character (hero), expression embarrassed; cropped/resized/WebP derivative (900px high). cy2026 license: commercial use OK, no raw redistribution, AI-generated."
+      "notes": "Nova \u2014 main character (hero), expression embarrassed; cropped/resized/WebP derivative (900px high). cy2026 license: commercial use OK, no raw redistribution, AI-generated."
     },
     {
       "path": "media/assets/characters/hero/happy.webp",
@@ -466,7 +466,7 @@
       "redistributable": true,
       "replace": false,
       "aiGenerated": true,
-      "notes": "Nova — main character (hero), expression happy; cropped/resized/WebP derivative (900px high). cy2026 license: commercial use OK, no raw redistribution, AI-generated."
+      "notes": "Nova \u2014 main character (hero), expression happy; cropped/resized/WebP derivative (900px high). cy2026 license: commercial use OK, no raw redistribution, AI-generated."
     },
     {
       "path": "media/assets/characters/hero/neutral.webp",
@@ -477,7 +477,7 @@
       "redistributable": true,
       "replace": false,
       "aiGenerated": true,
-      "notes": "Nova — main character (hero), expression neutral; cropped/resized/WebP derivative (900px high). cy2026 license: commercial use OK, no raw redistribution, AI-generated."
+      "notes": "Nova \u2014 main character (hero), expression neutral; cropped/resized/WebP derivative (900px high). cy2026 license: commercial use OK, no raw redistribution, AI-generated."
     },
     {
       "path": "media/assets/characters/hero/sad.webp",
@@ -488,7 +488,7 @@
       "redistributable": true,
       "replace": false,
       "aiGenerated": true,
-      "notes": "Nova — main character (hero), expression sad; cropped/resized/WebP derivative (900px high). cy2026 license: commercial use OK, no raw redistribution, AI-generated."
+      "notes": "Nova \u2014 main character (hero), expression sad; cropped/resized/WebP derivative (900px high). cy2026 license: commercial use OK, no raw redistribution, AI-generated."
     },
     {
       "path": "media/assets/characters/hero/surprised.webp",
@@ -499,7 +499,7 @@
       "redistributable": true,
       "replace": false,
       "aiGenerated": true,
-      "notes": "Nova — main character (hero), expression surprised; cropped/resized/WebP derivative (900px high). cy2026 license: commercial use OK, no raw redistribution, AI-generated."
+      "notes": "Nova \u2014 main character (hero), expression surprised; cropped/resized/WebP derivative (900px high). cy2026 license: commercial use OK, no raw redistribution, AI-generated."
     },
     {
       "path": "media/assets/props/laptop-error.webp",
@@ -549,22 +549,22 @@
       "kind": "art",
       "license": "LicenseRef-AniBG",
       "author": "AniBG (anibg.com)",
-      "source": "https://anibg.com/backgrounds/cafe/ (BG-005 Corner Café, day)",
+      "source": "https://anibg.com/backgrounds/cafe/ (BG-005 Corner Caf\u00e9, day)",
       "redistributable": true,
       "replace": false,
       "aiGenerated": true,
-      "notes": "AniBG BG-005 Corner Café (day), converted to WebP 1920x1080; see ANIBG license (commercial use, no attribution, no resale as pack)"
+      "notes": "AniBG BG-005 Corner Caf\u00e9 (day), converted to WebP 1920x1080; see ANIBG license (commercial use, no attribution, no resale as pack)"
     },
     {
       "path": "media/assets/scenes/cafe-lounge/night.webp",
       "kind": "art",
       "license": "LicenseRef-AniBG",
       "author": "AniBG (anibg.com)",
-      "source": "https://anibg.com/backgrounds/cafe/ (BG-005 Corner Café, night)",
+      "source": "https://anibg.com/backgrounds/cafe/ (BG-005 Corner Caf\u00e9, night)",
       "redistributable": true,
       "replace": false,
       "aiGenerated": true,
-      "notes": "AniBG BG-005 Corner Café (night), converted to WebP 1920x1080; see ANIBG license (commercial use, no attribution, no resale as pack)"
+      "notes": "AniBG BG-005 Corner Caf\u00e9 (night), converted to WebP 1920x1080; see ANIBG license (commercial use, no attribution, no resale as pack)"
     },
     {
       "path": "media/assets/scenes/cafe-lounge/overlay-day.webp",
@@ -631,11 +631,11 @@
       "kind": "art",
       "license": "LicenseRef-AniBG",
       "author": "AniBG (anibg.com)",
-      "source": "https://anibg.com/backgrounds/cafe/ (BG-005 Corner Café, sunset)",
+      "source": "https://anibg.com/backgrounds/cafe/ (BG-005 Corner Caf\u00e9, sunset)",
       "redistributable": true,
       "replace": false,
       "aiGenerated": true,
-      "notes": "AniBG BG-005 Corner Café (sunset), converted to WebP 1920x1080; see ANIBG license (commercial use, no attribution, no resale as pack)"
+      "notes": "AniBG BG-005 Corner Caf\u00e9 (sunset), converted to WebP 1920x1080; see ANIBG license (commercial use, no attribution, no resale as pack)"
     },
     {
       "path": "media/assets/scenes/cafe-lounge/table.webp",
@@ -647,110 +647,6 @@
       "replace": false,
       "aiGenerated": true,
       "notes": "foreground table mask derived/edited from AniBG BG-331 to place VN sprites behind workstations (warm tint)"
-    },
-    {
-      "path": "media/assets/scenes/cyber-alley/day.webp",
-      "kind": "art",
-      "license": "LicenseRef-AniBG",
-      "author": "AniBG (anibg.com)",
-      "source": "https://anibg.com/backgrounds/cyberpunk-alley/ (BG-348 Cel-Shaded Cyber Alley, day)",
-      "redistributable": true,
-      "replace": false,
-      "aiGenerated": true,
-      "notes": "AniBG BG-348 Cel-Shaded Cyber Alley (day), converted to WebP 1920x1080; see ANIBG license (commercial use, no attribution, no resale as pack)"
-    },
-    {
-      "path": "media/assets/scenes/cyber-alley/night.webp",
-      "kind": "art",
-      "license": "LicenseRef-AniBG",
-      "author": "AniBG (anibg.com)",
-      "source": "https://anibg.com/backgrounds/cyberpunk-alley/ (BG-348 Cel-Shaded Cyber Alley, night)",
-      "redistributable": true,
-      "replace": false,
-      "aiGenerated": true,
-      "notes": "AniBG BG-348 Cel-Shaded Cyber Alley (night), converted to WebP 1920x1080; see ANIBG license (commercial use, no attribution, no resale as pack)"
-    },
-    {
-      "path": "media/assets/scenes/cyber-alley/overlay-day.webp",
-      "kind": "art",
-      "license": "MIT",
-      "author": "Prisma Kilo Agents Anime contributors",
-      "source": "original vector overlay generated by scripts/lib/scene-art.mjs",
-      "redistributable": true,
-      "replace": false,
-      "notes": "weather/lighting overlay \"day\" for cyber-alley"
-    },
-    {
-      "path": "media/assets/scenes/cyber-alley/overlay-night.webp",
-      "kind": "art",
-      "license": "MIT",
-      "author": "Prisma Kilo Agents Anime contributors",
-      "source": "original vector overlay generated by scripts/lib/scene-art.mjs",
-      "redistributable": true,
-      "replace": false,
-      "notes": "weather/lighting overlay \"night\" for cyber-alley"
-    },
-    {
-      "path": "media/assets/scenes/cyber-alley/overlay-rain.webp",
-      "kind": "art",
-      "license": "MIT",
-      "author": "Prisma Kilo Agents Anime contributors",
-      "source": "original vector overlay generated by scripts/lib/scene-art.mjs",
-      "redistributable": true,
-      "replace": false,
-      "notes": "weather/lighting overlay \"rain\" for cyber-alley"
-    },
-    {
-      "path": "media/assets/scenes/cyber-alley/overlay-sakura.webp",
-      "kind": "art",
-      "license": "MIT",
-      "author": "Prisma Kilo Agents Anime contributors",
-      "source": "original vector overlay generated by scripts/lib/scene-art.mjs",
-      "redistributable": true,
-      "replace": false,
-      "notes": "weather/lighting overlay \"sakura\" for cyber-alley"
-    },
-    {
-      "path": "media/assets/scenes/cyber-alley/overlay-snow.webp",
-      "kind": "art",
-      "license": "MIT",
-      "author": "Prisma Kilo Agents Anime contributors",
-      "source": "original vector overlay generated by scripts/lib/scene-art.mjs",
-      "redistributable": true,
-      "replace": false,
-      "notes": "weather/lighting overlay \"snow\" for cyber-alley"
-    },
-    {
-      "path": "media/assets/scenes/cyber-alley/overlay-sunset.webp",
-      "kind": "art",
-      "license": "MIT",
-      "author": "Prisma Kilo Agents Anime contributors",
-      "source": "original vector overlay generated by scripts/lib/scene-art.mjs",
-      "redistributable": true,
-      "replace": false,
-      "notes": "weather/lighting overlay \"sunset\" for cyber-alley"
-    },
-    {
-      "path": "media/assets/scenes/cyber-alley/sunset.webp",
-      "kind": "art",
-      "license": "LicenseRef-AniBG",
-      "author": "AniBG (anibg.com)",
-      "source": "https://anibg.com/backgrounds/cyberpunk-alley/ (BG-348 Cel-Shaded Cyber Alley, sunset)",
-      "redistributable": true,
-      "replace": false,
-      "aiGenerated": true,
-      "notes": "AniBG BG-348 Cel-Shaded Cyber Alley (sunset), converted to WebP 1920x1080; see ANIBG license (commercial use, no attribution, no resale as pack)"
-    },
-    {
-      "path": "media/assets/scenes/cyber-alley/table.webp",
-      "kind": "art",
-      "license": "LicenseRef-AniBG",
-      "author": "AniBG (anibg.com)",
-      "source": "https://anibg.com/ (BG-331 conference table crop/mask, tinted neon/blue)",
-      "redistributable": true,
-      "replace": false,
-      "aiGenerated": true,
-      "notes": "foreground table mask derived/edited from AniBG BG-331 to place VN sprites behind workstations (tinted neon/blue)"
     },
     {
       "path": "media/assets/scenes/office-tower/day.webp",

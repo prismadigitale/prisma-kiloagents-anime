@@ -226,14 +226,12 @@
           "enum": [
             "auto",
             "office-tower",
-            "cafe-lounge",
-            "cyber-alley"
+            "cafe-lounge"
           ],
           "enumDescriptions": [
             "Follow the team's dominant activity (dwell 8 s)",
             "Office Tower",
-            "Caf\u00e9 / Lounge",
-            "Cyber Alley / Neon Night"
+            "Caf\u00e9 / Lounge"
           ],
           "default": "auto",
           "description": "Scene set shown in the office."

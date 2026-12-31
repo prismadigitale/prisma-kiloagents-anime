@@ -833,7 +833,6 @@
       ["auto", t("sceneAuto")],
       ["office-tower", t("sceneOfficeTower")],
       ["cafe-lounge", t("sceneCafe")],
-      ["cyber-alley", t("sceneCyber")],
     ]
     for (const [value, text] of options) {
       const opt = document.createElement("option")

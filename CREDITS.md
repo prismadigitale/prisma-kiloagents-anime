@@ -24,8 +24,7 @@ competing image library, claiming you painted them, or using them for image-mode
 | --- | --- | --- |
 | `media/assets/scenes/office-tower/{day,sunset,night}.webp` | BG-331 High-Rise Meeting Room (day/sunset/night) | converted to WebP 1920×1080 |
 | `media/assets/scenes/cafe-lounge/{day,sunset,night}.webp` | BG-005 Corner Café (day/sunset/night) | converted to WebP 1920×1080 |
-| `media/assets/scenes/cyber-alley/{day,sunset,night}.webp` | BG-348 Cel-Shaded Cyber Alley (day/sunset/night) | converted to WebP 1920×1080 |
-| `media/assets/scenes/<id>/table.webp` | BG-331 conference table crop | masked foreground overlay; warm tint for café, neon blue tint for cyber alley |
+| `media/assets/scenes/<id>/table.webp` | BG-331 conference table crop | masked foreground overlay; warm tint for café |
 | `media/assets/props/laptop.webp`, `laptop-error.webp` | BG-374 executive office laptop crop | masked/cropped; error variant recoloured red |
 | `media/assets/props/mug.webp` | BG-407 office break lounge mug crop | masked/cropped |
 
